@@ -1,0 +1,7 @@
+/target
+/dist
+/fixes.md
+.DS_Store
+*.log
+web/node_modules/
+web/.wrangler/

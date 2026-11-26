@@ -1,0 +1,1849 @@
+{
+  "name": "wallrus",
+  "tagline": "Three.js scenes as live, interactive desktop wallpapers. Built in Rust for agents & humans.",
+  "site": "https://wallrus.pages.dev",
+  "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
+  "counts": {
+    "hosted": 19,
+    "official": 108,
+    "total": 127
+  },
+  "hosted": [
+    {
+      "slug": "gargantua_black_hole",
+      "title": "Gargantua Black Hole",
+      "category": "Space & Shaders",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Relativistic raymarched Schwarzschild-Kerr black hole with Einstein-lensed accretion disk arcs, Doppler beaming, warped background starfield, and foreground orbital dust.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Interstellar Gold"
+        },
+        {
+          "key": "2",
+          "label": "Quasar Blue-Jet"
+        },
+        {
+          "key": "3",
+          "label": "Crimson Hawking"
+        },
+        {
+          "key": "4",
+          "label": "Violet Kerr Spin"
+        },
+        {
+          "key": "Space",
+          "label": "Relativistic Flare"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/gargantua_black_hole.js",
+      "path": "/scenes/gargantua_black_hole.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/gargantua_black_hole.js",
+      "thumbnail": "/thumbs/gargantua_black_hole.webp"
+    },
+    {
+      "slug": "alpine_peaks",
+      "title": "Alpine Summit",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Sculpted Matterhorn peaks above a frozen mirror tarn, cozy warm-lit refuge cabin, 4,000 wind-driven snowflakes, and multi-curtain GLSL aurora borealis.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Alpenglow"
+        },
+        {
+          "key": "2",
+          "label": "Midnight Aurora"
+        },
+        {
+          "key": "3",
+          "label": "Crisp Morning"
+        },
+        {
+          "key": "4",
+          "label": "Blizzard"
+        },
+        {
+          "key": "Space",
+          "label": "Aurora Surge"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/alpine_peaks.js",
+      "path": "/scenes/alpine_peaks.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/alpine_peaks.js",
+      "thumbnail": "/thumbs/alpine_peaks.webp"
+    },
+    {
+      "slug": "cyber_tokyo_rain",
+      "title": "Neo-Tokyo Rain Avenue",
+      "category": "Cyber & Sci-Fi",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Neon-drenched cyberpunk megacity canyon in pouring night rain, featuring procedural lit skyscraper facades, flying spinner lanes, and mirror-wet asphalt reflections.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Neo-Tokyo Neon"
+        },
+        {
+          "key": "2",
+          "label": "Blade Runner Amber"
+        },
+        {
+          "key": "3",
+          "label": "Ghost Emerald"
+        },
+        {
+          "key": "4",
+          "label": "Blood Moon Protocol"
+        },
+        {
+          "key": "Space",
+          "label": "Thunder & Lightning"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/cyber_tokyo_rain.js",
+      "path": "/scenes/cyber_tokyo_rain.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/cyber_tokyo_rain.js",
+      "thumbnail": "/thumbs/cyber_tokyo_rain.webp"
+    },
+    {
+      "slug": "koi_zen_pond",
+      "title": "Koi Zen Pond",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Tranquil Japanese Zen pond with smooth river pebbles, mossy stepping stones, lotus blossoms, warm floating lanterns, and twenty procedural Koi swimming beneath an interactive ripple surface.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Lantern Dusk"
+        },
+        {
+          "key": "2",
+          "label": "Sunlit Jade"
+        },
+        {
+          "key": "3",
+          "label": "Moonlit Silver"
+        },
+        {
+          "key": "4",
+          "label": "Autumn Maple"
+        },
+        {
+          "key": "Space",
+          "label": "Feed Koi & Ripple"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/koi_zen_pond.js",
+      "path": "/scenes/koi_zen_pond.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/koi_zen_pond.js",
+      "thumbnail": "/thumbs/koi_zen_pond.webp"
+    },
+    {
+      "slug": "sakura_torii_shrine",
+      "title": "Sakura Torii Shrine",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Iconic vermilion floating Torii gate rising from misty mirror-reflective shrine waters, framed by blossoming cherry trees, flickering stone lanterns, and 3,500 wind-tumbled 3D sakura petals.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Golden Blossom Dusk"
+        },
+        {
+          "key": "2",
+          "label": "Pale Dawn Mist"
+        },
+        {
+          "key": "3",
+          "label": "Moonlit Shrine"
+        },
+        {
+          "key": "4",
+          "label": "Festival Lanterns"
+        },
+        {
+          "key": "Space",
+          "label": "Blossom Wind Gust"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/sakura_torii_shrine.js",
+      "path": "/scenes/sakura_torii_shrine.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/sakura_torii_shrine.js",
+      "thumbnail": "/thumbs/sakura_torii_shrine.webp"
+    },
+    {
+      "slug": "synthwave_outrun",
+      "title": "Synthwave Outrun Horizon",
+      "category": "Cyber & Sci-Fi",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Iconic 80s retro-futuristic Outrun valley with an endlessly scrolling neon perspective grid, ridged low-poly wireframe mountains, and a scanline sunset disc.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Miami Sunset"
+        },
+        {
+          "key": "2",
+          "label": "Laser Cyan"
+        },
+        {
+          "key": "3",
+          "label": "Ultraviolet Midnight"
+        },
+        {
+          "key": "4",
+          "label": "Golden Arcade"
+        },
+        {
+          "key": "Space",
+          "label": "Turbo Overdrive"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/synthwave_outrun.js",
+      "path": "/scenes/synthwave_outrun.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/synthwave_outrun.js",
+      "thumbnail": "/thumbs/synthwave_outrun.webp"
+    },
+    {
+      "slug": "bioluminescent_abyss",
+      "title": "Bioluminescent Abyss",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Deep-ocean sanctuary where nine translucent pulsing GLSL jellyfish drift through volumetric god-rays, volcanic abyssal sea-mounts, and 2,800 cursor-reactive bioluminescent plankton.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Mariana Cyan-Violet"
+        },
+        {
+          "key": "2",
+          "label": "Comb-Jelly Rainbow"
+        },
+        {
+          "key": "3",
+          "label": "Midnight Sapphire"
+        },
+        {
+          "key": "4",
+          "label": "Crimson Pelagic"
+        },
+        {
+          "key": "Space",
+          "label": "Bioluminescent Shockwave"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/bioluminescent_abyss.js",
+      "path": "/scenes/bioluminescent_abyss.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/bioluminescent_abyss.js",
+      "thumbnail": "/thumbs/bioluminescent_abyss.webp"
+    },
+    {
+      "slug": "lorenz_attractor",
+      "title": "Strange Attractor Flow",
+      "category": "Particles & Simulation",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Live 3D strange attractor differential-equation simulation with 36 glowing bioluminescent ribbon trajectories and 4,000 phase-space particles morphing smoothly across Lorenz, Thomas, Aizawa, and Halvorsen systems.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Lorenz Butterfly"
+        },
+        {
+          "key": "2",
+          "label": "Thomas Lattice"
+        },
+        {
+          "key": "3",
+          "label": "Aizawa Torus"
+        },
+        {
+          "key": "4",
+          "label": "Halvorsen Trefoil"
+        },
+        {
+          "key": "Space",
+          "label": "Chaotic Burst"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/lorenz_attractor.js",
+      "path": "/scenes/lorenz_attractor.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/lorenz_attractor.js",
+      "thumbnail": "/thumbs/lorenz_attractor.webp"
+    },
+    {
+      "slug": "solar_orrery",
+      "title": "Celestial Solar Orrery",
+      "category": "Space & Shaders",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Mechanical brass and cosmic Solar System Orrery featuring a convective GLSL shader Sun, 8 procedural planets with Saturn rings and moons, 900 instanced asteroids, and engraved orbital rings.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Celestial Brass"
+        },
+        {
+          "key": "2",
+          "label": "Astral Hologram"
+        },
+        {
+          "key": "3",
+          "label": "Eclipse Corona"
+        },
+        {
+          "key": "4",
+          "label": "Time-Lapse Warp"
+        },
+        {
+          "key": "Space",
+          "label": "Solar Flare"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/solar_orrery.js",
+      "path": "/scenes/solar_orrery.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/solar_orrery.js",
+      "thumbnail": "/thumbs/solar_orrery.webp"
+    },
+    {
+      "slug": "ocean_lighthouse",
+      "title": "Ocean Lighthouse",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Striped coastal lighthouse atop craggy dark basalt cliffs surrounded by a multi-wave Gerstner ocean shader with turquoise subsurface scatter, sea spray, and twin sweeping volumetric fog beams.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Stormy North Sea"
+        },
+        {
+          "key": "2",
+          "label": "Golden Cape Sunset"
+        },
+        {
+          "key": "3",
+          "label": "Starry Midnight Watch"
+        },
+        {
+          "key": "4",
+          "label": "Foggy Beacon"
+        },
+        {
+          "key": "Space",
+          "label": "Foghorn Flash & Rogue Swell"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/ocean_lighthouse.js",
+      "path": "/scenes/ocean_lighthouse.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/ocean_lighthouse.js",
+      "thumbnail": "/thumbs/ocean_lighthouse.webp"
+    },
+    {
+      "slug": "boids_murmuration",
+      "title": "Starling Murmuration",
+      "category": "Particles & Simulation",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Fifteen hundred 3D starlings wheel and ribbon in spatial-hashed murmurations above silhouetted estuary hills and a reflective tidal marsh.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Golden Estuary Dusk"
+        },
+        {
+          "key": "2",
+          "label": "Rose Twilight"
+        },
+        {
+          "key": "3",
+          "label": "Misty Dawn Blue"
+        },
+        {
+          "key": "4",
+          "label": "Bioluminescent Night Flock"
+        },
+        {
+          "key": "Space",
+          "label": "Falcon Dive Scatter!"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/boids_murmuration.js",
+      "path": "/scenes/boids_murmuration.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/boids_murmuration.js",
+      "thumbnail": "/thumbs/boids_murmuration.webp"
+    },
+    {
+      "slug": "ferrofluid_sphere",
+      "title": "Magnetic Ferrofluid Sculpture",
+      "category": "Particles & Simulation",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Levitating liquid-chrome magnetic ferrofluid sphere with analytical normal-perturbed harmonic spikes that sharpen toward your cursor, framed by orbiting micro-droplets.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Obsidian Chrome"
+        },
+        {
+          "key": "2",
+          "label": "Iridescent Oil-Slick"
+        },
+        {
+          "key": "3",
+          "label": "Liquid Gold"
+        },
+        {
+          "key": "4",
+          "label": "Cobalt Plasma"
+        },
+        {
+          "key": "Space",
+          "label": "Magnetic Spike Surge"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/ferrofluid_sphere.js",
+      "path": "/scenes/ferrofluid_sphere.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/ferrofluid_sphere.js",
+      "thumbnail": "/thumbs/ferrofluid_sphere.webp"
+    },
+    {
+      "slug": "nebula_starforge",
+      "title": "Nebula Starforge",
+      "category": "Space & Shaders",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Multi-layered volumetric GLSL cosmic nebula with dark dust absorption pillars, a blazing newborn pulsar with twin polar jets, and 3,500 star cluster points.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Pillars of Creation"
+        },
+        {
+          "key": "2",
+          "label": "Cygnus Supernova"
+        },
+        {
+          "key": "3",
+          "label": "Emerald Ion Cloud"
+        },
+        {
+          "key": "4",
+          "label": "Deep Infrared"
+        },
+        {
+          "key": "Space",
+          "label": "Pulsar Surge"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/nebula_starforge.js",
+      "path": "/scenes/nebula_starforge.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/nebula_starforge.js",
+      "thumbnail": "/thumbs/nebula_starforge.webp"
+    },
+    {
+      "slug": "dyson_megastructure",
+      "title": "Dyson Swarm Megastructure",
+      "category": "Space & Shaders",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Colossal counter-rotating Dyson Ringworld encircling a blazing O-type shader star with instanced hexagonal solar mirrors, glowing city-vein superstructures, polar energy beams, and cargo light-ships.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "O-Type Blue Star"
+        },
+        {
+          "key": "2",
+          "label": "Red Dwarf Harvest"
+        },
+        {
+          "key": "3",
+          "label": "Golden Singularity"
+        },
+        {
+          "key": "4",
+          "label": "Kardashev Overdrive"
+        },
+        {
+          "key": "Space",
+          "label": "Collector Beam Firing"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/dyson_megastructure.js",
+      "path": "/scenes/dyson_megastructure.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/dyson_megastructure.js",
+      "thumbnail": "/thumbs/dyson_megastructure.webp"
+    },
+    {
+      "slug": "crystal_geode_cave",
+      "title": "Crystal Geode Cavern",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Subterranean volcanic geode cavern filled with glowing hexagonal crystal clusters, a mirror-still mineral pool, and drifting luminescent cave spores.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Royal Amethyst"
+        },
+        {
+          "key": "2",
+          "label": "Columbian Emerald"
+        },
+        {
+          "key": "3",
+          "label": "Frozen Aquamarine"
+        },
+        {
+          "key": "4",
+          "label": "Sunfire Citrine"
+        },
+        {
+          "key": "Space",
+          "label": "Harmonic Crystal Resonance!"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/crystal_geode_cave.js",
+      "path": "/scenes/crystal_geode_cave.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/crystal_geode_cave.js",
+      "thumbnail": "/thumbs/crystal_geode_cave.webp"
+    },
+    {
+      "slug": "arctic_icebergs",
+      "title": "Arctic Icebergs",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Sculpted cathedral and tabular glacial icebergs with cyan subsurface translucency bobbing in dark reflective Arctic swell beneath sweeping northern lights and drifting pancake-ice floes.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Polar Twilight"
+        },
+        {
+          "key": "2",
+          "label": "Emerald Borealis"
+        },
+        {
+          "key": "3",
+          "label": "Midnight Sun Gold"
+        },
+        {
+          "key": "4",
+          "label": "Deep Glacial Blue"
+        },
+        {
+          "key": "Space",
+          "label": "Aurora & Swell Surge"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/arctic_icebergs.js",
+      "path": "/scenes/arctic_icebergs.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/arctic_icebergs.js",
+      "thumbnail": "/thumbs/arctic_icebergs.webp"
+    },
+    {
+      "slug": "matrix_monoliths",
+      "title": "Cipher Monolith Field",
+      "category": "Cyber & Sci-Fi",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Infinite architectural expanse of hovering dark smoked-glass monoliths etched with cascading katakana and hex glyph streams above a mirror-grid floor and volumetric mist.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Emerald Cipher"
+        },
+        {
+          "key": "2",
+          "label": "Ghost Cyan"
+        },
+        {
+          "key": "3",
+          "label": "Sentinel Red"
+        },
+        {
+          "key": "4",
+          "label": "Golden Construct"
+        },
+        {
+          "key": "Space",
+          "label": "Decryption Wave"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/matrix_monoliths.js",
+      "path": "/scenes/matrix_monoliths.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/matrix_monoliths.js",
+      "thumbnail": "/thumbs/matrix_monoliths.webp"
+    },
+    {
+      "slug": "rainy_bokeh_glass",
+      "title": "Midnight Rain & Bokeh Glass",
+      "category": "Cyber & Sci-Fi",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Cozy midnight apartment window overlooking a rain-blurred city street, with multi-layered meandering raindrops optically refracting and inverting warm streetlamps and neon bokeh.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Cozy Midnight Amber"
+        },
+        {
+          "key": "2",
+          "label": "Shibuya Neon Crossing"
+        },
+        {
+          "key": "3",
+          "label": "Dawn Cafe Blue"
+        },
+        {
+          "key": "4",
+          "label": "Stormy Downpour"
+        },
+        {
+          "key": "Space",
+          "label": "Thunder Gust / Clear"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/rainy_bokeh_glass.js",
+      "path": "/scenes/rainy_bokeh_glass.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/rainy_bokeh_glass.js",
+      "thumbnail": "/thumbs/rainy_bokeh_glass.webp"
+    },
+    {
+      "slug": "neural_synapse_core",
+      "title": "Neural Synapse Core",
+      "category": "Particles & Simulation",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Living 3D connectome of pulsing cortical nodes, curved axon fiber bundles, and cascading action-potential spark waves.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Cortical Cyan"
+        },
+        {
+          "key": "2",
+          "label": "Golden Engram"
+        },
+        {
+          "key": "3",
+          "label": "Violet Lucid"
+        },
+        {
+          "key": "4",
+          "label": "Crimson Reflex"
+        },
+        {
+          "key": "Space",
+          "label": "Synaptic Cascade"
+        }
+      ],
+      "url": "https://wallrus.pages.dev/scenes/neural_synapse_core.js",
+      "path": "/scenes/neural_synapse_core.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/neural_synapse_core.js",
+      "thumbnail": "/thumbs/neural_synapse_core.webp"
+    }
+  ],
+  "official": [
+    {
+      "slug": "webgl_shaders_ocean",
+      "title": "Ocean & Sky Shader",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Dynamic reflective ocean surface paired with Preetham atmospheric sky scattering.",
+      "previewUrl": "https://threejs.org/examples/#webgl_shaders_ocean",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_shaders_ocean.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_shaders_ocean.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_shaders_sky",
+      "title": "Atmospheric Sky Dome",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Physically based Rayleigh and Mie atmospheric sun-sky shader.",
+      "previewUrl": "https://threejs.org/examples/#webgl_shaders_sky",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_shaders_sky.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_shaders_sky.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_gpgpu_water",
+      "title": "GPGPU Interactive Water",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Heightfield GPU water simulation with floating spheres and mouse ripples.",
+      "previewUrl": "https://threejs.org/examples/#webgl_gpgpu_water",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_gpgpu_water.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_gpgpu_water.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_refraction",
+      "title": "Water DUDV Refraction",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Real-time planar refraction distortion across rippling water.",
+      "previewUrl": "https://threejs.org/examples/#webgl_refraction",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_refraction.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_refraction.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_mirror",
+      "title": "Planar Mirror Reflections",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Crisp real-time ground and wall mirror reflections.",
+      "previewUrl": "https://threejs.org/examples/#webgl_mirror",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_mirror.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_mirror.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_volume_cloud",
+      "title": "Volumetric Raymarched Cloud",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "3D Perlin/Worley volumetric billow cloud raymarched in WebGL2.",
+      "previewUrl": "https://threejs.org/examples/#webgl_volume_cloud",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_volume_cloud.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_volume_cloud.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_geometry_terrain",
+      "title": "Procedural Valley Terrain",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Sunlit procedural heightmap mountain range and canyon.",
+      "previewUrl": "https://threejs.org/examples/#webgl_geometry_terrain",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_geometry_terrain.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_geometry_terrain.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_geometry_terrain_raycast",
+      "title": "Interactive Terrain Raycast",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Procedural terrain mesh with live cursor surface tracking.",
+      "previewUrl": "https://threejs.org/examples/#webgl_geometry_terrain_raycast",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_geometry_terrain_raycast.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_geometry_terrain_raycast.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_geometry_minecraft",
+      "title": "Voxel Alpine Landscape",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Chunked procedural voxel hills and valleys.",
+      "previewUrl": "https://threejs.org/examples/#webgl_geometry_minecraft",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_geometry_minecraft.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_geometry_minecraft.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lights_hemisphere",
+      "title": "Golden Meadow & Flamingo",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Warm hemisphere sky-ground lighting with animated soaring bird.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lights_hemisphere",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lights_hemisphere.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lights_hemisphere.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lights_sunlight",
+      "title": "Directional Sunlight & Shadows",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Crisp outdoor directional sunlight across sculpted forms.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lights_sunlight",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lights_sunlight.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lights_sunlight.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_ocean",
+      "title": "WebGPU Gerstner Ocean",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Next-gen node-material ocean waves under dynamic sky.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_ocean",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_ocean.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_ocean.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_water",
+      "title": "WebGPU Water & Refraction",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Refractive rippling water basin rendered via Three.js TSL.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_water",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_water.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_water.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_raging_sea",
+      "title": "TSL Raging Sea",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Stormy procedural ocean swells shaded with Three.js Shading Language.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_raging_sea",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_raging_sea.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_raging_sea.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_procedural_terrain",
+      "title": "TSL Procedural Alpine Terrain",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Snowline, rock strata, and forest bands generated on GPU.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_procedural_terrain",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_procedural_terrain.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_procedural_terrain.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_sky",
+      "title": "WebGPU Atmospheric Sky",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Dynamic solar elevation and atmospheric scattering sky.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_sky",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_sky.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_sky.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_caustics",
+      "title": "Underwater Light Caustics",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Real-time refracted underwater caustics projected onto pool floor.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_caustics",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_caustics.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_caustics.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_volume_caustics",
+      "title": "Volumetric Caustic Shafts",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Volumetric light shafts and underwater caustic patterns.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_volume_caustics",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_volume_caustics.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_volume_caustics.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_custom_fog_scattering",
+      "title": "Atmospheric Fog Scattering",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Physically inspired aerial perspective and light-scattering mist.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_custom_fog_scattering",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_custom_fog_scattering.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_custom_fog_scattering.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_backdrop_water",
+      "title": "Backdrop Refractive Water",
+      "category": "Nature & Water",
+      "type": "official",
+      "description": "Viewport-sampled underwater distortion and surface shimmer.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_backdrop_water",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_backdrop_water.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_backdrop_water.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_shader",
+      "title": "Monjori Procedural Plasma",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Classic full-bleed hypnotic GLSL mathematical plasma shader.",
+      "previewUrl": "https://threejs.org/examples/#webgl_shader",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_shader.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_shader.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_shader_lava",
+      "title": "Incandescent Lava Torus",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Flowing volcanic magma shader with bloom and atmospheric haze.",
+      "previewUrl": "https://threejs.org/examples/#webgl_shader_lava",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_shader_lava.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_shader_lava.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_gpgpu_protoplanet",
+      "title": "GPGPU Protoplanetary Disk",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": " thousands of gravitating orbital bodies coalescing in space.",
+      "previewUrl": "https://threejs.org/examples/#webgl_gpgpu_protoplanet",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_gpgpu_protoplanet.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_gpgpu_protoplanet.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lensflares",
+      "title": "Deep Space Star Lensflares",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Blazing stellar anamorphic lensflares drifting through cubic starfield.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lensflares",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lensflares.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lensflares.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_volume_perlin",
+      "title": "3D Perlin Volume Nebula",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Raymarched 3D Perlin density volume glowing from within.",
+      "previewUrl": "https://threejs.org/examples/#webgl_volume_perlin",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_volume_perlin.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_volume_perlin.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_volume_instancing",
+      "title": "Instanced Volume Clouds",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Field of volumetric 3D noise clouds rendered via instancing.",
+      "previewUrl": "https://threejs.org/examples/#webgl_volume_instancing",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_volume_instancing.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_volume_instancing.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_buffergeometry_rawshader",
+      "title": "RawShader Ribbons",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Minimal zero-overhead GLSL RawShaderMaterial color triangles in space.",
+      "previewUrl": "https://threejs.org/examples/#webgl_buffergeometry_rawshader",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_buffergeometry_rawshader.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_buffergeometry_rawshader.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_blending_custom",
+      "title": "Additive Color Blending",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Luminous overlapping additive and custom WebGL blend modes.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_blending_custom",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_blending_custom.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_blending_custom.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_envmaps_hdr",
+      "title": "HDR Radiance Environment",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "High-dynamic-range equirectangular lighting and tone-mapped sheen.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_envmaps_hdr",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_envmaps_hdr.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_envmaps_hdr.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_panorama_equirectangular",
+      "title": "360\u00b0 Equirectangular Panorama",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Seamless full-sphere panoramic horizon.",
+      "previewUrl": "https://threejs.org/examples/#webgl_panorama_equirectangular",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_panorama_equirectangular.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_panorama_equirectangular.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_panorama_cube",
+      "title": "Cubemap Skybox Horizon",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Six-face seamless environment skybox.",
+      "previewUrl": "https://threejs.org/examples/#webgl_panorama_cube",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_panorama_cube.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_panorama_cube.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_galaxy",
+      "title": "TSL Spiral Galaxy",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Hundreds of thousands of spiral-arm stars rotating around a galactic core.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_galaxy",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_galaxy.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_galaxy.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_earth",
+      "title": "TSL Planet Earth & Atmosphere",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Day-to-night city lights, clouds, and Fresnel atmospheric limb glow.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_earth",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_earth.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_earth.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_shadertoy",
+      "title": "Shadertoy GLSL Node Bridge",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Full-viewport procedural shader artwork running in Three.js.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_shadertoy",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_shadertoy.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_shadertoy.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_volume_fire",
+      "title": "Volumetric Fire Plume",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Turbulent raymarched volumetric fire and thermal glow.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_volume_fire",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_volume_fire.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_volume_fire.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_vfx_flames",
+      "title": "TSL Procedural Flames",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Animated shader flame wisps and rising heat.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_vfx_flames",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_vfx_flames.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_vfx_flames.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_vfx_tornado",
+      "title": "TSL Vortex Tornado",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Swirling glowing spiral vortex funnel.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_vfx_tornado",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_vfx_tornado.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_vfx_tornado.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_postprocessing_anamorphic",
+      "title": "Anamorphic Sci-Fi Flare",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Cinema-grade horizontal anamorphic lens streaks.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_postprocessing_anamorphic",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_postprocessing_anamorphic.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_postprocessing_anamorphic.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_postprocessing_godrays",
+      "title": "Volumetric Godrays",
+      "category": "Space & Shaders",
+      "type": "official",
+      "description": "Radial crepuscular light shafts streaming past silhouettes.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_postprocessing_godrays",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_postprocessing_godrays.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_postprocessing_godrays.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_gpgpu_birds",
+      "title": "GPGPU Flocking Birds",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "GPU-accelerated Boids bird flock soaring across open sky.",
+      "previewUrl": "https://threejs.org/examples/#webgl_gpgpu_birds",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_gpgpu_birds.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_gpgpu_birds.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_gpgpu_birds_gltf",
+      "title": "GPGPU Animated Bird Flock",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Skinned glTF birds driven by GPU flocking velocity textures.",
+      "previewUrl": "https://threejs.org/examples/#webgl_gpgpu_birds_gltf",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_gpgpu_birds_gltf.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_gpgpu_birds_gltf.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_points_waves",
+      "title": "Sine-Wave Particle Grid",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Iconic Three.js undulating sea of glowing circular points.",
+      "previewUrl": "https://threejs.org/examples/#webgl_points_waves",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_points_waves.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_points_waves.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_points_dynamic",
+      "title": "Dynamic Dissolving Point Meshes",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Architectural & figurative point clouds exploding and reforming.",
+      "previewUrl": "https://threejs.org/examples/#webgl_points_dynamic",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_points_dynamic.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_points_dynamic.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_points_billboards",
+      "title": "Depth-Attenuated Billboards",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": " Crisp vibrant particle field with smooth perspective sizing.",
+      "previewUrl": "https://threejs.org/examples/#webgl_points_billboards",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_points_billboards.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_points_billboards.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_points_sprites",
+      "title": "Snowflake & Sprite Drift",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Multi-layered drifting atmospheric sprite particles.",
+      "previewUrl": "https://threejs.org/examples/#webgl_points_sprites",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_points_sprites.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_points_sprites.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_buffergeometry_instancing_billboards",
+      "title": "Instanced Rainbow Billboards",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Tens of thousands of GPU-instanced swirling particle billboards.",
+      "previewUrl": "https://threejs.org/examples/#webgl_buffergeometry_instancing_billboards",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_buffergeometry_instancing_billboards.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_buffergeometry_instancing_billboards.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_buffergeometry_custom_attributes_particles",
+      "title": "Custom Attribute Star Cloud",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Per-particle size and hue animated in vertex shader.",
+      "previewUrl": "https://threejs.org/examples/#webgl_buffergeometry_custom_attributes_particles",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_buffergeometry_custom_attributes_particles.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_buffergeometry_custom_attributes_particles.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_buffergeometry_points",
+      "title": "500,000 Point Cube Cloud",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Dense half-million point cloud rendered in a single draw call.",
+      "previewUrl": "https://threejs.org/examples/#webgl_buffergeometry_points",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_buffergeometry_points.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_buffergeometry_points.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_custom_attributes_points",
+      "title": "Glowing Sphere Point Halo",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Fuzzy additive star points orbiting a luminous sphere.",
+      "previewUrl": "https://threejs.org/examples/#webgl_custom_attributes_points",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_custom_attributes_points.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_custom_attributes_points.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_custom_attributes_points2",
+      "title": "Vertex Point Morph",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Surface-sampled glowing point clusters.",
+      "previewUrl": "https://threejs.org/examples/#webgl_custom_attributes_points2",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_custom_attributes_points2.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_custom_attributes_points2.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_custom_attributes_points3",
+      "title": "Multi-Shell Particle Core",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Layered rotating point shells with custom shaders.",
+      "previewUrl": "https://threejs.org/examples/#webgl_custom_attributes_points3",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_custom_attributes_points3.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_custom_attributes_points3.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_interactive_points",
+      "title": "Cursor-Reactive Point Cloud",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Point geometry that expands and illuminates under cursor hover.",
+      "previewUrl": "https://threejs.org/examples/#webgl_interactive_points",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_interactive_points.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_interactive_points.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_interactive_raycasting_points",
+      "title": "Raycast Point Ribbon",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Sweeping 3D point waves with precise cursor raycasting.",
+      "previewUrl": "https://threejs.org/examples/#webgl_interactive_raycasting_points",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_interactive_raycasting_points.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_interactive_raycasting_points.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_marchingcubes",
+      "title": "Metaball Marching Cubes",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Liquid chrome and iridescent organic metaballs merging live.",
+      "previewUrl": "https://threejs.org/examples/#webgl_marchingcubes",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_marchingcubes.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_marchingcubes.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_compute_attractors_particles",
+      "title": "GPU Strange Attractor Particles",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Millions of GPU-computed particles flowing through 3D attractors.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_compute_attractors_particles",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_compute_attractors_particles.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_compute_attractors_particles.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_tsl_vfx_linkedparticles",
+      "title": "Linked Plexus Particles",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Glowing constellation particles connected by dynamic energy threads.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_tsl_vfx_linkedparticles",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_tsl_vfx_linkedparticles.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_tsl_vfx_linkedparticles.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_compute_particles",
+      "title": "WebGPU Compute Particle Fountain",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Massive parallel compute-shader particle simulation.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_compute_particles",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_compute_particles.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_compute_particles.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_compute_particles_fluid",
+      "title": "MLS-MPM Fluid Particles",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Real-time GPU continuum fluid splash simulation.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_compute_particles_fluid",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_compute_particles_fluid.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_compute_particles_fluid.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_compute_particles_rain",
+      "title": "Compute Rain Splash",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "GPU rain streaks colliding with scene surfaces.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_compute_particles_rain",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_compute_particles_rain.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_compute_particles_rain.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_compute_particles_snow",
+      "title": "Compute Snow Accumulation",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Drifting GPU snow settling softly across geometry.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_compute_particles_snow",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_compute_particles_snow.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_compute_particles_snow.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_compute_birds",
+      "title": "WebGPU Compute Murmuration",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Massive bird flock simulated in WebGPU compute shaders.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_compute_birds",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_compute_birds.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_compute_birds.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "physics_ammo_instancing",
+      "title": "Instanced Rigid-Body Cascade",
+      "category": "Particles & Simulation",
+      "type": "official",
+      "description": "Continuous waterfall of colliding instanced spheres and boxes.",
+      "previewUrl": "https://threejs.org/examples/#physics_ammo_instancing",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/physics_ammo_instancing.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/physics_ammo_instancing.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_unreal_bloom",
+      "title": "Neon Unreal Bloom",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Glowing neon kinetic sculpture with Unreal Engine-style bloom.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_unreal_bloom",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_unreal_bloom.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_unreal_bloom.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_unreal_bloom_selective",
+      "title": "Selective Neon Orbs",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Luminous glowing spheres selectively bloomed against dark space.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_unreal_bloom_selective",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_unreal_bloom_selective.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_unreal_bloom_selective.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_glitch",
+      "title": "Digital Signal Glitch",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Cyberpunk scanline displacement and RGB split glitch pass.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_glitch",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_glitch.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_glitch.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_afterimage",
+      "title": "Neon Motion Afterimage",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Hypnotic trailing light persistence on tumbling wireframe geometry.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_afterimage",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_afterimage.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_afterimage.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_godrays",
+      "title": "Crepuscular Light Shafts",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Screen-space volumetric light rays piercing rotating silhouettes.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_godrays",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_godrays.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_godrays.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_pixel",
+      "title": "Isometric Pixel-Art Shader",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Crisp quantized retro pixel-art postprocessing with edge highlights.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_pixel",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_pixel.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_pixel.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_sobel",
+      "title": " glowing Sobel CAD Wireframe",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Luminescent edge-detection blueprint shader.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_sobel",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_sobel.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_sobel.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_rgb_halftone",
+      "title": "CMYK/RGB Halftone Screen",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Stylized graphic-novel halftone dot matrix pass.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_rgb_halftone",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_rgb_halftone.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_rgb_halftone.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_ssr",
+      "title": "Screen-Space Glossy Reflections",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Cyber-clean glossy floor with real-time screen-space reflections.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_ssr",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_ssr.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_ssr.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_effects_ascii",
+      "title": "Live ASCII Terminal Renderer",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Real-time 3D scene rendered purely in crisp terminal characters.",
+      "previewUrl": "https://threejs.org/examples/#webgl_effects_ascii",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_effects_ascii.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_effects_ascii.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lights_rectarealight",
+      "title": "Neon Studio RectAreaLights",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Red, green, and blue architectural light panels over glossy floor.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lights_rectarealight",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lights_rectarealight.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lights_rectarealight.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lights_spotlights",
+      "title": "Choreographed Stage Spotlights",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Sweeping colored volumetric-cone spotlights with soft shadows.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lights_spotlights",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lights_spotlights.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lights_spotlights.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lines_fat_wireframe",
+      "title": "Thick Neon Wireframe Geodesic",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Crisp anti-aliased wide wireframe lines.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lines_fat_wireframe",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lines_fat_wireframe.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lines_fat_wireframe.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_portal",
+      "title": "Recursive Dimensional Portals",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Seamless stencil/render-target portals looking into alternate rooms.",
+      "previewUrl": "https://threejs.org/examples/#webgl_portal",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_portal.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_portal.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_lights_clustered_city",
+      "title": "Clustered Neon Night City",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Hundreds of dynamic clustered point lights illuminating city blocks.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_lights_clustered_city",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_lights_clustered_city.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_lights_clustered_city.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_generator_city",
+      "title": "Procedural Megacity Blocks",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Procedurally generated urban skyline and avenues.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_generator_city",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_generator_city.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_generator_city.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_lights_pointlights",
+      "title": "Orbiting Fireflies Lights",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Swarming colored point lights weaving around dark sculpture.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_lights_pointlights",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_lights_pointlights.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_lights_pointlights.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_postprocessing_ssr_mirror",
+      "title": "SSR Mirror Reflections",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "High-precision glossy floor screen-space reflections.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_postprocessing_ssr_mirror",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_postprocessing_ssr_mirror.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_postprocessing_ssr_mirror.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_postprocessing_retro",
+      "title": "CRT Retro Scanline Pass",
+      "category": "Cyber & Sci-Fi",
+      "type": "official",
+      "description": "Vintage CRT curvature, phosphor glow, and dithering.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_postprocessing_retro",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_postprocessing_retro.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_postprocessing_retro.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_animation_keyframes",
+      "title": "Littlest Tokyo Miniature",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Iconic animated cyberpunk-cozy Tokyo street corner diorama.",
+      "previewUrl": "https://threejs.org/examples/#webgl_animation_keyframes",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_animation_keyframes.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_animation_keyframes.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_car",
+      "title": "Ferrari Physical Clearcoat",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Automotive multi-layer clearcoat paint in a sleek dark studio.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_car",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_car.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_car.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_cubemap_dynamic",
+      "title": "Dynamic Reflective Orbs",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Orbiting chrome, torus, and polyhedra reflecting each other live.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_cubemap_dynamic",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_cubemap_dynamic.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_cubemap_dynamic.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_cubemap_refraction",
+      "title": "Crystal Glass Refraction",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Refractive crystal sculpture bending environment light.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_cubemap_refraction",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_cubemap_refraction.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_cubemap_refraction.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_physical_transmission",
+      "title": "Physical Glass Transmission",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Physically based frosted and clear glass IOR transmission.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_physical_transmission",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_physical_transmission.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_physical_transmission.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_physical_clearcoat",
+      "title": "Iridescent Clearcoat Spheres",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Carbon-fiber, golf-ball, and metallic clearcoat shader spheres.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_physical_clearcoat",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_physical_clearcoat.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_physical_clearcoat.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_subsurface_scattering",
+      "title": "Translucent Jade Subsurface",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Warm light glowing through translucent subsurface material.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_subsurface_scattering",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_subsurface_scattering.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_subsurface_scattering.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_matcap",
+      "title": "Sculpted Matcap Sheen",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Zero-light studio matcap shading on high-detail sculpture.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_matcap",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_matcap.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_matcap.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_materials_toon",
+      "title": "Cel-Shaded Toon Orbs",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Crisp stepped cel-shading with rim highlights.",
+      "previewUrl": "https://threejs.org/examples/#webgl_materials_toon",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_materials_toon.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_materials_toon.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_loader_gltf_iridescence",
+      "title": "Thin-Film Soap Iridescence",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Rainbow thin-film interference sheen on glass & metal.",
+      "previewUrl": "https://threejs.org/examples/#webgl_loader_gltf_iridescence",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_loader_gltf_iridescence.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_loader_gltf_iridescence.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_loader_gltf_dispersion",
+      "title": "Chromatic Diamond Dispersion",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Prismatic rainbow light dispersion through cut crystal.",
+      "previewUrl": "https://threejs.org/examples/#webgl_loader_gltf_dispersion",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_loader_gltf_dispersion.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_loader_gltf_dispersion.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_loader_gltf_transmission",
+      "title": "Refractive Amber & Glass",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Attenuated colored glass transmission.",
+      "previewUrl": "https://threejs.org/examples/#webgl_loader_gltf_transmission",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_loader_gltf_transmission.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_loader_gltf_transmission.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_loader_gltf_anisotropy",
+      "title": "Brushed Metal Anisotropy",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Radial brushed-metal specular highlights.",
+      "previewUrl": "https://threejs.org/examples/#webgl_loader_gltf_anisotropy",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_loader_gltf_anisotropy.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_loader_gltf_anisotropy.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_instancing_dynamic",
+      "title": "Spinning Instanced Matrix",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Thousands of smoothly oscillating 3D instances at 60fps.",
+      "previewUrl": "https://threejs.org/examples/#webgl_instancing_dynamic",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_instancing_dynamic.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_instancing_dynamic.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_instancing_scatter",
+      "title": "Surface-Scattered Blossoms",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "MeshSurfaceSampler scattering hundreds of blossoms organically.",
+      "previewUrl": "https://threejs.org/examples/#webgl_instancing_scatter",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_instancing_scatter.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_instancing_scatter.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_instancing_performance",
+      "title": "Massive Instanced Swarm",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "High-throughput instanced meshes tumbling in formation.",
+      "previewUrl": "https://threejs.org/examples/#webgl_instancing_performance",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_instancing_performance.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_instancing_performance.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_interactive_cubes",
+      "title": "Interactive Pastel Cubes",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Classic Three.js floating cube field with hover highlights.",
+      "previewUrl": "https://threejs.org/examples/#webgl_interactive_cubes",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_interactive_cubes.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_interactive_cubes.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_interactive_buffergeometry",
+      "title": "Shimmering Triangle Mesh",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Dense metallic triangle field reacting to cursor raycasts.",
+      "previewUrl": "https://threejs.org/examples/#webgl_interactive_buffergeometry",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_interactive_buffergeometry.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_interactive_buffergeometry.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_lod",
+      "title": "Deep-Space Wireframe LOD",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Infinite field of geodesic wireframe spheres across depth.",
+      "previewUrl": "https://threejs.org/examples/#webgl_lod",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_lod.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_lod.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_morphtargets_sphere",
+      "title": "Organic Morphing Sphere",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Smoothly pulsating vertex morph-target sculpture.",
+      "previewUrl": "https://threejs.org/examples/#webgl_morphtargets_sphere",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_morphtargets_sphere.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_morphtargets_sphere.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_morphtargets_horse",
+      "title": "Galloping Low-Poly Horse",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Iconic Rome-project low-poly animated steed.",
+      "previewUrl": "https://threejs.org/examples/#webgl_morphtargets_horse",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_morphtargets_horse.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_morphtargets_horse.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_geometry_extrude_splines",
+      "title": "Rollercoaster Tube Splines",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Continuous knotted 3D mathematical spline tubes.",
+      "previewUrl": "https://threejs.org/examples/#webgl_geometry_extrude_splines",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_geometry_extrude_splines.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_geometry_extrude_splines.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_geometry_colors_lookuptable",
+      "title": "Scientific Rainbow Contours",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Smooth color-lookup gradient contours.",
+      "previewUrl": "https://threejs.org/examples/#webgl_geometry_colors_lookuptable",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_geometry_colors_lookuptable.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_geometry_colors_lookuptable.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_geometry_nurbs",
+      "title": "Smooth NURBS Ribbons",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Curved mathematical NURBS surfaces and curves.",
+      "previewUrl": "https://threejs.org/examples/#webgl_geometry_nurbs",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_geometry_nurbs.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_geometry_nurbs.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_shadow_contact",
+      "title": "Soft Contact Shadows",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Minimalist floating forms over soft blurred contact shadows.",
+      "previewUrl": "https://threejs.org/examples/#webgl_shadow_contact",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_shadow_contact.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_shadow_contact.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgl_postprocessing_dof2",
+      "title": "Bokeh Depth-of-Field",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Cinematic shallow depth-of-field optical bokeh.",
+      "previewUrl": "https://threejs.org/examples/#webgl_postprocessing_dof2",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgl_postprocessing_dof2.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgl_postprocessing_dof2.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    },
+    {
+      "slug": "webgpu_compute_water",
+      "title": "GPU Compute Ripple Pool",
+      "category": "Three.js Classics",
+      "type": "official",
+      "description": "Interactive heightfield water basin with caustics and floating spheres computed on GPU.",
+      "previewUrl": "https://threejs.org/examples/#webgpu_compute_water",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/webgpu_compute_water.html",
+      "thumbnail": "https://threejs.org/examples/screenshots/webgpu_compute_water.jpg",
+      "note": "Hosted Wallrus ES modules run directly via: wallrus set https://wallrus.pages.dev/scenes/<slug>.js"
+    }
+  ]
+}

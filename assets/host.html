@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallrus Runtime</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three-wallrus-shim.js",
+      "three/core": "/vendor/three.module.min.js",
+      "three/addons/": "/vendor/addons/",
+      "three/examples/jsm/": "/vendor/addons/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --wallrus-font: "JetBrains Mono", "Fira Code", "Iosevka", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      --wallrus-font-size: 11.5px;
+      --wallrus-bg: rgba(10, 12, 16, 0.92);
+      --wallrus-fg: #e4e4e7;
+      --wallrus-muted: #71717a;
+      --wallrus-key: #a1a1aa;
+      --wallrus-accent: #38bdf8;
+      --wallrus-border: rgba(255, 255, 255, 0.14);
+      --wallrus-border-width: 1px;
+      --wallrus-hover-bg: rgba(255, 255, 255, 0.08);
+      --wallrus-radius: 2px;
+      --wallrus-padding: 6px 12px;
+      --wallrus-gap: 9px;
+      --wallrus-margin: 16px;
+      --wallrus-backdrop-blur: 10px;
+    }
+
+    /* Built-in WM Rice Themes (wallrus hud --theme <name> or ~/.config/wallrus/config.toml) */
+    body.theme-catppuccin {
+      --wallrus-bg: rgba(30, 30, 46, 0.93);
+      --wallrus-fg: #cdd6f4;
+      --wallrus-muted: #6c7086;
+      --wallrus-key: #cba6f7;
+      --wallrus-accent: #89b4fa;
+      --wallrus-border: rgba(203, 166, 247, 0.26);
+      --wallrus-hover-bg: rgba(137, 180, 250, 0.14);
+    }
+    body.theme-tokyo-night {
+      --wallrus-bg: rgba(26, 27, 38, 0.93);
+      --wallrus-fg: #c0caf5;
+      --wallrus-muted: #565f89;
+      --wallrus-key: #7dcfff;
+      --wallrus-accent: #7aa2f7;
+      --wallrus-border: rgba(122, 162, 247, 0.26);
+      --wallrus-hover-bg: rgba(122, 162, 247, 0.14);
+    }
+    body.theme-gruvbox {
+      --wallrus-bg: rgba(29, 32, 33, 0.94);
+      --wallrus-fg: #ebdbb2;
+      --wallrus-muted: #928374;
+      --wallrus-key: #fabd2f;
+      --wallrus-accent: #fe8019;
+      --wallrus-border: rgba(235, 219, 178, 0.22);
+      --wallrus-hover-bg: rgba(250, 189, 47, 0.14);
+    }
+    body.theme-nord {
+      --wallrus-bg: rgba(46, 52, 64, 0.93);
+      --wallrus-fg: #eceff4;
+      --wallrus-muted: #7b88a1;
+      --wallrus-key: #88c0d0;
+      --wallrus-accent: #81a1c1;
+      --wallrus-border: rgba(136, 192, 208, 0.26);
+      --wallrus-hover-bg: rgba(136, 192, 208, 0.14);
+    }
+    body.theme-rose-pine {
+      --wallrus-bg: rgba(25, 23, 36, 0.93);
+      --wallrus-fg: #e0def4;
+      --wallrus-muted: #6e6a86;
+      --wallrus-key: #ebbcba;
+      --wallrus-accent: #c4a7e7;
+      --wallrus-border: rgba(196, 167, 231, 0.26);
+      --wallrus-hover-bg: rgba(235, 188, 186, 0.14);
+    }
+    body.theme-kanagawa {
+      --wallrus-bg: rgba(31, 31, 40, 0.94);
+      --wallrus-fg: #dcd7ba;
+      --wallrus-muted: #727169;
+      --wallrus-key: #e6c384;
+      --wallrus-accent: #7e9cd8;
+      --wallrus-border: rgba(220, 215, 186, 0.2);
+      --wallrus-hover-bg: rgba(126, 156, 216, 0.14);
+    }
+    body.theme-transparent {
+      --wallrus-bg: rgba(8, 10, 14, 0.45);
+      --wallrus-border: rgba(255, 255, 255, 0.08);
+      --wallrus-backdrop-blur: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #060913;
+      font-family: var(--wallrus-font);
+      color: var(--wallrus-fg);
+    }
+    #canvas-root {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    #html-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      display: none;
+      background: #060913;
+      z-index: 5;
+    }
+    canvas {
+      display: block;
+      width: 100vw !important;
+      height: 100vh !important;
+      outline: none;
+      touch-action: none;
+    }
+    #hud {
+      position: fixed;
+      left: 50%;
+      bottom: var(--wallrus-margin);
+      transform: translateX(-50%) translateY(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: calc(100vw - 24px);
+      gap: var(--wallrus-gap);
+      padding: var(--wallrus-padding);
+      border-radius: var(--wallrus-radius);
+      background: var(--wallrus-bg);
+      backdrop-filter: blur(var(--wallrus-backdrop-blur));
+      -webkit-backdrop-filter: blur(var(--wallrus-backdrop-blur));
+      border: var(--wallrus-border-width) solid var(--wallrus-border);
+      z-index: 50;
+      font-family: var(--wallrus-font);
+      font-size: var(--wallrus-font-size);
+      line-height: 1.3;
+      color: var(--wallrus-fg);
+    }
+    body.interactive #hud:not(.hud-hidden) {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    #hud.pos-top { bottom: auto; top: var(--wallrus-margin); }
+    #hud.pos-bottom-left { left: var(--wallrus-margin); bottom: var(--wallrus-margin); transform: translateY(8px); justify-content: flex-start; }
+    body.interactive #hud.pos-bottom-left:not(.hud-hidden) { transform: translateY(0); }
+    #hud.pos-bottom-right { left: auto; right: var(--wallrus-margin); bottom: var(--wallrus-margin); transform: translateY(8px); justify-content: flex-end; }
+    body.interactive #hud.pos-bottom-right:not(.hud-hidden) { transform: translateY(0); }
+    #hud.pos-top-left { left: var(--wallrus-margin); bottom: auto; top: var(--wallrus-margin); transform: translateY(-8px); justify-content: flex-start; }
+    body.interactive #hud.pos-top-left:not(.hud-hidden) { transform: translateY(0); }
+    #hud.pos-top-right { left: auto; right: var(--wallrus-margin); bottom: auto; top: var(--wallrus-margin); transform: translateY(-8px); justify-content: flex-end; }
+    body.interactive #hud.pos-top-right:not(.hud-hidden) { transform: translateY(0); }
+    #hud.pos-bar {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100vw;
+      max-width: 100vw;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+      transform: none;
+      justify-content: space-between;
+      padding: 5px 14px;
+    }
+    body.interactive #hud.pos-bar:not(.hud-hidden) { transform: none; }
+    #hud.hud-hidden { display: none !important; }
+
+    body:not(.interactive) #html-stage { pointer-events: none; }
+    body.interactive { cursor: crosshair; }
+    body.interactive:active { cursor: grabbing; }
+
+    .hud-id {
+      color: var(--wallrus-fg);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .hud-prefix {
+      color: var(--wallrus-muted);
+    }
+    .sep {
+      color: var(--wallrus-muted);
+      opacity: 0.45;
+      font-size: 11px;
+    }
+    .hint {
+      color: var(--wallrus-muted);
+      white-space: nowrap;
+    }
+    .hint kbd {
+      color: var(--wallrus-key);
+      font-family: var(--wallrus-font);
+      font-size: var(--wallrus-font-size);
+    }
+    .controls-row {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: var(--wallrus-radius);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--wallrus-fg);
+      font-family: var(--wallrus-font);
+      font-size: var(--wallrus-font-size);
+      cursor: pointer;
+      transition: background 0.1s ease, border-color 0.1s ease;
+    }
+    .chip:hover {
+      background: var(--wallrus-hover-bg);
+      border-color: var(--wallrus-border);
+    }
+    .chip kbd {
+      font-family: var(--wallrus-font);
+      font-size: var(--wallrus-font-size);
+      color: var(--wallrus-key);
+    }
+    .parallax-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .parallax-wrap.is-off .parallax-slider-group {
+      display: none;
+    }
+    .parallax-slider-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 4px 0 1px;
+    }
+    #parallax-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 64px;
+      height: 4px;
+      background: var(--wallrus-border);
+      border-radius: 0;
+      outline: none;
+      cursor: ew-resize;
+    }
+    #parallax-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 8px;
+      height: 12px;
+      background: var(--wallrus-accent);
+      border: 1px solid var(--wallrus-fg);
+      border-radius: 0;
+      cursor: ew-resize;
+    }
+    #parallax-pct {
+      color: var(--wallrus-muted);
+      font-size: 10.5px;
+      min-width: 30px;
+      text-align: right;
+    }
+    #toast {
+      position: fixed;
+      top: var(--wallrus-margin);
+      right: var(--wallrus-margin);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+      padding: 5px 10px;
+      border-radius: var(--wallrus-radius);
+      background: var(--wallrus-bg);
+      backdrop-filter: blur(var(--wallrus-backdrop-blur));
+      -webkit-backdrop-filter: blur(var(--wallrus-backdrop-blur));
+      border: var(--wallrus-border-width) solid var(--wallrus-border);
+      color: var(--wallrus-fg);
+      font-family: var(--wallrus-font);
+      font-size: var(--wallrus-font-size);
+      z-index: 60;
+    }
+    #toast.visible {
+      opacity: 1;
+    }
+  </style>
+  <link id="custom-hud-css" rel="stylesheet" href="/custom-hud.css" />
+  <style id="scene-hud-css"></style>
+</head>
+<body>
+  <div id="canvas-root"></div>
+  <iframe id="html-stage" sandbox="allow-scripts allow-same-origin"></iframe>
+  <div id="toast"></div>
+  <div id="hud">
+    <span class="hud-id"><span class="hud-prefix">wallrus // </span><span id="hud-title">scene.js</span></span>
+    <span class="sep">|</span>
+    <span class="hint"><kbd>wasd</kbd>:move  <kbd>drag</kbd>:orbit  <kbd>scroll</kbd>:zoom</span>
+    <span class="sep" id="hud-ctrl-sep" style="display:none">|</span>
+    <div class="controls-row" id="hud-controls"></div>
+    <span class="sep">|</span>
+    <div class="controls-row hud-actions">
+      <button class="chip" id="btn-reset" title="Reset Camera & WASD Position"><kbd>[r]</kbd><span>reset</span></button>
+      <div class="parallax-wrap" id="parallax-wrap">
+        <button class="chip" id="btn-parallax" title="Toggle 3D cursor depth parallax on pinned wallpaper"><kbd>[p]</kbd><span id="parallax-label">parallax:on</span></button>
+        <div class="parallax-slider-group" title="Adjust 3D depth parallax intensity">
+          <input id="parallax-slider" type="range" min="10" max="200" step="5" value="100" aria-label="Parallax depth strength" />
+          <span id="parallax-pct">100%</span>
+        </div>
+      </div>
+      <button class="chip" id="btn-exit" title="Pin Camera & Return to Desktop"><kbd>[esc]</kbd><span>pin</span></button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import * as THREE_RAW from '/vendor/three.module.min.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    import { SCENE_LIMITS, validateSceneSource } from '/vendor/scene-checker.js';
+
+    window.THREE = THREE;
+
+    // --- Anti-Game & Wallpaper Safety Guardrails ---
+    try {
+      if (Element.prototype.requestPointerLock) Element.prototype.requestPointerLock = () => {};
+      if (Element.prototype.requestFullscreen) Element.prototype.requestFullscreen = async () => {};
+      window.open = () => null;
+      if (navigator.getGamepads) navigator.getGamepads = () => [];
+    } catch (_) {}
+
+    // --- IPC Bridge ---
+    function postIPC(msg) {
+      try {
+        if (window.ipc && typeof window.ipc.postMessage === 'function') {
+          window.ipc.postMessage(JSON.stringify(msg));
+        }
+      } catch (_) {}
+    }
+
+    const origLog = console.log.bind(console);
+    const origWarn = console.warn.bind(console);
+    const origErr = console.error.bind(console);
+    let shaderCompileErrors = [];
+    let capturingStagingErrors = false;
+
+    function fmtArgs(args) {
+      return args.map((a) => {
+        if (a instanceof Error) return a.stack || a.message;
+        if (typeof a === 'object') {
+          try { return JSON.stringify(a); } catch (_) { return String(a); }
+        }
+        return String(a);
+      }).join(' ');
+    }
+
+    console.log = (...args) => { origLog(...args); postIPC({ type: 'log', level: 'info', message: fmtArgs(args) }); };
+    console.warn = (...args) => { origWarn(...args); postIPC({ type: 'log', level: 'warn', message: fmtArgs(args) }); };
+    console.error = (...args) => {
+      origErr(...args);
+      const text = fmtArgs(args);
+      if (capturingStagingErrors) shaderCompileErrors.push(text);
+      postIPC({ type: 'log', level: 'error', message: text });
+    };
+
+    window.addEventListener('error', (e) => {
+      const msg = e.error?.stack || `${e.message} (${e.filename}:${e.lineno})`;
+      postIPC({ type: 'runtime_error', message: msg });
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const msg = e.reason?.stack || String(e.reason);
+      postIPC({ type: 'runtime_error', message: msg });
+    });
+
+    // --- Built-in Seeded Simplex/FBM/Ridged Noise ---
+    function createNoiseToolkit(seed = 20261125) {
+      const perm = new Uint8Array(512);
+      const p = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) p[i] = i;
+      let s = seed >>> 0;
+      for (let i = 255; i > 0; i--) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        const tmp = p[i]; p[i] = p[j]; p[j] = tmp;
+      }
+      for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+
+      const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+      const lerp = (a, b, t) => a + t * (b - a);
+      const grad2 = (hash, x, y) => {
+        const h = hash & 7;
+        const u = h < 4 ? x : y;
+        const v = h < 4 ? y : x;
+        return ((h & 1) ? -u : u) + ((h & 2) ? -2.0 * v : 2.0 * v);
+      };
+      const grad3 = (hash, x, y, z) => {
+        const h = hash & 15;
+        const u = h < 8 ? x : y;
+        const v = h < 4 ? y : (h === 12 || h === 14 ? x : z);
+        return ((h & 1) ? -u : u) + ((h & 2) ? -v : v);
+      };
+
+      function noise2D(x, y) {
+        const X = Math.floor(x) & 255, Y = Math.floor(y) & 255;
+        x -= Math.floor(x); y -= Math.floor(y);
+        const u = fade(x), v = fade(y);
+        const A = perm[X] + Y, B = perm[X + 1] + Y;
+        return lerp(
+          lerp(grad2(perm[A], x, y), grad2(perm[B], x - 1, y), u),
+          lerp(grad2(perm[A + 1], x, y - 1), grad2(perm[B + 1], x - 1, y - 1), u),
+          v
+        ) * 0.45;
+      }
+
+      function noise3D(x, y, z) {
+        const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, Z = Math.floor(z) & 255;
+        x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z);
+        const u = fade(x), v = fade(y), w = fade(z);
+        const A = perm[X] + Y, AA = perm[A] + Z, AB = perm[A + 1] + Z;
+        const B = perm[X + 1] + Y, BA = perm[B] + Z, BB = perm[B + 1] + Z;
+        return lerp(
+          lerp(lerp(grad3(perm[AA], x, y, z), grad3(perm[BA], x - 1, y, z), u),
+               lerp(grad3(grad3 ? perm[AB] : 0, x, y - 1, z), grad3(perm[BB], x - 1, y - 1, z), u), v),
+          lerp(lerp(grad3(perm[AA + 1], x, y, z - 1), grad3(perm[BA + 1], x - 1, y, z - 1), u),
+               lerp(grad3(perm[AB + 1], x, y - 1, z - 1), grad3(perm[BB + 1], x - 1, y - 1, z - 1), u), v),
+          w
+        );
+      }
+
+      function fbm2D(x, y, octaves = 5, lacunarity = 2.02, gain = 0.5) {
+        let sum = 0, amp = 0.5, freq = 1.0, norm = 0;
+        for (let i = 0; i < octaves; i++) {
+          sum += amp * noise2D(x * freq, y * freq);
+          norm += amp;
+          freq *= lacunarity;
+          amp *= gain;
+        }
+        return sum / (norm || 1);
+      }
+
+      function ridged2D(x, y, octaves = 5, lacunarity = 2.1, gain = 0.52) {
+        let sum = 0, amp = 0.5, freq = 1.0, weight = 1.0;
+        for (let i = 0; i < octaves; i++) {
+          let n = 1.0 - Math.abs(noise2D(x * freq, y * freq) * 1.65);
+          n = Math.max(0, n);
+          n = n * n * weight;
+          weight = Math.min(1.0, Math.max(0.0, n * 1.8));
+          sum += n * amp;
+          freq *= lacunarity;
+          amp *= gain;
+        }
+        return sum;
+      }
+
+      return { noise2D, noise3D, fbm2D, ridged2D };
+    }
+
+    const noiseToolkit = createNoiseToolkit(20261125);
+
+    // --- Shared WebGL2 Renderer ---
+    const root = document.getElementById('canvas-root');
+    const htmlStage = document.getElementById('html-stage');
+    const renderer = new THREE_RAW.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      alpha: false,
+      stencil: false,
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.setAttribute('tabindex', '0');
+    renderer.domElement.addEventListener('dragstart', (e) => e.preventDefault());
+    renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+    root.appendChild(renderer.domElement);
+
+    const origBodyAppend = document.body.appendChild.bind(document.body);
+    document.body.appendChild = (node) => {
+      if (node === renderer.domElement) return node;
+      if (activeSceneGeneration && node && node.nodeType === 1 && node !== htmlStage) {
+        vanillaAddedDomNodes.push(node);
+      }
+      return origBodyAppend(node);
+    };
+
+    let gpuRendererName = 'WebGL2';
+    try {
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      gpuRendererName = dbg
+        ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+        : gl.getParameter(gl.RENDERER);
+    } catch (_) {}
+
+    // --- Scoped Lifecycle Tracking for Vanilla Three.js Scripts ---
+    const realRAF = window.requestAnimationFrame.bind(window);
+    const realCAF = window.cancelAnimationFrame.bind(window);
+    const realWinAddListener = window.addEventListener.bind(window);
+    const realWinRemoveListener = window.removeEventListener.bind(window);
+    let currentSceneGen = 0;
+    let activeSceneGeneration = 0;
+    let capturingVanillaEvents = false;
+    let vanillaListeners = [];
+    let vanillaAddedDomNodes = [];
+    let vanillaCallbacks = new Map();
+    let nextFakeRafId = 100000;
+
+    window.requestAnimationFrame = (cb) => {
+      if (capturingVanillaEvents || currentSceneGen > 0) {
+        const gen = activeSceneGeneration;
+        const id = nextFakeRafId++;
+        if (gen === currentSceneGen) {
+          vanillaCallbacks.set(id, cb);
+        }
+        return id;
+      }
+      return realRAF(cb);
+    };
+    window.cancelAnimationFrame = (id) => {
+      if (vanillaCallbacks.has(id)) {
+        vanillaCallbacks.delete(id);
+      } else {
+        realCAF(id);
+      }
+    };
+    window.addEventListener = (type, fn, opts) => {
+      if (capturingVanillaEvents) {
+        vanillaListeners.push({ type, fn, opts });
+      }
+      return realWinAddListener(type, fn, opts);
+    };
+
+    function cleanupVanillaGlobals() {
+      vanillaCallbacks.clear();
+      for (const l of vanillaListeners) {
+        try { realWinRemoveListener(l.type, l.fn, l.opts); } catch (_) {}
+      }
+      vanillaListeners = [];
+      for (const el of vanillaAddedDomNodes) {
+        try { el.remove(); } catch (_) {}
+      }
+      vanillaAddedDomNodes = [];
+    }
+
+    // --- Unified 3D Depth Parallax & WASD Camera Rig Helpers ---
+    const _fwd = new THREE.Vector3();
+    const _right = new THREE.Vector3();
+    const _up = new THREE.Vector3();
+    const _worldUp = new THREE.Vector3(0, 1, 0);
+    const _focal = new THREE.Vector3();
+    const _offset = new THREE.Vector3();
+    const _qYaw = new THREE.Quaternion();
+    const _qPitch = new THREE.Quaternion();
+    const _qOrbit = new THREE.Quaternion();
+    const _preTickPos = new THREE.Vector3();
+    const _scanTmp = new THREE.Vector3();
+
+    function measureHostSceneDepth(rt) {
+      const f = rt.renderFrames || 0;
+      const childCount = rt.scene?.children?.length || 0;
+      if (rt.targetFocalDist && f !== 0 && f !== 12 && f !== 45 && f !== 120 && childCount === rt.lastChildCount) {
+        rt.smoothFocalDist += (rt.targetFocalDist - rt.smoothFocalDist) * 0.08;
+        return;
+      }
+      rt.lastChildCount = childCount;
+      const cam = rt.camera;
+      const ctrlDist = rt.controls ? cam.position.distanceTo(rt.controls.target) : cam.position.length();
+      if (ctrlDist < 0.25) {
+        rt.targetFocalDist = 0;
+        rt.smoothFocalDist = 0;
+        rt.minClearance = 0;
+        return;
+      }
+      _fwd.set(0, 0, -1).applyQuaternion(cam.quaternion).normalize();
+      const maxValidRadius = Math.max(ctrlDist * 3.0, (cam.far || 1500) * 0.35);
+      const depths = [];
+      let minClear = Infinity;
+      let visited = 0;
+      if (rt.scene && typeof rt.scene.traverse === 'function') {
+        rt.scene.traverse((obj) => {
+          if (visited > 180 || !obj.visible) return;
+          if (obj.isMesh || obj.isPoints || obj.isInstancedMesh) {
+            visited++;
+            const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+            if (mat && mat.side === THREE.BackSide) return;
+            const geom = obj.geometry;
+            let surfR = 0;
+            if (geom) {
+              if (!geom.boundingSphere) {
+                try { geom.computeBoundingSphere(); } catch (_) {}
+              }
+              if (geom.boundingSphere) {
+                const me = obj.matrixWorld.elements;
+                const ws = Math.max(
+                  Math.hypot(me[0], me[1], me[2]),
+                  Math.hypot(me[4], me[5], me[6]),
+                  Math.hypot(me[8], me[9], me[10])
+                ) || 1;
+                surfR = geom.boundingSphere.radius * ws;
+                if (!isFinite(surfR) || surfR > maxValidRadius) return;
+                _scanTmp.copy(geom.boundingSphere.center).applyMatrix4(obj.matrixWorld);
+              } else {
+                obj.getWorldPosition(_scanTmp);
+              }
+            } else {
+              obj.getWorldPosition(_scanTmp);
+            }
+            const rel = _scanTmp.sub(cam.position);
+            const cd = rel.length();
+            // Only clamp lateral clearance against large solid nearby walls/cliffs, NEVER particles or small props!
+            if (obj.isMesh && !obj.isInstancedMesh && !(mat && mat.transparent) && surfR > cd * 0.48 && surfR < cd * 0.95) {
+              const clr = Math.max(0.6, cd - surfR * 0.65);
+              if (clr < minClear) minClear = clr;
+            }
+            const t = rel.dot(_fwd);
+            if (t > (cam.near || 0.1) * 1.2 && t < (cam.far || 1500) * 0.92) depths.push(t);
+          }
+        });
+      }
+      let fgDepth = null;
+      if (depths.length > 0) {
+        depths.sort((a, b) => a - b);
+        fgDepth = depths[Math.floor(depths.length * 0.3)];
+      }
+      rt.targetFocalDist = fgDepth !== null ? Math.min(ctrlDist, Math.max(fgDepth * 1.65, ctrlDist * 0.3)) : ctrlDist;
+      rt.minClearance = isFinite(minClear) ? minClear : rt.targetFocalDist;
+      if (!rt.smoothFocalDist) rt.smoothFocalDist = rt.targetFocalDist;
+      else rt.smoothFocalDist += (rt.targetFocalDist - rt.smoothFocalDist) * 0.08;
+    }
+
+    function restoreBaseCamera(rt) {
+      if (!rt || !rt.rigApplied || !rt.camera) return;
+      rt.camera.position.copy(rt.rigBasePos);
+      rt.camera.quaternion.copy(rt.rigBaseQuat);
+      if (rt.rigNearFarDirty) {
+        rt.camera.near = rt.rigBaseNear;
+        rt.camera.far = rt.rigBaseFar;
+        rt.camera.updateProjectionMatrix();
+        rt.rigNearFarDirty = false;
+      }
+      rt.camera.updateMatrixWorld(true);
+      rt.rigApplied = false;
+    }
+
+    function apply3DParallaxBeforeRender(rt) {
+      if (!rt || !rt.camera || isInteractive || !parallaxOn || parallaxStrength <= 0.001) return;
+      if (rt.sceneManagesOwnCamera) return;
+      const cam = rt.camera;
+      if (!cam.isPerspectiveCamera) return;
+
+      const rx = pointer.rawSmoothX;
+      const ry = pointer.rawSmoothY;
+      const softX = rx * (1.12 - 0.12 * rx * rx);
+      const softY = ry * (1.12 - 0.12 * ry * ry);
+      let alpha = softX * 0.072 * parallaxStrength;
+      let beta = softY * 0.045 * parallaxStrength;
+      if (Math.abs(alpha) < 1e-6 && Math.abs(beta) < 1e-6) return;
+
+      rt.rigBasePos.copy(cam.position);
+      rt.rigBaseQuat.copy(cam.quaternion);
+      rt.rigBaseNear = cam.near;
+      rt.rigBaseFar = cam.far;
+      rt.rigApplied = true;
+
+      cam.updateMatrixWorld();
+      measureHostSceneDepth(rt);
+      _fwd.set(0, 0, -1).applyQuaternion(cam.quaternion).normalize();
+      _right.set(1, 0, 0).applyQuaternion(cam.quaternion).normalize();
+      _up.set(0, 1, 0).applyQuaternion(cam.quaternion).normalize();
+      const upAxis = Math.abs(_fwd.y) > 0.92 ? _up : _worldUp;
+
+      const targetDist = rt.smoothFocalDist ?? (rt.controls ? cam.position.distanceTo(rt.controls.target) : cam.position.length());
+      if (targetDist < 0.25) {
+        _qYaw.setFromAxisAngle(upAxis, -alpha * 0.55);
+        _qPitch.setFromAxisAngle(_right, -beta * 0.45);
+        _qOrbit.multiplyQuaternions(_qYaw, _qPitch);
+        cam.quaternion.premultiply(_qOrbit);
+        cam.updateMatrixWorld(true);
+        return;
+      }
+
+      // Window-parallax pivot 42% behind foreground subject so floating subjects glide + reveal 3D depth!
+      const D = Math.max(0.5, targetDist) * 1.42;
+      const maxDisp = Math.max(0.35, (rt.minClearance || D) * 0.55);
+      const curDisp = D * Math.hypot(alpha, beta);
+      if (curDisp > maxDisp) {
+        const sc = maxDisp / curDisp;
+        alpha *= sc;
+        beta *= sc;
+      }
+
+      _focal.copy(cam.position).addScaledVector(_fwd, D);
+      _offset.copy(cam.position).sub(_focal);
+
+      _qYaw.setFromAxisAngle(upAxis, alpha);
+      _qPitch.setFromAxisAngle(_right, -beta);
+      _qOrbit.multiplyQuaternions(_qYaw, _qPitch);
+
+      _offset.applyQuaternion(_qOrbit);
+      cam.position.copy(_focal).add(_offset);
+      if (rt.rigBasePos.y > 0.05 && rt.rigBasePos.y < D * 0.28) {
+        const minY = rt.rigBasePos.y * 0.45;
+        if (cam.position.y < minY) cam.position.y = minY;
+      }
+      cam.quaternion.premultiply(_qOrbit);
+
+      const safeNear = Math.min(rt.rigBaseNear, Math.max(D * 0.0025, rt.rigBaseFar / 90000));
+      const safeFar = Math.max(rt.rigBaseFar, D * 5.0);
+      if (safeNear !== cam.near || safeFar !== cam.far) {
+        cam.near = safeNear;
+        cam.far = safeFar;
+        cam.updateProjectionMatrix();
+        rt.rigNearFarDirty = true;
+      }
+      cam.updateMatrixWorld(true);
+    }
+
+    function stepWasdMovement(rt, dt) {
+      if (!isInteractive || heldKeys.size === 0 || !rt || !rt.camera || !rt.controls) return;
+      const fwdIn = (heldKeys.has('w') || heldKeys.has('arrowup') ? 1 : 0) - (heldKeys.has('s') || heldKeys.has('arrowdown') ? 1 : 0);
+      const strIn = (heldKeys.has('d') || heldKeys.has('arrowright') ? 1 : 0) - (heldKeys.has('a') || heldKeys.has('arrowleft') ? 1 : 0);
+      const upIn  = (heldKeys.has('e') ? 1 : 0) - (heldKeys.has('q') ? 1 : 0);
+      if (!fwdIn && !strIn && !upIn) return;
+
+      const cam = rt.camera;
+      const ctrl = rt.controls;
+      const dist = Math.max(1.5, cam.position.distanceTo(ctrl.target));
+      const boost = heldKeys.has('shift') ? 2.6 : 1.0;
+      const step = dist * 0.85 * wasdSpeed * boost * dt;
+
+      _fwd.set(0, 0, -1).applyQuaternion(cam.quaternion).normalize();
+      _right.set(1, 0, 0).applyQuaternion(cam.quaternion).normalize();
+
+      const delta = new THREE.Vector3()
+        .addScaledVector(_fwd, fwdIn * step)
+        .addScaledVector(_right, strIn * step);
+      delta.y += upIn * step;
+
+      cam.position.add(delta);
+      ctrl.target.add(delta);
+      ctrl.update();
+    }
+
+    // --- Vanilla WebGLRenderer Proxy Hook ---
+    let stagingVanillaInstance = null;
+    window.__wallrusVanillaHook = {
+      capturing: false,
+      adoptVanillaRenderer() {
+        const proxy = new Proxy(renderer, {
+          get(target, prop) {
+            if (prop === 'setSize') {
+              return () => { target.setSize(window.innerWidth, window.innerHeight); };
+            }
+            if (prop === 'setPixelRatio') {
+              return (v) => { target.setPixelRatio(Math.min(v || 1, 2)); };
+            }
+            if (prop === 'render') {
+              return (vScene, vCamera) => {
+                if (stagingVanillaInstance && vCamera && !stagingVanillaInstance.vanillaCameraAdopted) {
+                  stagingVanillaInstance.adoptVanillaSceneAndCamera(vScene, vCamera);
+                }
+                const rt = activeRuntime;
+                if (rt && rt.isVanilla && vCamera === rt.camera) {
+                  if (isInteractive && rt.controls) rt.controls.update();
+                  apply3DParallaxBeforeRender(rt);
+                }
+                target.render(vScene, vCamera);
+                flushPendingScreenshot();
+              };
+            }
+            if (prop === 'dispose') {
+              return () => {};
+            }
+            const val = target[prop];
+            return typeof val === 'function' ? val.bind(target) : val;
+          },
+          set(target, prop, value) {
+            target[prop] = value;
+            return true;
+          }
+        });
+        if (stagingVanillaInstance) {
+          stagingVanillaInstance.isVanilla = true;
+        }
+        return proxy;
+      }
+    };
+
+    // --- Pointer, Power, FPS Cap, WASD & System State ---
+    let trackingScenePointerRead = false;
+    let sceneReadPointerThisTick = false;
+    const heldKeys = new Set();
+    const _ptrRaw = { smoothX: 0, smoothY: 0, nx: 0, ny: 0 };
+    const pointer = {
+      x: window.innerWidth * 0.5,
+      y: window.innerHeight * 0.5,
+      get nx() { if (trackingScenePointerRead) sceneReadPointerThisTick = true; return _ptrRaw.nx; },
+      set nx(v) { _ptrRaw.nx = v; },
+      get ny() { if (trackingScenePointerRead) sceneReadPointerThisTick = true; return _ptrRaw.ny; },
+      set ny(v) { _ptrRaw.ny = v; },
+      rawSmoothX: 0,
+      rawSmoothY: 0,
+      get smoothX() { if (trackingScenePointerRead) sceneReadPointerThisTick = true; return _ptrRaw.smoothX; },
+      set smoothX(v) { _ptrRaw.smoothX = v; },
+      get smoothY() { if (trackingScenePointerRead) sceneReadPointerThisTick = true; return _ptrRaw.smoothY; },
+      set smoothY(v) { _ptrRaw.smoothY = v; },
+      vx: 0,
+      vy: 0,
+      down: false,
+    };
+
+    const systemState = {
+      cpu_load: 0,
+      mem_percent: 0,
+      hour: new Date().getHours(),
+      minute: new Date().getMinutes(),
+      second: new Date().getSeconds(),
+      day_progress: 0.5,
+      is_night: false,
+    };
+
+    let isInteractive = false;
+    let isPowerPaused = false;
+    let targetFpsLimit = 60;
+    let parallaxOn = true;
+    let parallaxStrength = 1.0;
+    let wasdSpeed = 1.0;
+    let globalHudPosition = 'bottom';
+    let globalHudTheme = 'default';
+    let currentSceneFilename = 'scene.js';
+    let activeRuntime = null;
+    let toastTimer = null;
+    let pendingScreenshot = null;
+
+    function flushPendingScreenshot() {
+      if (!pendingScreenshot) return;
+      const req = pendingScreenshot;
+      pendingScreenshot = null;
+      try {
+        const dataUrl = renderer.domElement.toDataURL('image/png');
+        const b64 = dataUrl.split(',')[1] || '';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        fetch(`/__screenshot?id=${req.requestId}&w=${renderer.domElement.width}&h=${renderer.domElement.height}`, {
+          method: 'POST',
+          body: bytes,
+        }).catch((err) => {
+          postIPC({ type: 'screenshot_error', request_id: req.requestId, error: String(err) });
+        });
+      } catch (err) {
+        postIPC({ type: 'screenshot_error', request_id: req.requestId, error: String(err) });
+      }
+    }
+
+    function showToast(text, durationMs = 1800) {
+      if (document.getElementById('hud')?.classList.contains('hud-hidden')) return;
+      const el = document.getElementById('toast');
+      el.textContent = `> ${text}`;
+      el.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('visible'), durationMs);
+    }
+
+    function applyHudTheme(theme) {
+      const classes = Array.from(document.body.classList).filter((c) => c.startsWith('theme-'));
+      for (const c of classes) document.body.classList.remove(c);
+      const t = (theme || globalHudTheme || 'default').toLowerCase();
+      if (t && t !== 'default') {
+        document.body.classList.add(`theme-${t}`);
+      }
+    }
+
+    function applyHudPosition(pos) {
+      const hud = document.getElementById('hud');
+      if (!hud) return;
+      hud.className = '';
+      const p = (pos || globalHudPosition || 'bottom').toLowerCase();
+      if (p === 'hidden' || p === 'none' || p === 'off') {
+        hud.classList.add('hud-hidden');
+      } else if (['top', 'bottom-left', 'bottom-right', 'top-left', 'top-right', 'bar'].includes(p)) {
+        hud.classList.add(`pos-${p}`);
+      }
+    }
+
+    function syncParallaxUi() {
+      const lbl = document.getElementById('parallax-label');
+      const wrap = document.getElementById('parallax-wrap');
+      const slider = document.getElementById('parallax-slider');
+      const pct = document.getElementById('parallax-pct');
+      if (lbl) lbl.textContent = parallaxOn ? 'parallax:on' : 'parallax:off';
+      if (wrap) wrap.classList.toggle('is-off', !parallaxOn);
+      const pctVal = Math.round(parallaxStrength * 100);
+      if (slider) slider.value = String(pctVal);
+      if (pct) pct.textContent = `${pctVal}%`;
+    }
+
+    function setParallax(on, strength = parallaxStrength, persist = true) {
+      parallaxOn = Boolean(on);
+      parallaxStrength = Math.max(0, Math.min(2.5, Number(strength) || 0));
+      syncParallaxUi();
+      if (!parallaxOn) {
+        updatePointerCoords(window.innerWidth * 0.5, window.innerHeight * 0.5);
+      }
+      try {
+        htmlStage.contentWindow?.postMessage(
+          { wallrus: 'parallax', on: parallaxOn, strength: parallaxStrength },
+          '*'
+        );
+      } catch (_) {}
+      if (persist) {
+        fetch(`/__parallax?on=${parallaxOn ? 1 : 0}&strength=${parallaxStrength.toFixed(2)}`).catch(() => {});
+      }
+    }
+
+    async function syncHudConfig() {
+      try {
+        const link = document.getElementById('custom-hud-css');
+        if (link) link.href = `/custom-hud.css?t=${Date.now()}`;
+        const res = await fetch('/hud-config.json');
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg.position) globalHudPosition = cfg.position;
+          if (cfg.theme) globalHudTheme = cfg.theme;
+          if (cfg.filename) currentSceneFilename = cfg.filename;
+          if (typeof cfg.wasd_speed === 'number') {
+            wasdSpeed = cfg.wasd_speed;
+            try { htmlStage.contentWindow?.postMessage({ wallrus: 'wasd_speed', speed: wasdSpeed }, '*'); } catch (_) {}
+          }
+          const pOn = typeof cfg.parallax === 'boolean' ? cfg.parallax : parallaxOn;
+          const pStr = typeof cfg.parallax_strength === 'number' ? cfg.parallax_strength : parallaxStrength;
+          setParallax(pOn, pStr, false);
+          applyHudTheme(activeRuntime?.hudConfig?.theme || globalHudTheme);
+          applyHudPosition(activeRuntime?.hudConfig?.position || globalHudPosition);
+        }
+      } catch (_) {}
+    }
+    syncHudConfig();
+
+    function updatePointerCoords(px, py) {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      const newNx = (px / w) * 2 - 1;
+      const newNy = -((py / h) * 2 - 1);
+      pointer.vx = newNx - pointer.nx;
+      pointer.vy = newNy - pointer.ny;
+      pointer.x = px;
+      pointer.y = py;
+      pointer.nx = Math.max(-1, Math.min(1, newNx));
+      pointer.ny = Math.max(-1, Math.min(1, newNy));
+    }
+
+    realWinAddListener('pointermove', (e) => updatePointerCoords(e.clientX, e.clientY));
+    realWinAddListener('pointerdown', (e) => { pointer.down = true; updatePointerCoords(e.clientX, e.clientY); });
+    realWinAddListener('pointerup', () => { pointer.down = false; });
+
+    renderer.domElement.addEventListener('click', (e) => {
+      if (!activeRuntime || activeRuntime.dragDistance > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndc = new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(ndc, activeRuntime.camera);
+      for (const fn of activeRuntime.clickHandlers) {
+        try { fn({ raycaster, ndc, pointerEvent: e }); } catch (err) { console.error(err); }
+      }
+    });
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (activeRuntime) {
+        activeRuntime.downPos = { x: e.clientX, y: e.clientY };
+        activeRuntime.dragDistance = 0;
+      }
+    });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (activeRuntime && pointer.down && activeRuntime.downPos) {
+        activeRuntime.dragDistance = Math.hypot(
+          e.clientX - activeRuntime.downPos.x,
+          e.clientY - activeRuntime.downPos.y
+        );
+      }
+    });
+
+    function isMovementKey(k) {
+      return k === 'w' || k === 'a' || k === 's' || k === 'd' || k === 'q' || k === 'e' ||
+             k === 'shift' || k === 'arrowup' || k === 'arrowdown' || k === 'arrowleft' || k === 'arrowright';
+    }
+
+    let lastKeyHandledTime = 0;
+    let lastKeyHandledVal = '';
+
+    function triggerSceneKey(key, rawEvent = null) {
+      const kl = String(key).toLowerCase();
+      if (isMovementKey(kl)) return;
+
+      const now = performance.now();
+      if (key === lastKeyHandledVal && now - lastKeyHandledTime < 65) return;
+      lastKeyHandledTime = now;
+      lastKeyHandledVal = key;
+
+      if (kl === 'p' && isInteractive) {
+        setParallax(!parallaxOn, parallaxStrength, true);
+        showToast(parallaxOn ? `parallax on (${Math.round(parallaxStrength * 100)}%)` : 'parallax off', 1100);
+        return;
+      }
+      if (!activeRuntime) return;
+      if (kl === 'r') {
+        if (activeRuntime.isHtmlIframe) {
+          try { htmlStage.contentWindow?.postMessage({ wallrus: 'reset' }, '*'); } catch (_) {}
+        } else {
+          activeRuntime.resetCamera();
+        }
+        postIPC({ type: 'camera_reset' });
+        showToast('camera view reset to default');
+        return;
+      }
+      for (const fn of activeRuntime.keyHandlers) {
+        try { fn(key, rawEvent); } catch (err) { console.error(err); }
+      }
+    }
+
+    realWinAddListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        heldKeys.clear();
+        if (isInteractive) postIPC({ type: 'exit_interactive' });
+        return;
+      }
+      const kl = e.key.toLowerCase();
+      if (isInteractive && isMovementKey(kl)) {
+        heldKeys.add(kl);
+        try {
+          if (htmlStage.style.display === 'block') {
+            htmlStage.contentWindow?.postMessage({ wallrus: 'keystate', key: kl, down: true }, '*');
+          }
+        } catch (_) {}
+        return;
+      }
+      if (e.repeat) return;
+      const normalized = e.code === 'Space' ? ' ' : e.key;
+      triggerSceneKey(normalized, e);
+    });
+
+    realWinAddListener('keyup', (e) => {
+      const kl = e.key.toLowerCase();
+      heldKeys.delete(kl);
+      try {
+        if (htmlStage.style.display === 'block') {
+          htmlStage.contentWindow?.postMessage({ wallrus: 'keystate', key: kl, down: false }, '*');
+        }
+      } catch (_) {}
+    });
+    realWinAddListener('blur', () => heldKeys.clear());
+
+    document.getElementById('btn-exit').addEventListener('click', (e) => {
+      e.stopPropagation();
+      postIPC({ type: 'exit_interactive' });
+    });
+    document.getElementById('btn-parallax').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setParallax(!parallaxOn, parallaxStrength, true);
+      showToast(parallaxOn ? `parallax on (${Math.round(parallaxStrength * 100)}%)` : 'parallax off', 1100);
+    });
+    const parallaxSlider = document.getElementById('parallax-slider');
+    for (const evName of ['pointerdown', 'pointermove', 'click']) {
+      parallaxSlider.addEventListener(evName, (e) => e.stopPropagation());
+    }
+    parallaxSlider.addEventListener('input', (e) => {
+      e.stopPropagation();
+      const val = Number(parallaxSlider.value) / 100;
+      setParallax(true, val, false);
+    });
+    parallaxSlider.addEventListener('change', (e) => {
+      e.stopPropagation();
+      const val = Number(parallaxSlider.value) / 100;
+      setParallax(true, val, true);
+      showToast(`parallax depth: ${Math.round(val * 100)}%`, 950);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeRuntime) {
+        if (activeRuntime.isHtmlIframe) {
+          try { htmlStage.contentWindow?.postMessage({ wallrus: 'reset' }, '*'); } catch (_) {}
+        } else {
+          activeRuntime.resetCamera();
+        }
+        postIPC({ type: 'camera_reset' });
+        showToast('camera view reset to default');
+      }
+    });
+
+    function buildHudControls(title, controlsList, hudMeta = null) {
+      const sceneCssEl = document.getElementById('scene-hud-css');
+      if (sceneCssEl) sceneCssEl.textContent = hudMeta?.css || '';
+      applyHudTheme(hudMeta?.theme || globalHudTheme);
+      applyHudPosition(hudMeta?.position || globalHudPosition);
+
+      const cleanLabel = hudMeta?.label || currentSceneFilename || title || 'scene.js';
+      document.getElementById('hud-title').textContent = cleanLabel;
+      const container = document.getElementById('hud-controls');
+      const sep = document.getElementById('hud-ctrl-sep');
+      container.innerHTML = '';
+      if (!controlsList || !controlsList.length) {
+        sep.style.display = 'none';
+        return;
+      }
+      sep.style.display = 'inline';
+      for (const item of controlsList) {
+        const btn = document.createElement('button');
+        btn.className = 'chip';
+        const kbd = document.createElement('kbd');
+        const shortKey = item.key.toLowerCase() === 'space' ? 'spc' : item.key.toLowerCase();
+        kbd.textContent = `[${shortKey}]`;
+        const lbl = document.createElement('span');
+        lbl.textContent = item.label.toLowerCase();
+        btn.append(kbd, lbl);
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const k = item.key.toLowerCase() === 'space' ? ' ' : item.key;
+          triggerSceneKey(k, null);
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function disposeHierarchy(scene) {
+      if (!scene || typeof scene.traverse !== 'function') return;
+      scene.traverse((obj) => {
+        if (obj.geometry && typeof obj.geometry.dispose === 'function') obj.geometry.dispose();
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            for (const val of Object.values(m)) {
+              if (val && typeof val.dispose === 'function') val.dispose();
+            }
+            if (typeof m.dispose === 'function') m.dispose();
+          }
+        }
+      });
+    }
+
+    function createSceneInstance() {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060913);
+
+      const camera = new THREE.PerspectiveCamera(
+        55,
+        window.innerWidth / Math.max(1, window.innerHeight),
+        0.1,
+        1500
+      );
+      camera.position.set(0, 4, 12);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.065;
+      controls.rotateSpeed = 0.72;
+      controls.zoomSpeed = 0.85;
+      controls.panSpeed = 0.65;
+      controls.maxPolarAngle = Math.PI * 0.495;
+      controls.minDistance = 0.5;
+      controls.maxDistance = 500.0;
+      controls.enabled = isInteractive;
+
+      const instance = {
+        scene,
+        camera,
+        controls,
+        composer: null,
+        bloomPass: null,
+        cleanupFn: null,
+        tickFns: [],
+        keyHandlers: [],
+        clickHandlers: [],
+        eventHandlers: [],
+        resizeHandlers: [],
+        initialCamPos: null,
+        initialTarget: null,
+        isVanilla: false,
+        isHtmlIframe: false,
+        vanillaCameraAdopted: false,
+        sceneManagesOwnCamera: false,
+        rigApplied: false,
+        rigNearFarDirty: false,
+        rigBasePos: new THREE.Vector3(),
+        rigBaseQuat: new THREE.Quaternion(),
+        rigBaseNear: 0.1,
+        rigBaseFar: 1500,
+        renderFrames: 0,
+        guardrailTripped: false,
+        startTime: performance.now() * 0.001,
+        dragDistance: 0,
+        downPos: null,
+        title: 'Untitled Scene',
+        controlsMeta: [],
+        adoptVanillaSceneAndCamera(vScene, vCamera) {
+          this.vanillaCameraAdopted = true;
+          this.scene = vScene;
+          this.camera = vCamera;
+          try { this.controls.dispose(); } catch (_) {}
+          this.controls = new OrbitControls(vCamera, renderer.domElement);
+          this.controls.enableDamping = true;
+          this.controls.dampingFactor = 0.065;
+          this.controls.enabled = isInteractive;
+          this.initialCamPos = vCamera.position.clone();
+          this.initialTarget = this.controls.target.clone();
+          if (vCamera.isPerspectiveCamera) {
+            vCamera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+            vCamera.updateProjectionMatrix();
+          }
+        },
+        applySavedPose(pose) {
+          if (!pose || !Array.isArray(pose.position) || !Array.isArray(pose.target)) return;
+          restoreBaseCamera(this);
+          this.camera.position.fromArray(pose.position);
+          this.controls.target.fromArray(pose.target);
+          this.controls.update();
+          this.restoredPose = true;
+        },
+        resetCamera() {
+          restoreBaseCamera(this);
+          if (this.initialCamPos && this.initialTarget) {
+            this.camera.position.copy(this.initialCamPos);
+            this.controls.target.copy(this.initialTarget);
+            this.controls.update();
+          }
+        },
+        dispose() {
+          try { if (typeof this.cleanupFn === 'function') this.cleanupFn(); } catch (_) {}
+          try { this.controls.dispose(); } catch (_) {}
+          try { if (this.composer) this.composer.dispose(); } catch (_) {}
+          disposeHierarchy(this.scene);
+        }
+      };
+
+      const ctx = {
+        THREE,
+        scene,
+        camera,
+        renderer,
+        controls,
+        noise: noiseToolkit,
+        pointer,
+        system: systemState,
+        get width() { return window.innerWidth; },
+        get height() { return window.innerHeight; },
+        get aspect() { return window.innerWidth / Math.max(1, window.innerHeight); },
+        get interactive() { return isInteractive; },
+        get parallax() { return parallaxOn; },
+        get parallaxStrength() { return parallaxOn ? parallaxStrength : 0; },
+        dt: 0.016,
+        elapsed: 0,
+        enableBloom(opts = {}) {
+          const strength = opts.strength ?? 0.55;
+          const radius = opts.radius ?? 0.42;
+          const threshold = opts.threshold ?? 0.72;
+          const composer = new EffectComposer(renderer);
+          composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          composer.setSize(window.innerWidth, window.innerHeight);
+          const renderPass = new RenderPass(scene, camera);
+          const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            strength,
+            radius,
+            threshold
+          );
+          const outputPass = new OutputPass();
+          composer.addPass(renderPass);
+          composer.addPass(bloomPass);
+          composer.addPass(outputPass);
+          instance.composer = composer;
+          instance.bloomPass = bloomPass;
+          return bloomPass;
+        },
+        onTick(fn) { instance.tickFns.push(fn); },
+        onKey(fn) { instance.keyHandlers.push(fn); },
+        onClick(fn) { instance.clickHandlers.push(fn); },
+        onEvent(fn) { instance.eventHandlers.push(fn); },
+        onResize(fn) { instance.resizeHandlers.push(fn); },
+        hud: {
+          setPosition(pos) {
+            instance.hudConfig = Object.assign({}, instance.hudConfig, { position: pos });
+            applyHudPosition(pos);
+          },
+          setTheme(theme) {
+            instance.hudConfig = Object.assign({}, instance.hudConfig, { theme });
+            applyHudTheme(theme);
+          },
+          setCss(cssText) {
+            instance.hudConfig = Object.assign({}, instance.hudConfig, { css: cssText });
+            const el = document.getElementById('scene-hud-css');
+            if (el) el.textContent = cssText || '';
+          },
+          setVars(varsObj) {
+            const rules = Object.entries(varsObj || {}).map(([k, v]) => `${k}: ${v};`).join(' ');
+            this.setCss(`:root { ${rules} }`);
+          },
+          hide() { this.setPosition('hidden'); },
+        },
+        toast: showToast,
+      };
+
+      instance.ctx = ctx;
+      return instance;
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data || !e.data.wallrusHtml) return;
+      if (e.data.wallrusHtml === 'key') triggerSceneKey(e.data.key);
+      else console.info('[wallrus] html adapter: ' + e.data.wallrusHtml);
+    });
+
+    let latestLoadSeq = 0;
+
+    async function loadHtmlScene(version, requestId, savedPose = null) {
+      const mySeq = ++latestLoadSeq;
+      cleanupVanillaGlobals();
+      currentSceneGen = 0;
+      activeSceneGeneration = 0;
+      const old = activeRuntime;
+      if (old) old.dispose();
+
+      const staging = createSceneInstance();
+      staging.isHtmlIframe = true;
+      staging.title = 'Standalone HTML Scene';
+      activeRuntime = staging;
+
+      root.style.display = 'none';
+      htmlStage.style.display = 'block';
+      htmlStage.onload = async () => {
+        if (mySeq !== latestLoadSeq) return;
+        let pageTitle = '';
+        try { pageTitle = (htmlStage.contentDocument.title || '').trim(); } catch (_) {}
+        staging.title = pageTitle || 'Standalone HTML Scene';
+        await syncHudConfig();
+        if (mySeq !== latestLoadSeq) return;
+        try {
+          const cw = htmlStage.contentWindow;
+          cw.postMessage({ wallrus: 'interactive', on: isInteractive }, '*');
+          cw.postMessage({ wallrus: 'parallax', on: parallaxOn, strength: parallaxStrength }, '*');
+          cw.postMessage({ wallrus: 'wasd_speed', speed: wasdSpeed }, '*');
+          if (savedPose) cw.postMessage({ wallrus: 'pose', pose: savedPose }, '*');
+        } catch (_) {}
+        buildHudControls(staging.title, [], { label: staging.title });
+        postIPC({
+          type: 'scene_loaded',
+          request_id: requestId,
+          ok: true,
+          title: staging.title,
+          controls: [],
+          gpu_renderer: gpuRendererName,
+        });
+      };
+      for (let i = 0; i < 40; i++) {
+        if (mySeq !== latestLoadSeq) return;
+        try { const r = await fetch(`/scene.html?v=${version}`, { cache: 'no-store' }); if (r.ok) break; } catch (_) {}
+        await new Promise((res) => setTimeout(res, 150));
+      }
+      if (mySeq !== latestLoadSeq) return;
+      htmlStage.src = `/scene.html?v=${version}`;
+    }
+
+    async function loadSceneFromUrl(url, requestId, savedPose = null) {
+      const mySeq = ++latestLoadSeq;
+      htmlStage.style.display = 'none';
+      htmlStage.src = 'about:blank';
+      root.style.display = 'block';
+
+      const staging = createSceneInstance();
+      stagingVanillaInstance = staging;
+      shaderCompileErrors = [];
+      capturingStagingErrors = true;
+      window.wallrus = staging.ctx;
+      window.wallengine = staging.ctx;
+
+      const nextGen = ++currentSceneGen;
+      activeSceneGeneration = nextGen;
+      const prevCallbacks = new Map(vanillaCallbacks);
+      vanillaCallbacks.clear();
+      window.__wallrusVanillaHook.capturing = true;
+      capturingVanillaEvents = true;
+
+      try {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        renderer.autoClear = true;
+
+        // Run the shared canonical Scene Checker (identical to wallrus.pages.dev upload check!)
+        const srcResp = await fetch(url, { cache: 'no-store' });
+        if (srcResp.ok) {
+          const srcText = await srcResp.text();
+          const check = validateSceneSource(srcText, 'js', {
+            maxBytes: SCENE_LIMITS.maxLocalBytes,
+            strictSilent: false,
+            strictNetwork: false,
+          });
+          if (!check.ok) throw new Error(check.error);
+        }
+
+        const mod = await import(url);
+        if (mySeq !== latestLoadSeq) {
+          window.__wallrusVanillaHook.capturing = false;
+          capturingVanillaEvents = false;
+          capturingStagingErrors = false;
+          stagingVanillaInstance = null;
+          staging.dispose();
+          return;
+        }
+        window.__wallrusVanillaHook.capturing = false;
+        capturingVanillaEvents = false;
+
+        const meta = mod.meta || mod.default?.meta || {};
+        staging.title = meta.title || (staging.isVanilla ? 'Three.js Scene (Auto-Adapted)' : 'Three.js Live Scene');
+        staging.controlsMeta = Array.isArray(meta.controls) ? meta.controls : [];
+        if (meta.hud) staging.hudConfig = Object.assign({}, meta.hud);
+
+        const setupFn = mod.setup || mod.default?.setup || (typeof mod.default === 'function' ? mod.default : null);
+        const tickFn = mod.tick || mod.default?.tick || null;
+
+        if (setupFn) {
+          const maybeCleanup = await setupFn(staging.ctx);
+          if (typeof maybeCleanup === 'function') staging.cleanupFn = maybeCleanup;
+        }
+        if (tickFn) {
+          staging.tickFns.push(tickFn);
+        }
+
+        staging.initialCamPos = staging.camera.position.clone();
+        staging.initialTarget = staging.controls.target.clone();
+        staging.controls.update();
+
+        if (savedPose) {
+          staging.applySavedPose(savedPose);
+        }
+
+        if (staging.isVanilla) {
+          const initialCbs = Array.from(vanillaCallbacks.entries());
+          vanillaCallbacks.clear();
+          for (const [, cb] of initialCbs) {
+            cb(performance.now());
+          }
+        } else {
+          renderer.compile(staging.scene, staging.camera);
+          staging.ctx.dt = 0.016;
+          staging.ctx.elapsed = 0.016;
+          if (staging.restoredPose) {
+            const prevInter = isInteractive;
+            isInteractive = true;
+            for (const fn of staging.tickFns) fn(staging.ctx);
+            isInteractive = false;
+            for (const fn of staging.tickFns) fn(staging.ctx);
+            isInteractive = prevInter;
+          } else {
+            for (const fn of staging.tickFns) fn(staging.ctx);
+          }
+        }
+
+        if (shaderCompileErrors.some((msg) => msg.includes('Shader Error') || msg.includes('ERROR:'))) {
+          throw new Error('GLSL Shader Compilation Failed:\n' + shaderCompileErrors.join('\n'));
+        }
+
+        capturingStagingErrors = false;
+        stagingVanillaInstance = null;
+
+        const old = activeRuntime;
+        activeRuntime = staging;
+        if (old) old.dispose();
+
+        await syncHudConfig();
+        buildHudControls(activeRuntime.title, activeRuntime.controlsMeta, activeRuntime.hudConfig);
+
+        postIPC({
+          type: 'scene_loaded',
+          request_id: requestId,
+          ok: true,
+          title: activeRuntime.title,
+          controls: activeRuntime.controlsMeta,
+          gpu_renderer: gpuRendererName,
+        });
+      } catch (err) {
+        window.__wallrusVanillaHook.capturing = false;
+        capturingVanillaEvents = false;
+        capturingStagingErrors = false;
+        stagingVanillaInstance = null;
+        vanillaCallbacks = prevCallbacks;
+        currentSceneGen--;
+        activeSceneGeneration = currentSceneGen;
+        staging.dispose();
+
+        const errMsg = err?.stack || String(err);
+        origErr('[Wallrus Rollback]', errMsg);
+        postIPC({
+          type: 'scene_loaded',
+          request_id: requestId,
+          ok: false,
+          error: errMsg,
+          rolled_back: Boolean(activeRuntime),
+          gpu_renderer: gpuRendererName,
+        });
+      }
+    }
+
+    // --- Daemon -> WebView Bridge ---
+    window.__wallrusBridge = {
+      loadScene(version, requestId, isHtml = false, savedPose = null) {
+        if (isHtml) {
+          loadHtmlScene(version, requestId, savedPose);
+        } else {
+          loadSceneFromUrl(`/scene.js?v=${version}`, requestId, savedPose);
+        }
+      },
+      setInteractive(active) {
+        const changed = isInteractive !== Boolean(active);
+        if (activeRuntime && !activeRuntime.isHtmlIframe) {
+          restoreBaseCamera(activeRuntime);
+        }
+        isInteractive = Boolean(active);
+        if (!isInteractive) heldKeys.clear();
+        document.body.classList.toggle('interactive', isInteractive);
+        try {
+          if (htmlStage.style.display === 'block') {
+            htmlStage.contentWindow?.postMessage({ wallrus: 'interactive', on: isInteractive }, '*');
+            if (isInteractive) htmlStage.focus();
+          }
+        } catch (_) {}
+        if (activeRuntime && activeRuntime.controls && !activeRuntime.isHtmlIframe) {
+          activeRuntime.controls.enabled = isInteractive;
+          if (isInteractive) activeRuntime.controls.update();
+        }
+        if (isInteractive) {
+          isPowerPaused = false;
+          try { window.focus(); renderer.domElement.focus(); } catch (_) {}
+          if (changed) {
+            showToast('interactive mode [wasd:move  esc:pin]', 1600);
+          }
+        } else if (changed) {
+          // Only persist parent camera directly for .js scenes; .html iframe posts its own camera_parked!
+          if (activeRuntime && !activeRuntime.isHtmlIframe && activeRuntime.camera && activeRuntime.controls) {
+            const p = activeRuntime.camera.position;
+            const t = activeRuntime.controls.target;
+            postIPC({
+              type: 'camera_parked',
+              position: [p.x, p.y, p.z],
+              target: [t.x, t.y, t.z],
+            });
+          }
+          showToast('pinned camera to desktop', 1000);
+        }
+      },
+      refreshHud(position, theme) {
+        if (position) globalHudPosition = position;
+        if (theme) globalHudTheme = theme;
+        syncHudConfig();
+      },
+      setPowerPolicy(paused, fpsLimit) {
+        isPowerPaused = Boolean(paused);
+        if (typeof fpsLimit === 'number' && fpsLimit > 0) {
+          targetFpsLimit = fpsLimit;
+        }
+      },
+      triggerKey(key) {
+        triggerSceneKey(key, null);
+      },
+      setKeyState(key, down) {
+        const kl = String(key).toLowerCase();
+        if (down && isInteractive) heldKeys.add(kl);
+        else heldKeys.delete(kl);
+        try {
+          if (htmlStage.style.display === 'block') {
+            htmlStage.contentWindow?.postMessage({ wallrus: 'keystate', key: kl, down: Boolean(down && isInteractive) }, '*');
+          }
+        } catch (_) {}
+      },
+      updateSystem(sys, cursorX, cursorY) {
+        Object.assign(systemState, sys);
+        if (!isInteractive && parallaxOn && typeof cursorX === 'number' && typeof cursorY === 'number') {
+          updatePointerCoords(cursorX, cursorY);
+          if (htmlStage.style.display === 'block') {
+            try {
+              const cx = Math.max(-1, Math.min(1, (cursorX / Math.max(1, innerWidth)) * 2 - 1));
+              const cy = Math.max(-1, Math.min(1, (cursorY / Math.max(1, innerHeight)) * 2 - 1));
+              htmlStage.contentWindow?.postMessage({ wallrus: 'cursor', x: cx, y: cy }, '*');
+            } catch (_) {}
+          }
+        }
+      },
+      dispatchEvent(name, payload) {
+        if (!activeRuntime) return;
+        for (const fn of activeRuntime.eventHandlers) {
+          try { fn(name, payload); } catch (err) { console.error(err); }
+        }
+      },
+      captureScreenshot(requestId) {
+        if (activeRuntime && activeRuntime.isHtmlIframe) {
+          try { htmlStage.contentWindow?.postMessage({ wallrus: 'screenshot', requestId }, '*'); } catch (_) {}
+        } else {
+          pendingScreenshot = { requestId };
+          // Fallback when display is asleep or rAF is suspended (e.g. headless/SSH verification on macOS/Wayland)
+          setTimeout(() => {
+            if (pendingScreenshot && pendingScreenshot.requestId === requestId) {
+              if (activeRuntime && !activeRuntime.isHtmlIframe && !activeRuntime.isVanilla) {
+                try {
+                  restoreBaseCamera(activeRuntime);
+                  apply3DParallaxBeforeRender(activeRuntime);
+                  if (activeRuntime.composer) {
+                    activeRuntime.composer.render(0.016);
+                  } else {
+                    renderer.render(activeRuntime.scene, activeRuntime.camera);
+                  }
+                } catch (_) {}
+              }
+              flushPendingScreenshot();
+            }
+          }, 110);
+        }
+      },
+    };
+
+    realWinAddListener('resize', () => {
+      const w = Math.max(1, window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
+      renderer.setSize(w, h);
+      if (activeRuntime && activeRuntime.camera) {
+        if (activeRuntime.camera.isPerspectiveCamera) {
+          activeRuntime.camera.aspect = w / h;
+          activeRuntime.camera.updateProjectionMatrix();
+        }
+        if (activeRuntime.composer) activeRuntime.composer.setSize(w, h);
+        for (const fn of activeRuntime.resizeHandlers) {
+          try { fn(w, h); } catch (_) {}
+        }
+      }
+    });
+
+    // --- Power-Aware & FPS-Capped Render Loop ---
+    let lastFrameTime = performance.now();
+    let lastRenderedAt = 0;
+    let fpsFrames = 0;
+    let fpsWindowStart = lastFrameTime;
+
+    function animate(now) {
+      realRAF(animate);
+
+      if (isPowerPaused && !isInteractive && !pendingScreenshot) {
+        if (now - fpsWindowStart >= 1000) {
+          fpsFrames = 0;
+          fpsWindowStart = now;
+          postIPC({ type: 'telemetry', fps: 0.0, gpu_renderer: gpuRendererName });
+        }
+        lastFrameTime = now;
+        return;
+      }
+
+      if (!isInteractive && targetFpsLimit > 0 && targetFpsLimit < 120 && !pendingScreenshot) {
+        const minInterval = 1000 / (targetFpsLimit + 2);
+        if (now - lastRenderedAt < minInterval) return;
+      }
+      lastRenderedAt = now;
+
+      const rawDt = (now - lastFrameTime) * 0.001;
+      lastFrameTime = now;
+      const dt = Math.min(0.05, Math.max(0.0001, rawDt));
+
+      const targetNx = (!isInteractive && parallaxOn) ? pointer.nx : 0;
+      const targetNy = (!isInteractive && parallaxOn) ? pointer.ny : 0;
+      const smoothRate = 1.0 - Math.exp(-dt * 7.0);
+      pointer.rawSmoothX += (targetNx - pointer.rawSmoothX) * smoothRate;
+      pointer.rawSmoothY += (targetNy - pointer.rawSmoothY) * smoothRate;
+      const effScale = parallaxOn ? parallaxStrength : 0;
+      pointer.smoothX = pointer.rawSmoothX * effScale;
+      pointer.smoothY = pointer.rawSmoothY * effScale;
+      pointer.vx *= 0.9;
+      pointer.vy *= 0.9;
+
+      if (activeRuntime && !activeRuntime.isHtmlIframe) {
+        restoreBaseCamera(activeRuntime);
+        stepWasdMovement(activeRuntime, dt);
+
+        if (activeRuntime.isVanilla) {
+          const batch = Array.from(vanillaCallbacks.values());
+          vanillaCallbacks.clear();
+          activeSceneGeneration = currentSceneGen;
+          for (const cb of batch) {
+            try { cb(now); } catch (err) {
+              postIPC({ type: 'runtime_error', message: err?.stack || String(err) });
+            }
+          }
+        } else {
+          const ctx = activeRuntime.ctx;
+          ctx.dt = dt;
+          ctx.elapsed = now * 0.001 - activeRuntime.startTime;
+
+          if (isInteractive) activeRuntime.controls.update();
+
+          try {
+            _preTickPos.copy(activeRuntime.camera.position);
+            sceneReadPointerThisTick = false;
+            trackingScenePointerRead = true;
+            for (const fn of activeRuntime.tickFns) fn(ctx);
+            trackingScenePointerRead = false;
+            // Only skip host 3D parallax if the scene BOTH read ctx.pointer AND drove camera.position itself!
+            if (!isInteractive && sceneReadPointerThisTick && activeRuntime.camera.position.distanceToSquared(_preTickPos) > 1e-6) {
+              activeRuntime.sceneManagesOwnCamera = true;
+            }
+            apply3DParallaxBeforeRender(activeRuntime);
+
+            if (activeRuntime.composer) {
+              activeRuntime.composer.render(dt);
+            } else {
+              renderer.render(activeRuntime.scene, activeRuntime.camera);
+            }
+
+            // Anti-game complexity guardrail check after warmup
+            activeRuntime.renderFrames++;
+            if (activeRuntime.renderFrames > 180 && !activeRuntime.guardrailTripped && renderer.info?.render) {
+              const calls = renderer.info.render.calls || 0;
+              const tris = renderer.info.render.triangles || 0;
+              if (calls > 3500 || tris > 10000000) {
+                activeRuntime.guardrailTripped = true;
+                postIPC({
+                  type: 'runtime_error',
+                  message: `Scene exceeds wallpaper complexity budget (${calls} draw calls, ${tris} triangles). Full games are not supported as desktop wallpapers.`,
+                });
+              }
+            }
+
+            flushPendingScreenshot();
+          } catch (err) {
+            postIPC({ type: 'runtime_error', message: err?.stack || String(err) });
+          }
+        }
+      }
+
+      fpsFrames++;
+      if (now - fpsWindowStart >= 1000) {
+        const fps = (fpsFrames * 1000) / (now - fpsWindowStart);
+        fpsFrames = 0;
+        fpsWindowStart = now;
+        postIPC({ type: 'telemetry', fps: Math.round(fps * 10) / 10, gpu_renderer: gpuRendererName });
+      }
+    }
+
+    realRAF(animate);
+    postIPC({ type: 'host_ready', gpu_renderer: gpuRendererName });
+  </script>
+</body>
+</html>

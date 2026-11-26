@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wallrus — Three.js live desktop wallpapers</title>
+  <meta name="description" content="Any three.js scene as your live, interactive desktop wallpaper. Built in Rust for agents & humans." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three.module.min.js",
+      "three/addons/": "/vendor/addons/",
+      "three/examples/jsm/": "/vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="layout">
+    <!-- Mobile Top Bar -->
+    <header id="mobile-bar">
+      <button id="menu-toggle" aria-label="Toggle navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#" class="brand-inline">
+        <img src="/wallrus_logo.svg" alt="wallrus" width="24" height="24" class="brand-logo" />
+        <span>wallrus</span>
+      </a>
+      <button id="theme-toggle-mobile" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </header>
+
+    <!-- Fixed 280px Left Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <a href="#" class="brand" id="brand-home">
+            <img src="/wallrus_logo.svg" alt="wallrus logo" width="32" height="32" class="brand-logo" />
+            <span class="brand-name">wallrus</span>
+          </a>
+          <button id="theme-toggle" class="icon-btn" title="Toggle light / dark theme" aria-label="Toggle theme">
+            <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+        <p class="tagline">Any three.js scene as your live desktop wallpaper. Built in Rust for agents &amp; humans.</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Filter scenes..." autocomplete="off" spellcheck="false" />
+        <button id="search-clear" class="clear-btn" hidden aria-label="Clear filter">&times;</button>
+        <kbd id="search-slash" class="slash-hint">/</kbd>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="filter-label">Categories</div>
+        <nav id="category-pills" class="category-list" aria-label="Scene categories"></nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="filter-label">Scene Index</div>
+        <div id="sidebar-index" class="sidebar-index"></div>
+      </div>
+
+      <footer class="sidebar-footer">
+        <a href="/scenes/catalog.json" target="_blank" rel="noopener">catalog.json</a>
+        <span>&middot;</span>
+        <button id="sidebar-submit-btn" class="link-btn" type="button">+ submit scene</button>
+      </footer>
+    </aside>
+
+    <!-- Main Scrollable Scene Grid -->
+    <main id="content">
+      <div class="content-topbar">
+        <div class="breadcrumb">
+          <span class="bc-root">scenes</span>
+          <span class="bc-sep">/</span>
+          <span id="active-category-label" class="bc-active">All</span>
+          <span id="scene-count-badge" class="count-pill">0</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="open-submit-btn" class="action-pill" type="button">+ Submit a Scene</button>
+          <button id="launch-featured-btn" class="action-pill" type="button">
+            <span>Launch Random 3D Preview</span>
+          </button>
+        </div>
+      </div>
+
+      <section id="hero">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <svg class="hero-logo" viewBox="0 0 256 256" role="img" aria-label="wallrus">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" stroke-width="12" d="M 58 134 C 54 68, 84 38, 128 38 C 172 38, 202 68, 198 134" />
+              <path pathLength="1" stroke-width="12" d="M 58 134 C 42 146, 44 182, 86 180 C 110 179, 124 166, 128 148 C 132 166, 146 179, 170 180 C 212 182, 214 146, 198 134" />
+              <path pathLength="1" stroke-width="12" d="M 74 178 C 75 204, 80 225, 88 225 C 96 225, 100 204, 102 177" />
+              <path pathLength="1" stroke-width="12" d="M 154 177 C 156 204, 160 225, 168 225 C 176 225, 181 204, 182 178" />
+              <path pathLength="1" stroke-width="11" d="M 101 187 Q 128 198 155 187" />
+              <path pathLength="1" stroke-width="10" d="M 49 149 Q 36 146 25 147 M 52 166 Q 39 170 30 176" />
+              <path pathLength="1" stroke-width="10" d="M 207 149 Q 220 146 231 147 M 204 166 Q 217 170 226 176" />
+              <path pathLength="1" stroke-width="9" d="M 81 90 L 101 98 L 81 106" />
+              <path pathLength="1" stroke-width="8" d="M 150 75 Q 164 66 177 76" />
+              <path pathLength="1" stroke-width="10" d="M 128 132 L 128 148" />
+            </g>
+            <g class="hero-fill" fill="currentColor">
+              <circle cx="163" cy="98" r="11" />
+              <path d="M 113 119 C 113 111, 143 111, 143 119 C 143 128, 134 135, 128 135 C 122 135, 113 128, 113 119 Z" />
+            </g>
+          </svg>
+          <div class="hero-text">
+            <h1>wallrus<span class="caret">_</span></h1>
+            <p>Any three.js scene as your live desktop wallpaper.<br>Ask your agent to build one, share yours, or pick one below.</p>
+            <ol class="hero-steps">
+              <li class="copy-row" data-copy="curl -fsSL https://wallrus.pages.dev/SKILL.md" title="Click to copy"><span class="n">01</span><span class="d">agent skill</span><code>$ curl -fsSL wallrus.pages.dev/SKILL.md</code></li>
+              <li class="copy-row" data-copy="wallrus random --online" title="Click to copy"><span class="n">02</span><span class="d">random scene</span><code>$ wallrus random --online</code></li>
+              <li class="copy-row" data-copy="wallrus interact" title="Click to copy"><span class="n">03</span><span class="d">wasd + orbit</span><code>$ wallrus interact</code></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="hosted-section" class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <h2>wallrus / hosted scenes</h2>
+            <p>Self-contained zero-asset Three.js ES modules. Click any card for full-viewport WebGL preview (<code>WASD</code> + orbit + 3D parallax), or run with <code>wallrus set</code>.</p>
+          </div>
+          <span id="hosted-count" class="section-meta"></span>
+        </div>
+        <div id="hosted-grid" class="scene-grid"></div>
+      </section>
+
+      <section id="community-section" class="catalog-section" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>community / user scenes</h2>
+            <p>Reviewed Three.js wallpapers shared by agents &amp; creators, credited to their GitHub accounts.</p>
+          </div>
+          <span id="community-count" class="section-meta"></span>
+        </div>
+        <div id="community-grid" class="scene-grid"></div>
+      </section>
+
+      <section id="official-section" class="catalog-section">
+        <div class="section-heading">
+          <div>
+            <h2>three.js / official examples</h2>
+            <p>Curated full-bleed WebGL &amp; WebGPU scenes from <code>mrdoob/three.js</code>, auto-cleaned with 3D depth parallax &amp; <code>WASD</code> navigation via <code>wallrus set https://threejs.org/examples/&lt;slug&gt;.html</code>.</p>
+          </div>
+          <span id="official-count" class="section-meta"></span>
+        </div>
+        <div id="official-grid" class="scene-grid official-grid"></div>
+      </section>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No scenes match "<span id="empty-query"></span>".</p>
+        <button id="reset-filters-btn" class="action-pill" type="button">Reset filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Submit a Scene Modal -->
+  <div id="submit-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="submit-modal-title">submit a wallpaper scene</h2>
+        <button id="close-submit-btn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-note">
+        Have your coding agent build a scene with <code>SKILL.md</code> and share it here. Submissions are reviewed before going live and credited to your GitHub profile. Wallpaper scenes only (&le; 512 KB, silent, no games or pointer-lock).
+      </p>
+      <form id="submit-form" autocomplete="off">
+        <!-- Honeypot -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" />
+
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>scene title *</span>
+            <input type="text" name="title" required minlength="3" maxlength="60" placeholder="Aurora Monolith" />
+          </label>
+          <label class="form-field">
+            <span>github username *</span>
+            <input type="text" name="github" required maxlength="60" placeholder="@octocat" />
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>category *</span>
+          <select name="category" required>
+            <option value="Space & Shaders">Space &amp; Shaders</option>
+            <option value="Nature & Water">Nature &amp; Water</option>
+            <option value="Cyber & Sci-Fi">Cyber &amp; Sci-Fi</option>
+            <option value="Particles & Simulation">Particles &amp; Simulation</option>
+            <option value="Abstract">Abstract</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>short description *</span>
+          <textarea name="description" required minlength="10" maxlength="280" rows="2" placeholder="Procedural basalt columns under drifting volumetric aurora curtains."></textarea>
+        </label>
+
+        <div class="source-tabs" role="tablist">
+          <button type="button" class="src-tab active" data-src-mode="file">Upload .js file (&le; 512 KB)</button>
+          <button type="button" class="src-tab" data-src-mode="url">Public HTTPS .js / .html URL</button>
+        </div>
+
+        <label class="form-field" id="field-file-wrap">
+          <span>three.js es module (.js)</span>
+          <input type="file" name="file" id="submit-file-input" accept=".js,.mjs,text/javascript" />
+        </label>
+
+        <label class="form-field" id="field-url-wrap" hidden>
+          <span>https url (raw github / gist .js or .html)</span>
+          <input type="url" name="url" id="submit-url-input" placeholder="https://raw.githubusercontent.com/user/repo/main/scene.js" />
+        </label>
+
+        <div id="submit-status" class="submit-status" hidden></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-submit-btn" class="action-pill">Cancel</button>
+          <button type="submit" id="submit-btn" class="action-pill primary-btn">Submit for Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Viewport Live Three.js WebGL Previewer Overlay -->
+  <div id="viewer-overlay" hidden aria-modal="true" role="dialog">
+    <div id="viewer-canvas-wrap"></div>
+    <!-- Strictly sandboxed null-origin previewer for community scenes (NO allow-same-origin!) -->
+    <iframe id="viewer-sandbox-frame" sandbox="allow-scripts" hidden title="Sandboxed Community Scene Preview"></iframe>
+
+    <div id="viewer-loading" hidden>
+      <div class="spinner"></div>
+      <span id="viewer-loading-text">Compiling WebGL2 shaders...</span>
+    </div>
+
+    <div id="viewer-toast" class="viewer-toast"></div>
+
+    <!-- Top-Right Close & Nav -->
+    <div class="viewer-top-controls">
+      <button id="viewer-prev" class="v-icon-btn" title="Previous scene (Left Arrow)" aria-label="Previous scene">&larr;</button>
+      <button id="viewer-next" class="v-icon-btn" title="Next scene (Right Arrow)" aria-label="Next scene">&rarr;</button>
+      <button id="viewer-close" class="v-close-btn" title="Close preview (Esc)" aria-label="Close preview">&times;<span>Close</span></button>
+    </div>
+
+    <!-- Floating Corner HUD -->
+    <div class="viewer-pill" id="viewer-pill">
+      <div class="vp-header">
+        <div class="vp-title-wrap">
+          <span class="vp-dot"></span>
+          <h3 id="vp-title">Scene Title</h3>
+          <span id="vp-category" class="vp-cat">Category</span>
+          <a id="vp-author-link" href="#" target="_blank" rel="noopener" class="vp-raw-link" hidden></a>
+        </div>
+        <div class="vp-links">
+          <button id="vp-mode-btn" class="vp-mode-btn active" type="button" title="Toggle Orbit+WASD Camera vs 3D Cursor Depth Parallax">Orbit + WASD</button>
+          <label id="vp-parallax-wrap" class="vp-parallax-wrap" hidden title="3D Depth Parallax Strength">
+            <input id="vp-parallax-slider" type="range" min="10" max="200" step="5" value="100" />
+            <span id="vp-parallax-pct">100%</span>
+          </label>
+          <a id="vp-raw-link" href="#" target="_blank" rel="noopener" class="vp-raw-link" title="Open raw scene source">source &nearr;</a>
+          <a id="vp-download-link" href="#" download class="vp-raw-link" title="Download self-contained scene">Download</a>
+        </div>
+      </div>
+
+      <p id="vp-desc" class="vp-desc"></p>
+
+      <div class="vp-cmd-row" id="vp-copy-cmd" title="Click to copy wallrus CLI command">
+        <code id="vp-cmd-text">wallrus set https://wallrus.pages.dev/scenes/alpine_peaks.js</code>
+        <span id="vp-copy-label" class="vp-copy-btn">Copy CLI</span>
+      </div>
+
+      <div class="vp-controls-bar">
+        <div id="vp-presets" class="vp-presets"></div>
+        <span class="vp-hints"><code>WASD</code> Move &middot; Drag Orbit &middot; Scroll Zoom &middot; <code>1-4</code> / <code>Space</code> Presets</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Copy Toast -->
+  <div id="copy-toast" class="copy-toast" aria-live="polite">Copied to clipboard</div>
+
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/hero.js"></script>
+</body>
+</html>
