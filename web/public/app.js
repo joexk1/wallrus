@@ -485,9 +485,51 @@ function openCommunityScene(item) {
   }
 }
 
+// Standalone hosted HTML wallpapers: shown in the sandboxed iframe (scripts only, no same-origin access)
+function openHostedHtmlScene(item, pushHash = true) {
+  state.activeSlug = item.slug;
+  state.activeIsCommunity = false;
+  if (pushHash) history.replaceState(null, '', `#${item.slug}`);
+  if (activeInstance) {
+    activeInstance.dispose();
+    activeInstance = null;
+  }
+  const overlay = document.getElementById('viewer-overlay');
+  const wrap = document.getElementById('viewer-canvas-wrap');
+  const sbFrame = document.getElementById('viewer-sandbox-frame');
+  const loading = document.getElementById('viewer-loading');
+  overlay.hidden = false;
+  wrap.style.display = 'none';
+  loading.hidden = true;
+  document.body.classList.add('viewer-open');
+  renderSidebarIndex();
+
+  document.getElementById('vp-title').textContent = item.title;
+  document.getElementById('vp-category').textContent = item.category;
+  document.getElementById('vp-desc').textContent = item.description || '';
+  document.getElementById('vp-cmd-text').textContent = item.cli;
+  document.getElementById('vp-author-link').hidden = true;
+  const rawLink = document.getElementById('vp-raw-link');
+  rawLink.href = item.path;
+  const dlLink = document.getElementById('vp-download-link');
+  dlLink.href = item.path;
+  dlLink.setAttribute('download', `${item.slug}.html`);
+  document.getElementById('vp-presets').innerHTML = '';
+  document.getElementById('vp-copy-cmd').onclick = () => {
+    copyText(item.cli, 'Copied CLI command');
+    const lbl = document.getElementById('vp-copy-label');
+    lbl.textContent = 'Copied!';
+    setTimeout(() => { lbl.textContent = 'Copy CLI'; }, 1400);
+  };
+  sbFrame.removeAttribute('srcdoc');
+  sbFrame.src = item.path;
+  sbFrame.hidden = false;
+}
+
 async function openHostedScene(slug, pushHash = true) {
   const item = state.hosted.find((s) => s.slug === slug);
   if (!item) return;
+  if (item.kind === 'html') { openHostedHtmlScene(item, pushHash); return; }
 
   state.activeSlug = slug;
   state.activeIsCommunity = false;
@@ -959,7 +1001,8 @@ function renderGrids() {
     for (const item of filteredHosted) {
       const card = document.createElement('article');
       card.className = 'scene-card';
-      const cli = `wallrus set https://wallrus.pages.dev/scenes/${item.slug}.js`;
+      const ext = item.kind || 'js';
+      const cli = item.cli || `wallrus set https://wallrus.pages.dev/scenes/${item.slug}.js`;
       card.innerHTML = `
         <div class="card-thumb">
           <img src="${item.thumbnail}" alt="" loading="lazy" />
@@ -979,7 +1022,7 @@ function renderGrids() {
       card.querySelector('.card-title').textContent = item.title;
       card.querySelector('.card-cat').textContent = item.category;
       card.querySelector('.card-desc').textContent = item.description || '';
-      card.querySelector('.card-slug').textContent = `${item.slug}.js`;
+      card.querySelector('.card-slug').textContent = `${item.slug}.${ext}`;
       card.querySelector('.card-footer').appendChild(createCopyButton(cli));
       card.addEventListener('click', () => openHostedScene(item.slug));
       hostedGrid.appendChild(card);

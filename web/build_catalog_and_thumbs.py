@@ -180,6 +180,22 @@ def parse_meta_from_js(js_path: Path) -> dict:
     }
 
 
+# Standalone HTML wallpapers hosted as-is (run with `wallrus set <url>.html`, previewed in a sandboxed iframe)
+HOSTED_HTML = {
+    "painterly_winter_valley_wallpaper": ("Nature & Water", "Hand-painted snowy valley with drifting snow and soft winter light."),
+    "painterly_dark_fantasy_winter_citadel": ("Nature & Water", "Painterly dark-fantasy citadel on a frozen ridge under a cold night sky."),
+}
+
+
+def parse_meta_from_html(html_path: Path) -> dict:
+    src = html_path.read_text(encoding="utf-8")
+    m = re.search(r"<title>(.*?)</title>", src, re.DOTALL)
+    title = m.group(1).strip() if m else html_path.stem.replace("_", " ").title()
+    title = re.split(r"\s+[—-]\s+", title)[0]
+    category, desc = HOSTED_HTML[html_path.stem]
+    return {"slug": html_path.stem, "title": title, "category": category, "author": "Joe", "description": desc, "controls": []}
+
+
 def main():
     # Verify official Three.js slugs against /tmp/three_files.json
     files_json = json.loads(Path("/tmp/three_files.json").read_text(encoding="utf-8"))
@@ -209,6 +225,7 @@ def main():
 
     # Preferred flagship showcase order at top of grid
     preferred_order = [
+        "umbra_tide",
         "gargantua_black_hole",
         "alpine_peaks",
         "cyber_tokyo_rain",
@@ -230,10 +247,16 @@ def main():
         "matrix_monoliths",
         "desert_dunes_moons",
         "rainy_bokeh_glass",
+        "frosted_glass_garden",
+        "painterly_winter_valley_wallpaper",
+        "painterly_dark_fantasy_winter_citadel",
         "neural_synapse_core",
     ]
 
     js_files = {p.stem: p for p in sorted(LIB_DIR.glob("*.js"))}
+    for p in sorted(LIB_DIR.glob("*.html")):
+        if p.stem in HOSTED_HTML:
+            js_files[p.stem] = p
     ordered_slugs = [s for s in preferred_order if s in js_files] + [
         s for s in sorted(js_files.keys()) if s not in preferred_order
     ]
@@ -241,14 +264,15 @@ def main():
     hosted_entries = []
     for slug in ordered_slugs:
         src_path = js_files[slug]
-        dst_path = SCENES_OUT / f"{slug}.js"
+        ext = src_path.suffix.lstrip(".")
+        dst_path = SCENES_OUT / f"{slug}.{ext}"
         shutil.copy2(src_path, dst_path)
 
         thumb_path = THUMBS_OUT / f"{slug}.webp"
         if not thumb_path.exists():
             raise FileNotFoundError(f"Missing screenshot cover {thumb_path}; capture the scene first.")
 
-        meta = parse_meta_from_js(src_path)
+        meta = parse_meta_from_html(src_path) if ext == "html" else parse_meta_from_js(src_path)
         hosted_entries.append({
             "slug": slug,
             "title": meta["title"],
@@ -257,9 +281,10 @@ def main():
             "type": "hosted",
             "description": meta["description"],
             "controls": meta["controls"],
-            "url": f"https://wallrus.pages.dev/scenes/{slug}.js",
-            "path": f"/scenes/{slug}.js",
-            "cli": f"wallrus set https://wallrus.pages.dev/scenes/{slug}.js",
+            "kind": ext,
+            "url": f"https://wallrus.pages.dev/scenes/{slug}.{ext}",
+            "path": f"/scenes/{slug}.{ext}",
+            "cli": f"wallrus set https://wallrus.pages.dev/scenes/{slug}.{ext}",
             "thumbnail": f"/thumbs/{slug}.webp",
         })
 
