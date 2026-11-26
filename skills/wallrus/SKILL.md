@@ -18,6 +18,8 @@ When installed via `wallrus install-skill` (or `./install.sh`), this pack provid
 
 ---
 
+> Converting an existing Three.js page/project/URL/shader into a wallpaper? Use the companion **`wallrusify`** skill (`~/.claude/skills/wallrusify/SKILL.md`, or `curl -fsSL https://wallrus.pages.dev/skills/wallrusify/SKILL.md`).
+
 ## The Autonomous Agent Loop (Always Follow This!)
 
 1. **Check environment** (if first run):

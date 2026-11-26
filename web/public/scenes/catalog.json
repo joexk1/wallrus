@@ -4,11 +4,38 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 19,
+    "hosted": 23,
     "official": 108,
-    "total": 127
+    "total": 131
   },
   "hosted": [
+    {
+      "slug": "umbra_tide",
+      "title": "Umbra Tide",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "An eclipsed star hangs above a tidal basin, with a wind-rippled reflection between sculpted basalt stacks.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Amber Eclipse"
+        },
+        {
+          "key": "2",
+          "label": "Glacial Blue"
+        },
+        {
+          "key": "3",
+          "label": "Rose Dusk"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/umbra_tide.js",
+      "path": "/scenes/umbra_tide.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/umbra_tide.js",
+      "thumbnail": "/thumbs/umbra_tide.webp"
+    },
     {
       "slug": "gargantua_black_hole",
       "title": "Gargantua Black Hole",
@@ -38,6 +65,7 @@
           "label": "Relativistic Flare"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/gargantua_black_hole.js",
       "path": "/scenes/gargantua_black_hole.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/gargantua_black_hole.js",
@@ -72,6 +100,7 @@
           "label": "Aurora Surge"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/alpine_peaks.js",
       "path": "/scenes/alpine_peaks.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/alpine_peaks.js",
@@ -106,6 +135,7 @@
           "label": "Thunder & Lightning"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/cyber_tokyo_rain.js",
       "path": "/scenes/cyber_tokyo_rain.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/cyber_tokyo_rain.js",
@@ -140,6 +170,7 @@
           "label": "Feed Koi & Ripple"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/koi_zen_pond.js",
       "path": "/scenes/koi_zen_pond.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/koi_zen_pond.js",
@@ -174,6 +205,7 @@
           "label": "Blossom Wind Gust"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/sakura_torii_shrine.js",
       "path": "/scenes/sakura_torii_shrine.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/sakura_torii_shrine.js",
@@ -208,6 +240,7 @@
           "label": "Turbo Overdrive"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/synthwave_outrun.js",
       "path": "/scenes/synthwave_outrun.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/synthwave_outrun.js",
@@ -242,6 +275,7 @@
           "label": "Bioluminescent Shockwave"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/bioluminescent_abyss.js",
       "path": "/scenes/bioluminescent_abyss.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/bioluminescent_abyss.js",
@@ -276,6 +310,7 @@
           "label": "Chaotic Burst"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/lorenz_attractor.js",
       "path": "/scenes/lorenz_attractor.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/lorenz_attractor.js",
@@ -310,6 +345,7 @@
           "label": "Solar Flare"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/solar_orrery.js",
       "path": "/scenes/solar_orrery.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/solar_orrery.js",
@@ -344,6 +380,7 @@
           "label": "Foghorn Flash & Rogue Swell"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/ocean_lighthouse.js",
       "path": "/scenes/ocean_lighthouse.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/ocean_lighthouse.js",
@@ -378,6 +415,7 @@
           "label": "Falcon Dive Scatter!"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/boids_murmuration.js",
       "path": "/scenes/boids_murmuration.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/boids_murmuration.js",
@@ -412,6 +450,7 @@
           "label": "Magnetic Spike Surge"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/ferrofluid_sphere.js",
       "path": "/scenes/ferrofluid_sphere.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/ferrofluid_sphere.js",
@@ -446,6 +485,7 @@
           "label": "Pulsar Surge"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/nebula_starforge.js",
       "path": "/scenes/nebula_starforge.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/nebula_starforge.js",
@@ -480,6 +520,7 @@
           "label": "Collector Beam Firing"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/dyson_megastructure.js",
       "path": "/scenes/dyson_megastructure.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/dyson_megastructure.js",
@@ -514,6 +555,7 @@
           "label": "Harmonic Crystal Resonance!"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/crystal_geode_cave.js",
       "path": "/scenes/crystal_geode_cave.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/crystal_geode_cave.js",
@@ -548,6 +590,7 @@
           "label": "Aurora & Swell Surge"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/arctic_icebergs.js",
       "path": "/scenes/arctic_icebergs.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/arctic_icebergs.js",
@@ -582,6 +625,7 @@
           "label": "Decryption Wave"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/matrix_monoliths.js",
       "path": "/scenes/matrix_monoliths.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/matrix_monoliths.js",
@@ -616,10 +660,66 @@
           "label": "Thunder Gust / Clear"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/rainy_bokeh_glass.js",
       "path": "/scenes/rainy_bokeh_glass.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/rainy_bokeh_glass.js",
       "thumbnail": "/thumbs/rainy_bokeh_glass.webp"
+    },
+    {
+      "slug": "frosted_glass_garden",
+      "title": "Frosted Glass Garden",
+      "category": "Nature & Water",
+      "author": "Joe",
+      "type": "hosted",
+      "description": "Swaying plants behind hammered, wire-reinforced frosted glass, with dappled sun.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "More frost"
+        },
+        {
+          "key": "2",
+          "label": "Less frost"
+        },
+        {
+          "key": "G",
+          "label": "Toggle wire mesh"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/frosted_glass_garden.js",
+      "path": "/scenes/frosted_glass_garden.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/frosted_glass_garden.js",
+      "thumbnail": "/thumbs/frosted_glass_garden.webp"
+    },
+    {
+      "slug": "painterly_winter_valley_wallpaper",
+      "title": "Painterly Winter Valley",
+      "category": "Nature & Water",
+      "author": "Joe",
+      "type": "hosted",
+      "description": "Hand-painted snowy valley with drifting snow and soft winter light.",
+      "controls": [],
+      "kind": "html",
+      "url": "https://wallrus.pages.dev/scenes/painterly_winter_valley_wallpaper.html",
+      "path": "/scenes/painterly_winter_valley_wallpaper.html",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/painterly_winter_valley_wallpaper.html",
+      "thumbnail": "/thumbs/painterly_winter_valley_wallpaper.webp"
+    },
+    {
+      "slug": "painterly_dark_fantasy_winter_citadel",
+      "title": "Painterly Dark-Fantasy Winter Citadel",
+      "category": "Nature & Water",
+      "author": "Joe",
+      "type": "hosted",
+      "description": "Painterly dark-fantasy citadel on a frozen ridge under a cold night sky.",
+      "controls": [],
+      "kind": "html",
+      "url": "https://wallrus.pages.dev/scenes/painterly_dark_fantasy_winter_citadel.html",
+      "path": "/scenes/painterly_dark_fantasy_winter_citadel.html",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/painterly_dark_fantasy_winter_citadel.html",
+      "thumbnail": "/thumbs/painterly_dark_fantasy_winter_citadel.webp"
     },
     {
       "slug": "neural_synapse_core",
@@ -650,6 +750,7 @@
           "label": "Synaptic Cascade"
         }
       ],
+      "kind": "js",
       "url": "https://wallrus.pages.dev/scenes/neural_synapse_core.js",
       "path": "/scenes/neural_synapse_core.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/neural_synapse_core.js",

@@ -7,6 +7,8 @@ description: Build, hot-swap, visually verify, and live-control interactive 3D T
 
 `wallrus` is an agent-first Three.js wallpaper runtime written in Rust. A wallpaper is a single zero-asset ES module `.js` file (or `.html` scene) rendered natively on the desktop background (`zwlr_layer_shell_v1` on Linux Wayland, `_NET_WM_WINDOW_TYPE_DESKTOP` on X11, `kCGDesktopWindowLevel` on macOS).
 
+> Install: `curl -fsSL https://wallrus.pages.dev/install.sh | bash`. Converting an existing Three.js page/project/URL/shader? Use the companion skill: `curl -fsSL https://wallrus.pages.dev/skills/wallrusify/SKILL.md`.
+
 ## The Autonomous Agent Loop (Always Follow This!)
 
 1. **Check environment & contract** (if first run):

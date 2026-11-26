@@ -33,6 +33,7 @@ const EMBEDDED_SKILL_STARTER_JS: &str = include_str!("../skills/wallrus/template
 const EMBEDDED_SKILL_RECIPES_MD: &str = include_str!("../skills/wallrus/references/scene-recipes.md");
 const EMBEDDED_SKILL_VERIFY_SH: &str = include_str!("../skills/wallrus/scripts/verify-scene.sh");
 const EMBEDDED_SKILL_MCP_JSON: &str = include_str!("../skills/wallrus/tools/mcp.json");
+const EMBEDDED_WALLRUSIFY_MD: &str = include_str!("../skills/wallrusify/SKILL.md");
 
 #[derive(Parser)]
 #[command(
@@ -1380,6 +1381,16 @@ fn install_agent_skills() -> i32 {
             "✓ Installed Wallrus Agent Skills & Tools Pack -> {}/ (SKILL.md, templates/, references/, scripts/, tools/)",
             root.display()
         );
+        if let Some(skills_dir) = root.parent() {
+            let target = skills_dir.join("wallrusify/SKILL.md");
+            if let Err(e) = fs::create_dir_all(skills_dir.join("wallrusify"))
+                .and_then(|_| fs::write(&target, EMBEDDED_WALLRUSIFY_MD))
+            {
+                eprintln!("✗ Failed writing {}: {e}", target.display());
+                return 1;
+            }
+            println!("✓ Installed wallrusify skill -> {}", target.display());
+        }
     }
     0
 }

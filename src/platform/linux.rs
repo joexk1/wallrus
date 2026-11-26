@@ -196,15 +196,17 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                     request_id,
                     is_html,
                     saved_pose,
+                    filename,
                 } => {
                     let version = SystemTime::now()
                         .duration_since(UNIX_EPOCH)
                         .map(|d| d.as_millis())
                         .unwrap_or(1);
                     let pose_json = serde_json::to_string(&saved_pose).unwrap_or("null".into());
+                    let filename_json = serde_json::to_string(&filename).unwrap_or("null".into());
                     let html_lit = if is_html { "true" } else { "false" };
                     let js = format!(
-                        "window.__wallrusBridge && window.__wallrusBridge.loadScene({version}, {request_id}, {html_lit}, {pose_json});"
+                        "window.__wallrusBridge && window.__wallrusBridge.loadScene({version}, {request_id}, {html_lit}, {pose_json}, {filename_json});"
                     );
                     let _ = webview.evaluate_script(&js);
                 }

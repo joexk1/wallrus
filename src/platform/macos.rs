@@ -1,9 +1,9 @@
 //! Native macOS desktop-level WebGL/WebGPU runner:
 //!   - Sits directly above macOS static wallpaper and strictly below desktop icons & windows (`kCGDesktopIconWindowLevelKey - 1`)
-//!   - Spans all Spaces edge-to-edge with zero Dock / Cmd+Tab icon clutter (`NSApplicationActivationPolicyAccessory`)
+//!   - Spans all Spaces with a native menu bar icon and no Dock or Cmd+Tab tile
 //!   - Tracks global desktop cursor at 30Hz via CoreGraphics `CGEventGetLocation` (zero TCC permissions!)
 //!   - Registers global Interactive Mode keyboard shortcut (`⌃⌥I` / `ctrl+opt+i`) via Carbon `RegisterEventHotKey` (zero Accessibility permissions!)
-use crate::config::load_persistent_state;
+use crate::config::{cache_dir, load_persistent_state};
 use crate::daemon::{
     create_action_channel, handle_webview_ipc, spawn_file_hot_reloader, spawn_ipc_server,
     SharedDaemonState, UiAction,
@@ -13,17 +13,22 @@ use crate::ipc::{socket_path, InteractiveModeReq};
 use crate::platform::DaemonRunConfig;
 use crate::power::PowerMonitor;
 use crate::system_metrics::SystemCollector;
-use objc2::{msg_send, sel};
+use objc2::rc::Retained;
 use objc2::runtime::{AnyClass, AnyObject, Bool};
-use objc2_foundation::{NSPoint, NSRect, NSSize};
+use objc2::{define_class, msg_send, sel, AnyThread, DefinedClass, MainThreadMarker, MainThreadOnly};
+use objc2_app_kit::{
+    NSAccessibility, NSImage, NSMenu, NSMenuItem, NSStatusBar, NSStatusItem, NSWindow, NSWorkspace,
+    NSVariableStatusItemLength,
+};
+use objc2_foundation::{NSData, NSDictionary, NSObject, NSPoint, NSRect, NSSize, NSString, NSURL};
 use std::ffi::c_void;
 use std::fs;
 use std::sync::{Arc, Mutex, RwLock};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use tao::event::Event;
-use tao::event_loop::{ControlFlow, EventLoopBuilder};
-use tao::platform::macos::WindowExtMacOS;
+use tao::event::{Event, StartCause};
+use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy};
+use tao::platform::macos::{ActivationPolicy, EventLoopExtMacOS, WindowExtMacOS};
 use tao::window::WindowBuilder;
 use wry::WebViewBuilder;
 
@@ -32,7 +37,7 @@ type CGPoint = NSPoint;
 type CGSize = NSSize;
 type CGRect = NSRect;
 
-const K_CG_STATUS_WINDOW_LEVEL_KEY: i32 = 8;
+const K_CG_MAIN_MENU_WINDOW_LEVEL_KEY: i32 = 8;
 const K_CG_DESKTOP_ICON_WINDOW_LEVEL_KEY: i32 = 18;
 
 #[link(name = "CoreGraphics", kind = "framework")]
@@ -142,6 +147,121 @@ fn sync_macos_full_screen_frame(window: &tao::window::Window) {
                 }
             }
         }
+    }
+}
+
+fn sync_desktop_backdrop(window: &tao::window::Window, jpeg: &[u8]) -> Result<(), String> {
+    // Mission Control uses the system desktop image under the live wallpaper window.
+    let native = unsafe { window.ns_window().cast::<NSWindow>().as_ref() };
+    let screen = native
+        .and_then(NSWindow::screen)
+        .ok_or("Wallpaper window has no screen")?;
+    let workspace = NSWorkspace::sharedWorkspace();
+    let dir = cache_dir();
+    fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
+    let file_url = |name: &str| {
+        NSURL::fileURLWithPath(&NSString::from_str(&dir.join(name).to_string_lossy()))
+    };
+    // Alternate URLs so AppKit sees a change even if an earlier image is still cached.
+    let first = "macos-backdrop-a.jpg";
+    let first_url = file_url(first);
+    let (name, url) = if workspace.desktopImageURLForScreen(&screen).as_deref() == Some(&*first_url) {
+        let second = "macos-backdrop-b.jpg";
+        (second, file_url(second))
+    } else {
+        (first, first_url)
+    };
+    let temp = dir.join("macos-backdrop.tmp");
+    fs::write(&temp, jpeg)
+        .and_then(|()| fs::rename(&temp, dir.join(name)))
+        .map_err(|error| error.to_string())?;
+    // An empty, correctly typed dictionary matches the system default scaling policy.
+    unsafe {
+        workspace.setDesktopImageURL_forScreen_options_error(&url, &screen, &NSDictionary::new())
+    }
+    .map_err(|error| error.to_string())
+}
+
+define_class!(
+    // NSObject has no subclass requirements. The target-action method runs on the main thread.
+    #[unsafe(super = NSObject)]
+    #[thread_kind = MainThreadOnly]
+    #[ivars = EventLoopProxy<UiAction>]
+    struct WallrusStatusMenuTarget;
+
+    impl WallrusStatusMenuTarget {
+        #[unsafe(method(toggleInspect:))]
+        fn toggle_inspect(&self, _sender: &NSMenuItem) {
+            let _ = self
+                .ivars()
+                .send_event(UiAction::SetInteractive(InteractiveModeReq::Toggle));
+        }
+    }
+);
+
+struct StatusMenu {
+    bar: Retained<NSStatusBar>,
+    item: Retained<NSStatusItem>,
+    inspect: Retained<NSMenuItem>,
+    _target: Retained<WallrusStatusMenuTarget>,
+}
+
+impl StatusMenu {
+    fn new(mtm: MainThreadMarker, proxy: EventLoopProxy<UiAction>) -> Option<Self> {
+        let bar = NSStatusBar::systemStatusBar();
+        let item = bar.statusItemWithLength(NSVariableStatusItemLength);
+        let Some(button) = item.button(mtm) else {
+            bar.removeStatusItem(&item);
+            return None;
+        };
+        let label = NSString::from_str("Wallrus");
+        button.setToolTip(Some(&label));
+        button.setAccessibilityLabel(Some(&label));
+
+        // A transparent 2x rendition of the Wallrus mark lets AppKit apply the menu bar tint.
+        let data = NSData::with_bytes(include_bytes!("../../assets/macos-status-icon.png"));
+        if let Some(image) = NSImage::initWithData(NSImage::alloc(), &data) {
+            image.setSize(NSSize::new(18.0, 18.0));
+            image.setTemplate(true);
+            button.setImage(Some(&image));
+        } else {
+            button.setTitle(&label);
+        }
+
+        let target = WallrusStatusMenuTarget::alloc(mtm).set_ivars(proxy);
+        // SAFETY: NSObject's initializer matches this signature.
+        let target: Retained<WallrusStatusMenuTarget> = unsafe { msg_send![super(target), init] };
+        let inspect = unsafe {
+            // The menu's target is weak. StatusMenu keeps it alive until the status item is removed.
+            let inspect = NSMenuItem::initWithTitle_action_keyEquivalent(
+                NSMenuItem::alloc(mtm),
+                &NSString::from_str("Inspect Wallpaper"),
+                Some(sel!(toggleInspect:)),
+                &NSString::from_str(""),
+            );
+            inspect.setTarget(Some(&target));
+            inspect
+        };
+        let menu = NSMenu::new(mtm);
+        menu.addItem(&inspect);
+        item.setMenu(Some(&menu));
+        Some(Self {
+            bar,
+            item,
+            inspect,
+            _target: target,
+        })
+    }
+
+    fn set_interactive(&self, active: bool) {
+        let title = if active { "Pin to Desktop" } else { "Inspect Wallpaper" };
+        self.inspect.setTitle(&NSString::from_str(title));
+    }
+}
+
+impl Drop for StatusMenu {
+    fn drop(&mut self) {
+        self.bar.removeStatusItem(&self.item);
     }
 }
 
@@ -346,13 +466,15 @@ fn macos_virtual_keycode(token: &str) -> Option<u32> {
 }
 
 pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
-    let event_loop: tao::event_loop::EventLoop<UiAction> =
+    let mut event_loop: tao::event_loop::EventLoop<UiAction> =
         EventLoopBuilder::with_user_event().build();
+    // Tao applies the activation policy when AppKit finishes launching.
+    event_loop.set_activation_policy(ActivationPolicy::Accessory);
+    event_loop.set_activate_ignoring_other_apps(false);
     let proxy = event_loop.create_proxy();
+    let status_menu_proxy = proxy.clone();
 
-    // Hide Dock & Cmd+Tab icon (`NSApplicationActivationPolicyAccessory` = 1)
-    // and prevent App Nap from coalescing our 30Hz runloop timers while still allowing display/system sleep!
-    set_macos_accessory_policy();
+    // Prevent App Nap from coalescing the 30 Hz runloop timer while allowing display and system sleep.
     let _app_nap_token = disable_macos_app_nap();
 
     // Exact logical point bounds of the main display (matches Cocoa NSRect & WKWebView innerWidth/innerHeight)
@@ -370,9 +492,11 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
         900.0
     };
 
+    let (ui_tx, ui_rx) = create_action_channel();
     let scene_source = Arc::new(RwLock::new(SceneSourceState {
         active_path: cfg.initial_scene.clone(),
         staging_path: None,
+        backdrop_tx: Some(ui_tx.clone()),
         ..Default::default()
     }));
     let http_port = start_local_asset_server(Arc::clone(&scene_source))?;
@@ -396,7 +520,6 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
         st.system = initial_snap;
     }
 
-    let (ui_tx, ui_rx) = create_action_channel();
     spawn_ipc_server(Arc::clone(&state), Arc::clone(&scene_source), ui_tx.clone())?;
     spawn_file_hot_reloader(Arc::clone(&state), Arc::clone(&scene_source), ui_tx.clone());
 
@@ -429,6 +552,7 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
 
     let webview = WebViewBuilder::new()
         .with_url(&url)
+        .with_initialization_script("window.__wallrusMacBackdrop = true;")
         .with_background_color((6, 9, 19, 255))
         .with_ipc_handler(move |req| {
             handle_webview_ipc(req.body(), &ipc_state, &ipc_src, &ipc_ui_tx);
@@ -445,24 +569,32 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
         cfg.pause_when_locked,
     );
     let mut tick_counter: u64 = 0;
+    let mut backdrop_revision = 0;
     let mut next_tick = Instant::now() + Duration::from_millis(33);
+    let mut status_menu = None;
 
     event_loop.run(move |event, _, control_flow| {
+        if matches!(&event, Event::NewEvents(StartCause::Init)) {
+            status_menu = MainThreadMarker::new()
+                .and_then(|mtm| StatusMenu::new(mtm, status_menu_proxy.clone()));
+        }
         if let Event::UserEvent(action) = event {
             match action {
                 UiAction::LoadScene {
                     request_id,
                     is_html,
                     saved_pose,
+                    filename,
                 } => {
                     let version = SystemTime::now()
                         .duration_since(UNIX_EPOCH)
                         .map(|d| d.as_millis())
                         .unwrap_or(1);
                     let pose_json = serde_json::to_string(&saved_pose).unwrap_or("null".into());
+                    let filename_json = serde_json::to_string(&filename).unwrap_or("null".into());
                     let html_lit = if is_html { "true" } else { "false" };
                     let js = format!(
-                        "window.__wallrusBridge && window.__wallrusBridge.loadScene({version}, {request_id}, {html_lit}, {pose_json});"
+                        "window.__wallrusBridge && window.__wallrusBridge.loadScene({version}, {request_id}, {html_lit}, {pose_json}, {filename_json});"
                     );
                     let _ = webview.evaluate_script(&js);
                 }
@@ -505,6 +637,9 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                         }
                     };
                     configure_macos_desktop_window(&window, next_active, &mut prev_front_app);
+                    if let Some(menu) = &status_menu {
+                        menu.set_interactive(next_active);
+                    }
                     {
                         let mut st = state.lock().unwrap();
                         st.interactive = next_active;
@@ -553,7 +688,19 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                     );
                     let _ = webview.evaluate_script(&js);
                 }
+                UiAction::SyncDesktopBackdrop { revision, jpeg } => {
+                    if revision > backdrop_revision {
+                        backdrop_revision = revision;
+                        if let Err(error) = sync_desktop_backdrop(&window, &jpeg) {
+                            state
+                                .lock()
+                                .unwrap()
+                                .push_log("warn", format!("macOS desktop preview: {error}"));
+                        }
+                    }
+                }
                 UiAction::Shutdown => {
+                    drop(status_menu.take());
                     let _ = fs::remove_file(socket_path());
                     *control_flow = ControlFlow::Exit;
                     return;
@@ -640,18 +787,6 @@ fn disable_macos_app_nap() -> usize {
     }
 }
 
-fn set_macos_accessory_policy() {
-    unsafe {
-        if let Some(cls) = AnyClass::get(c"NSApplication") {
-            let app: *mut AnyObject = msg_send![cls, sharedApplication];
-            if !app.is_null() {
-                // 1 = NSApplicationActivationPolicyAccessory (no Dock icon, can still take keyboard focus)
-                let _: Bool = msg_send![app, setActivationPolicy: 1isize];
-            }
-        }
-    }
-}
-
 fn configure_macos_desktop_window(
     window: &tao::window::Window,
     interactive: bool,
@@ -708,8 +843,8 @@ fn configure_macos_desktop_window(
                 }
             }
 
-            // Status window level sits cleanly above open windows & Dock during Spotlight Mode (like Raycast/Spotlight)
-            let spotlight_level = CGWindowLevelForKey(K_CG_STATUS_WINDOW_LEVEL_KEY) as isize;
+            // Keep Inspect above other windows while leaving the menu bar clickable.
+            let spotlight_level = CGWindowLevelForKey(K_CG_MAIN_MENU_WINDOW_LEVEL_KEY) as isize - 1;
             let _: () = msg_send![ns_win, setLevel: spotlight_level];
             let _: () = msg_send![ns_win, setIgnoresMouseEvents: Bool::NO];
             if let Some(cls) = AnyClass::get(c"NSApplication") {

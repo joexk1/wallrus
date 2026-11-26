@@ -30,6 +30,7 @@ pub enum UiAction {
         request_id: u64,
         is_html: bool,
         saved_pose: Option<SavedCameraPose>,
+        filename: String,
     },
     SetInteractive(InteractiveModeReq),
     UpdateConfig {
@@ -53,11 +54,22 @@ pub enum UiAction {
     CaptureScreenshot {
         request_id: u64,
     },
+    #[cfg(target_os = "macos")]
+    SyncDesktopBackdrop {
+        revision: u64,
+        jpeg: Vec<u8>,
+    },
     Shutdown,
 }
 
 pub fn create_action_channel() -> (Sender<UiAction>, Receiver<UiAction>) {
     mpsc::channel()
+}
+
+fn scene_filename(path: &Path) -> String {
+    path.file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "scene.js".to_string())
 }
 
 pub struct PendingLoad {
@@ -278,6 +290,7 @@ pub fn handle_webview_ipc(
                     st.next_request_id += 1;
                     let html = is_html_scene(&path);
                     let pose = lookup_saved_pose(&path);
+                    let filename = scene_filename(&path);
                     st.pending_loads.insert(
                         req_id,
                         PendingLoad {
@@ -289,6 +302,7 @@ pub fn handle_webview_ipc(
                         request_id: req_id,
                         is_html: html,
                         saved_pose: pose,
+                        filename,
                     });
                 } else {
                     let req_id = st.next_request_id;
@@ -297,6 +311,7 @@ pub fn handle_webview_ipc(
                         request_id: req_id,
                         is_html: false,
                         saved_pose: None,
+                        filename: "scene.js".to_string(),
                     });
                 }
             }
@@ -696,6 +711,7 @@ fn process_request(
                 request_id: req_id,
                 is_html: html,
                 saved_pose: pose,
+                filename: scene_filename(&canonical),
             });
 
             let timeout = Duration::from_millis(wait_ms.clamp(400, 10_000));
@@ -893,6 +909,7 @@ pub fn spawn_file_hot_reloader(
                 tracked_stamp = Some(stamp);
                 let html = is_html_scene(&path);
                 let pose = lookup_saved_pose(&path);
+                let filename = scene_filename(&path);
                 let req_id = {
                     let mut st = state.lock().unwrap();
                     let id = st.next_request_id;
@@ -918,6 +935,7 @@ pub fn spawn_file_hot_reloader(
                     request_id: req_id,
                     is_html: html,
                     saved_pose: pose,
+                    filename,
                 });
             }
         }

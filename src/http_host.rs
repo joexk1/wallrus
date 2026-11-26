@@ -1,5 +1,7 @@
 use crate::config::{custom_hud_css_path, load_persistent_state, save_persistent_state};
 use crate::contract::DEFAULT_FALLBACK_SCENE_JS;
+#[cfg(target_os = "macos")]
+use crate::daemon::UiAction;
 use crate::ipc::ScreenshotResponse;
 use std::collections::HashMap;
 use std::fs;
@@ -45,6 +47,8 @@ pub struct SceneSourceState {
     pub active_path: Option<PathBuf>,
     pub staging_path: Option<PathBuf>,
     pub pending_shots: Mutex<HashMap<u64, PendingShot>>,
+    #[cfg(target_os = "macos")]
+    pub backdrop_tx: Option<Sender<UiAction>>,
 }
 
 pub fn start_local_asset_server(scene_state: Arc<RwLock<SceneSourceState>>) -> Result<u16, String> {
@@ -154,6 +158,14 @@ fn handle_http_conn(mut stream: std::net::TcpStream, state: Arc<RwLock<SceneSour
         return;
     }
 
+    #[cfg(target_os = "macos")]
+    if method == "POST" && path_only == "/__backdrop" {
+        let tx = state.read().unwrap().backdrop_tx.clone();
+        let status = handle_desktop_backdrop(&mut stream, tx, &req, query_str, &buf[header_end..n]);
+        write_response(&mut stream, status, "text/plain", b"");
+        return;
+    }
+
     if path_only == "/" || path_only == "/index.html" {
         write_response(&mut stream, "200 OK", "text/html; charset=utf-8", HOST_HTML);
         return;
@@ -181,17 +193,9 @@ fn handle_http_conn(mut stream: std::net::TcpStream, state: Arc<RwLock<SceneSour
 
     if path_only == "/hud-config.json" {
         let disk = load_persistent_state();
-        let active_name = state
-            .read()
-            .unwrap()
-            .active_path
-            .as_ref()
-            .and_then(|p| p.file_name().map(|f| f.to_string_lossy().to_string()))
-            .unwrap_or_else(|| "scene.js".to_string());
         let body = serde_json::json!({
             "position": disk.hud_position,
             "theme": disk.hud_theme,
-            "filename": active_name,
             "parallax": disk.parallax,
             "parallax_strength": disk.parallax_strength,
             "wasd_speed": disk.wasd_speed,
@@ -468,6 +472,64 @@ fn guess_mime(path: &Path) -> &'static str {
         "hdr" => "application/octet-stream",
         "glsl" | "vert" | "frag" => "text/plain; charset=utf-8",
         _ => "application/octet-stream",
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn handle_desktop_backdrop(
+    stream: &mut std::net::TcpStream,
+    tx: Option<Sender<UiAction>>,
+    request: &str,
+    query: &str,
+    buffered_body: &[u8],
+) -> &'static str {
+    const MAX_BACKDROP_BYTES: usize = 8 * 1024 * 1024;
+    let header = |name: &str| {
+        request
+            .lines()
+            .skip(1)
+            .filter_map(|line| line.split_once(':'))
+            .find(|(key, _)| key.eq_ignore_ascii_case(name))
+            .map(|(_, value)| value.trim())
+    };
+    let Ok(local_addr) = stream.local_addr() else {
+        return "500 Internal Server Error";
+    };
+    if header("Origin") != Some(format!("http://{local_addr}").as_str()) {
+        return "403 Forbidden";
+    }
+    if header("Content-Type") != Some("image/jpeg") {
+        return "415 Unsupported Media Type";
+    }
+    let Some(length) = header("Content-Length").and_then(|value| value.parse::<usize>().ok())
+    else {
+        return "411 Length Required";
+    };
+    if length > MAX_BACKDROP_BYTES {
+        return "413 Content Too Large";
+    }
+    let Some(revision) = query.strip_prefix("revision=").and_then(|v| v.parse().ok()) else {
+        return "400 Bad Request";
+    };
+    if length < 4 || buffered_body.len() > length {
+        return "400 Bad Request";
+    }
+    let mut jpeg = vec![0; length];
+    jpeg[..buffered_body.len()].copy_from_slice(buffered_body);
+    let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(2)));
+    if stream.read_exact(&mut jpeg[buffered_body.len()..]).is_err()
+        || !jpeg.starts_with(&[0xff, 0xd8])
+        || !jpeg.ends_with(&[0xff, 0xd9])
+    {
+        return "400 Bad Request";
+    }
+    if tx.is_some_and(|tx| {
+        tx.send(UiAction::SyncDesktopBackdrop { revision, jpeg })
+            .is_ok()
+    }) {
+        "204 No Content"
+    } else {
+        "503 Service Unavailable"
     }
 }
 
@@ -941,11 +1003,21 @@ function applyWallrusRigBeforeRender(renderer, scene, cam) {
 
 function flushHtmlScreenshot(renderer) {
   const S = window.__wallrusCam;
-  if (!S || !S.pendingShotId || !renderer || !renderer.domElement) return;
+  if (!S || !renderer || !renderer.domElement) return;
+  const c = renderer.domElement;
+  if (S.pendingBackdropRevision) {
+    const revision = S.pendingBackdropRevision;
+    S.pendingBackdropRevision = null;
+    try {
+      c.toBlob((blob) => {
+        if (blob) fetch(`/__backdrop?revision=${revision}`, { method: 'POST', body: blob }).catch(() => {});
+      }, 'image/jpeg', 0.9);
+    } catch (_) {}
+  }
+  if (!S.pendingShotId) return;
   const reqId = S.pendingShotId;
   S.pendingShotId = null;
   try {
-    const c = renderer.domElement;
     const dataUrl = c.toDataURL('image/png');
     const b64 = dataUrl.split(',')[1] || '';
     const bin = atob(b64);
@@ -1417,6 +1489,9 @@ const HTML_ADAPTER_JS: &str = r#"(function () {
     } else if (d.wallrus === 'screenshot') {
       S.pendingShotId = d.requestId;
       S.requestStaticRender();
+    } else if (d.wallrus === 'backdrop_sync' && e.source === window.parent && e.origin === location.origin) {
+      S.pendingBackdropRevision = d.revision;
+      S.requestStaticRender();
     }
   });
 
@@ -1482,6 +1557,7 @@ const HTML_ADAPTER_JS: &str = r#"(function () {
       targetYaw = 0; targetPitch = 0; targetDolly = 0;
       S.resetCamera();
       postParent({ type: 'camera_reset' });
+      window.parent.postMessage({ wallrusHtml: 'backdrop_change' }, location.origin);
     }
   }, true);
 

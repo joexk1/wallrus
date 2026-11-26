@@ -848,12 +848,42 @@
     let wasdSpeed = 1.0;
     let globalHudPosition = 'bottom';
     let globalHudTheme = 'default';
-    let currentSceneFilename = 'scene.js';
     let activeRuntime = null;
     let toastTimer = null;
     let pendingScreenshot = null;
+    let pendingBackdropSync = null;
+    let backdropTimer = null;
+
+    function scheduleBackdropSync() {
+      if (!window.__wallrusMacBackdrop || !activeRuntime) return;
+      clearTimeout(backdropTimer);
+      pendingBackdropSync = null;
+      const runtime = activeRuntime;
+      const revision = Math.round(performance.timeOrigin + performance.now());
+      backdropTimer = setTimeout(() => {
+        if (runtime !== activeRuntime) return;
+        if (runtime.isHtmlIframe) {
+          htmlStage.contentWindow?.postMessage({ wallrus: 'backdrop_sync', revision }, location.origin);
+        } else {
+          pendingBackdropSync = { runtime, revision };
+        }
+      }, 450);
+    }
 
     function flushPendingScreenshot() {
+      if (pendingBackdropSync && !stagingVanillaInstance) {
+        const { runtime, revision } = pendingBackdropSync;
+        pendingBackdropSync = null;
+        if (runtime === activeRuntime) {
+          try {
+            renderer.domElement.toBlob((blob) => {
+              if (blob && runtime === activeRuntime) {
+                fetch(`/__backdrop?revision=${revision}`, { method: 'POST', body: blob }).catch(() => {});
+              }
+            }, 'image/jpeg', 0.9);
+          } catch (_) {}
+        }
+      }
       if (!pendingScreenshot) return;
       const req = pendingScreenshot;
       pendingScreenshot = null;
@@ -943,7 +973,6 @@
           const cfg = await res.json();
           if (cfg.position) globalHudPosition = cfg.position;
           if (cfg.theme) globalHudTheme = cfg.theme;
-          if (cfg.filename) currentSceneFilename = cfg.filename;
           if (typeof cfg.wasd_speed === 'number') {
             wasdSpeed = cfg.wasd_speed;
             try { htmlStage.contentWindow?.postMessage({ wallrus: 'wasd_speed', speed: wasdSpeed }, '*'); } catch (_) {}
@@ -1034,6 +1063,7 @@
           activeRuntime.resetCamera();
         }
         postIPC({ type: 'camera_reset' });
+        scheduleBackdropSync();
         showToast('camera view reset to default');
         return;
       }
@@ -1108,6 +1138,7 @@
           activeRuntime.resetCamera();
         }
         postIPC({ type: 'camera_reset' });
+        scheduleBackdropSync();
         showToast('camera view reset to default');
       }
     });
@@ -1118,7 +1149,7 @@
       applyHudTheme(hudMeta?.theme || globalHudTheme);
       applyHudPosition(hudMeta?.position || globalHudPosition);
 
-      const cleanLabel = hudMeta?.label || currentSceneFilename || title || 'scene.js';
+      const cleanLabel = hudMeta?.label || activeRuntime?.filename || title || 'scene.js';
       document.getElementById('hud-title').textContent = cleanLabel;
       const container = document.getElementById('hud-controls');
       const sep = document.getElementById('hud-ctrl-sep');
@@ -1330,6 +1361,8 @@
     window.addEventListener('message', (e) => {
       if (!e.data || !e.data.wallrusHtml) return;
       if (e.data.wallrusHtml === 'key') triggerSceneKey(e.data.key);
+      else if (e.data.wallrusHtml === 'backdrop_change' &&
+               e.source === htmlStage.contentWindow && e.origin === location.origin) scheduleBackdropSync();
       else console.info('[wallrus] html adapter: ' + e.data.wallrusHtml);
     });
 
@@ -1373,6 +1406,7 @@
           controls: [],
           gpu_renderer: gpuRendererName,
         });
+        scheduleBackdropSync();
       };
       for (let i = 0; i < 40; i++) {
         if (mySeq !== latestLoadSeq) return;
@@ -1383,13 +1417,14 @@
       htmlStage.src = `/scene.html?v=${version}`;
     }
 
-    async function loadSceneFromUrl(url, requestId, savedPose = null) {
+    async function loadSceneFromUrl(url, requestId, savedPose, filename) {
       const mySeq = ++latestLoadSeq;
       htmlStage.style.display = 'none';
       htmlStage.src = 'about:blank';
       root.style.display = 'block';
 
       const staging = createSceneInstance();
+      staging.filename = filename;
       stagingVanillaInstance = staging;
       shaderCompileErrors = [];
       capturingStagingErrors = true;
@@ -1500,6 +1535,7 @@
           controls: activeRuntime.controlsMeta,
           gpu_renderer: gpuRendererName,
         });
+        scheduleBackdropSync();
       } catch (err) {
         window.__wallrusVanillaHook.capturing = false;
         capturingVanillaEvents = false;
@@ -1525,11 +1561,11 @@
 
     // --- Daemon -> WebView Bridge ---
     window.__wallrusBridge = {
-      loadScene(version, requestId, isHtml = false, savedPose = null) {
+      loadScene(version, requestId, isHtml = false, savedPose = null, filename = 'scene.js') {
         if (isHtml) {
           loadHtmlScene(version, requestId, savedPose);
         } else {
-          loadSceneFromUrl(`/scene.js?v=${version}`, requestId, savedPose);
+          loadSceneFromUrl(`/scene.js?v=${version}`, requestId, savedPose, filename);
         }
       },
       setInteractive(active) {
@@ -1567,6 +1603,7 @@
               target: [t.x, t.y, t.z],
             });
           }
+          scheduleBackdropSync();
           showToast('pinned camera to desktop', 1000);
         }
       },
@@ -1664,7 +1701,7 @@
     function animate(now) {
       realRAF(animate);
 
-      if (isPowerPaused && !isInteractive && !pendingScreenshot) {
+      if (isPowerPaused && !isInteractive && !pendingScreenshot && !pendingBackdropSync) {
         if (now - fpsWindowStart >= 1000) {
           fpsFrames = 0;
           fpsWindowStart = now;
@@ -1674,7 +1711,7 @@
         return;
       }
 
-      if (!isInteractive && targetFpsLimit > 0 && targetFpsLimit < 120 && !pendingScreenshot) {
+      if (!isInteractive && targetFpsLimit > 0 && targetFpsLimit < 120 && !pendingScreenshot && !pendingBackdropSync) {
         const minInterval = 1000 / (targetFpsLimit + 2);
         if (now - lastRenderedAt < minInterval) return;
       }
