@@ -58,6 +58,15 @@ Your agent reads [`AGENTS.md`](./AGENTS.md) and the bundled [`skills/wallrus/`](
 
 ## Installation
 
+### Homebrew (Apple Silicon macOS)
+
+```sh
+brew install joexk1/wallrus/wallrus
+wallrus list
+```
+
+The [Wallrus tap](https://github.com/joexk1/homebrew-wallrus) installs the prebuilt release and bundled scenes. Run `wallrus install-skill` for the agent skills, `wallrus bind` for the Inspect shortcut, or `wallrus enable` to start Wallrus at login.
+
 ### Option 1: Download Prebuilt Release (`macOS arm64` / `Linux x86_64`)
 
 Download the archive for your platform from [**GitHub Releases**](../../releases/latest):
