@@ -142,6 +142,8 @@ skills/wallrus/
 
 ### Built-In MCP Server (`wallrus mcp`)
 
+[![Wallrus MCP server score on Glama](https://glama.ai/mcp/servers/joexk1/wallrus/badges/score.svg)](https://glama.ai/mcp/servers/joexk1/wallrus)
+
 Add `wallrus` to Claude Code, Claude Desktop, Cursor, Antigravity, or Windsurf:
 
 ```json
