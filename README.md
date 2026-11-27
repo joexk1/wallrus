@@ -10,6 +10,17 @@
 </p>
 
 <p align="center">
+  <a href="https://wallrus.pages.dev/demos/frosted-glass-macos.mp4"><img src="https://wallrus.pages.dev/thumbs/frosted_glass_garden.webp" width="640" alt="Frosted Glass Garden, a Wallrus wallpaper scene" /></a>
+</p>
+
+<p align="center">
+  Orbit the scene, pin your angle, and see it respond to your cursor as you work.<br/>
+  <a href="https://wallrus.pages.dev/demos/frosted-glass-macos.mp4">Watch on macOS (22s)</a> ·
+  <a href="https://wallrus.pages.dev/demos/frosted-glass-linux.mp4">Watch on Hyprland (17s)</a> ·
+  <a href="https://github.com/joexk1/wallrus/releases/latest">Download</a>
+</p>
+
+<p align="center">
   <a href="https://wallrus.pages.dev">Live Gallery (wallrus.pages.dev)</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#agent-skills--tools-pack">Agent Skills &amp; MCP Pack</a> ·
