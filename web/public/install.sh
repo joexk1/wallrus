@@ -2,7 +2,7 @@
 # wallrus installer — https://wallrus.pages.dev
 #   curl -fsSL https://wallrus.pages.dev/install.sh | bash
 #   curl -fsSL https://wallrus.pages.dev/install.sh | bash -s -- --yes   # accept all defaults, no prompts
-# Env: WALLRUS_VERSION=v0.1.0  WALLRUS_BIN_DIR=~/.local/bin
+# Env: WALLRUS_VERSION=<release tag>  WALLRUS_BIN_DIR=~/.local/bin
 set -euo pipefail
 
 REPO="joexk1/wallrus"
@@ -106,9 +106,13 @@ fi
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 VERSION="${WALLRUS_VERSION:-}"
 if [ -z "$VERSION" ]; then
-  VERSION=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null \
-    | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1) || true
-  VERSION=${VERSION:-v0.1.0}
+  release_url="https://github.com/$REPO/releases"
+  latest_url=$(curl -fsSIL -o /dev/null -w '%{url_effective}' "$release_url/latest") || latest_url=
+  case "$latest_url" in
+    "$release_url/tag/"*) VERSION=${latest_url#"$release_url/tag/"} ;;
+  esac
+  [[ "$VERSION" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] \
+    || die "Could not determine the latest release. Visit $release_url and set WALLRUS_VERSION to a release tag."
 fi
 
 PAYLOAD=
