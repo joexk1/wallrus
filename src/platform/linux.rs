@@ -32,7 +32,25 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
         }
     }
 
-    gtk::init().map_err(|e| format!("Failed to initialize GTK: {e}"))?;
+    // Retry GTK display connection briefly on early boot (`exec-once` / `systemd` session startup)
+    let mut init_err = None;
+    for attempt in 0..25 {
+        match gtk::init() {
+            Ok(()) => {
+                init_err = None;
+                break;
+            }
+            Err(e) => {
+                init_err = Some(e.to_string());
+                if attempt < 24 {
+                    std::thread::sleep(Duration::from_millis(200));
+                }
+            }
+        }
+    }
+    if let Some(e) = init_err {
+        return Err(format!("Failed to initialize GTK: {e}"));
+    }
 
     let use_layer_shell = layer_shell::is_supported();
     let platform_label = if use_layer_shell {
@@ -56,9 +74,11 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
     let (selected_monitor, mon_name, mon_x, mon_y, mon_w, mon_h) =
         select_monitor(&display, cfg.monitor.as_deref());
 
+    let (ui_tx, ui_rx) = create_action_channel();
     let scene_source = Arc::new(RwLock::new(SceneSourceState {
         active_path: cfg.initial_scene.clone(),
         staging_path: None,
+        backdrop_tx: Some(ui_tx.clone()),
         ..Default::default()
     }));
     let http_port = start_local_asset_server(Arc::clone(&scene_source))?;
@@ -78,9 +98,9 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
         st.height = mon_h;
     }
 
-    let (ui_tx, ui_rx) = create_action_channel();
     spawn_ipc_server(Arc::clone(&state), Arc::clone(&scene_source), ui_tx.clone())?;
     spawn_file_hot_reloader(Arc::clone(&state), Arc::clone(&scene_source), ui_tx.clone());
+    let backdrop_worker = crate::backdrop::BackdropWorker::spawn();
 
     let window = gtk::Window::new(gtk::WindowType::Toplevel);
     window.set_title("wallrus");
@@ -326,6 +346,9 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                         "window.__wallrusBridge && window.__wallrusBridge.captureScreenshot({request_id});"
                     );
                     let _ = webview.evaluate_script(&js);
+                }
+                UiAction::SyncDesktopBackdrop { revision, jpeg } => {
+                    backdrop_worker.submit(revision, jpeg);
                 }
                 UiAction::Shutdown => {
                     let _ = fs::remove_file(socket_path());

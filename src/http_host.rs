@@ -1,6 +1,5 @@
 use crate::config::{custom_hud_css_path, load_persistent_state, save_persistent_state};
 use crate::contract::DEFAULT_FALLBACK_SCENE_JS;
-#[cfg(target_os = "macos")]
 use crate::daemon::UiAction;
 use crate::ipc::ScreenshotResponse;
 use std::collections::HashMap;
@@ -47,7 +46,6 @@ pub struct SceneSourceState {
     pub active_path: Option<PathBuf>,
     pub staging_path: Option<PathBuf>,
     pub pending_shots: Mutex<HashMap<u64, PendingShot>>,
-    #[cfg(target_os = "macos")]
     pub backdrop_tx: Option<Sender<UiAction>>,
 }
 
@@ -158,7 +156,6 @@ fn handle_http_conn(mut stream: std::net::TcpStream, state: Arc<RwLock<SceneSour
         return;
     }
 
-    #[cfg(target_os = "macos")]
     if method == "POST" && path_only == "/__backdrop" {
         let tx = state.read().unwrap().backdrop_tx.clone();
         let status = handle_desktop_backdrop(&mut stream, tx, &req, query_str, &buf[header_end..n]);
@@ -475,7 +472,6 @@ fn guess_mime(path: &Path) -> &'static str {
     }
 }
 
-#[cfg(target_os = "macos")]
 fn handle_desktop_backdrop(
     stream: &mut std::net::TcpStream,
     tx: Option<Sender<UiAction>>,
@@ -483,7 +479,7 @@ fn handle_desktop_backdrop(
     query: &str,
     buffered_body: &[u8],
 ) -> &'static str {
-    const MAX_BACKDROP_BYTES: usize = 8 * 1024 * 1024;
+    const MAX_BACKDROP_BYTES: usize = 12 * 1024 * 1024;
     let header = |name: &str| {
         request
             .lines()
@@ -495,11 +491,16 @@ fn handle_desktop_backdrop(
     let Ok(local_addr) = stream.local_addr() else {
         return "500 Internal Server Error";
     };
-    if header("Origin") != Some(format!("http://{local_addr}").as_str()) {
-        return "403 Forbidden";
+    if let Some(origin) = header("Origin") {
+        let expected = format!("http://{local_addr}");
+        if origin != expected && origin != "null" {
+            return "403 Forbidden";
+        }
     }
-    if header("Content-Type") != Some("image/jpeg") {
-        return "415 Unsupported Media Type";
+    if let Some(ct) = header("Content-Type") {
+        if !ct.starts_with("image/jpeg") && !ct.starts_with("image/png") && !ct.starts_with("application/octet-stream") {
+            return "415 Unsupported Media Type";
+        }
     }
     let Some(length) = header("Content-Length").and_then(|value| value.parse::<usize>().ok())
     else {
@@ -511,21 +512,26 @@ fn handle_desktop_backdrop(
     let Some(revision) = query.strip_prefix("revision=").and_then(|v| v.parse().ok()) else {
         return "400 Bad Request";
     };
-    if length < 4 || buffered_body.len() > length {
+    if length < 8 || buffered_body.len() > length {
         return "400 Bad Request";
     }
-    let mut jpeg = vec![0; length];
-    jpeg[..buffered_body.len()].copy_from_slice(buffered_body);
+    let mut img = vec![0; length];
+    img[..buffered_body.len()].copy_from_slice(buffered_body);
     let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(2)));
-    if stream.read_exact(&mut jpeg[buffered_body.len()..]).is_err()
-        || !jpeg.starts_with(&[0xff, 0xd8])
-        || !jpeg.ends_with(&[0xff, 0xd9])
-    {
+    if stream.read_exact(&mut img[buffered_body.len()..]).is_err() {
+        return "400 Bad Request";
+    }
+    let is_jpeg = img.starts_with(&[0xff, 0xd8]) && img.ends_with(&[0xff, 0xd9]);
+    let is_png = img.starts_with(&[0x89, b'P', b'N', b'G']);
+    if !is_jpeg && !is_png {
         return "400 Bad Request";
     }
     if tx.is_some_and(|tx| {
-        tx.send(UiAction::SyncDesktopBackdrop { revision, jpeg })
-            .is_ok()
+        tx.send(UiAction::SyncDesktopBackdrop {
+            revision,
+            jpeg: img,
+        })
+        .is_ok()
     }) {
         "204 No Content"
     } else {
@@ -1009,9 +1015,16 @@ function flushHtmlScreenshot(renderer) {
     const revision = S.pendingBackdropRevision;
     S.pendingBackdropRevision = null;
     try {
-      c.toBlob((blob) => {
-        if (blob) fetch(`/__backdrop?revision=${revision}`, { method: 'POST', body: blob }).catch(() => {});
-      }, 'image/jpeg', 0.9);
+      const dataUrl = c.toDataURL('image/jpeg', 0.92);
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      fetch(`${window.location.origin}/__backdrop?revision=${revision}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/jpeg' },
+        body: bytes
+      }).catch(() => {});
     } catch (_) {}
   }
   if (!S.pendingShotId) return;

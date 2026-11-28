@@ -1,6 +1,6 @@
 [package]
 name = "wallrus"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Wallrus — Agent-first Three.js live interactive wallpaper engine in Rust for Linux & macOS"
 license = "MIT"

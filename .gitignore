@@ -1,8 +1,11 @@
 /target
 /dist
 /fixes.md
+/links.md
+/ideas.md
 .DS_Store
 *.log
 web/node_modules/
 web/.wrangler/
+web/public/demos/
 /promo/

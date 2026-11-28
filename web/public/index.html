@@ -3,8 +3,73 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>wallrus — Three.js live desktop wallpapers</title>
-  <meta name="description" content="Any three.js scene as your live, interactive desktop wallpaper. Built in Rust for agents & humans." />
+  <title>wallrus — Open-Source Three.js 3D Live Wallpaper Engine for macOS &amp; Linux</title>
+  <meta name="description" content="Turn your desktop wallpaper into a window into another world. Open-source Rust Three.js 3D live wallpaper engine for macOS &amp; Linux (Wayland, Hyprland, Sway, KDE, X11) with cursor parallax, interactive camera orbit, and AI agent skills." />
+  <meta name="keywords" content="three.js wallpaper, 3d live wallpaper macos, linux live wallpaper wayland, hyprland wallpaper engine, open source wallpaper engine alternative, rust webgl wallpaper, claude code skill, mcp server" />
+  <link rel="canonical" href="https://wallrus.pages.dev/" />
+  <link rel="alternate" hreflang="en" href="https://wallrus.pages.dev/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://wallrus.pages.dev/zh/" />
+  <link rel="alternate" type="text/markdown" href="https://wallrus.pages.dev/llms.txt" title="LLM Summary" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="wallrus" />
+  <meta property="og:title" content="wallrus — Turn your wallpaper into a window into another world" />
+  <meta property="og:description" content="Open-source Rust engine that runs interactive Three.js 3D worlds underneath your macOS &amp; Linux desktop icons with 3D cursor parallax and Spotlight camera pinning." />
+  <meta property="og:url" content="https://wallrus.pages.dev/" />
+  <meta property="og:image" content="https://wallrus.pages.dev/thumbs/frosted_glass_garden.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="wallrus — Three.js 3D Live Wallpaper Engine for macOS &amp; Linux" />
+  <meta name="twitter:description" content="Open-source Rust engine for interactive Three.js 3D desktop wallpapers on macOS &amp; Linux (Wayland/Hyprland/X11)." />
+  <meta name="twitter:image" content="https://wallrus.pages.dev/thumbs/frosted_glass_garden.webp" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Wallrus",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "operatingSystem": "macOS, Linux (Wayland, Hyprland, Sway, KDE, GNOME, X11)",
+        "softwareVersion": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://wallrus.pages.dev/",
+        "downloadUrl": "https://github.com/joexk1/wallrus/releases/latest",
+        "codeRepository": "https://github.com/joexk1/wallrus",
+        "description": "Open-source Rust runtime that runs real-time Three.js 3D scenes as interactive desktop wallpapers on macOS and Linux with 3D cursor depth parallax, Spotlight camera orbit and pinning, zero-GPU fullscreen/sleep pause, and built-in AI coding agent skills and MCP server."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Wallrus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wallrus is a free, open-source Rust desktop wallpaper engine for macOS and Linux that renders live Three.js 3D scenes behind your desktop icons and windows with cursor parallax and interactive camera controls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there an open-source Wallpaper Engine alternative for macOS and Linux Wayland / Hyprland?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Wallrus runs natively on macOS (Apple Silicon Metal WKWebView below desktop icons) and Linux Wayland (zwlr_layer_shell_v1 on Hyprland, Sway, Niri, KDE Plasma, COSMIC, plus X11), letting you run any Three.js .js or .html scene at 60 FPS with automatic 0% GPU pause when fullscreen or locked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I create or convert a Three.js scene into a live wallpaper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Apple Silicon macOS, install with brew install joexk1/wallrus/wallrus. On macOS or Linux, use curl -fsSL https://wallrus.pages.dev/install.sh | bash, then run wallrus set <scene.js|scene.html|url>, or ask any coding agent (Claude Code, Codex, Cursor, Antigravity) using the bundled wallrus and wallrusify skills and MCP server."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,6 +136,8 @@
       </div>
 
       <footer class="sidebar-footer">
+        <a href="https://github.com/joexk1/wallrus" target="_blank" rel="noopener">github</a>
+        <span>&middot;</span>
         <a href="/scenes/catalog.json" target="_blank" rel="noopener">catalog.json</a>
         <span>&middot;</span>
         <button id="sidebar-submit-btn" class="link-btn" type="button">+ submit scene</button>
@@ -87,6 +154,11 @@
           <span id="scene-count-badge" class="count-pill">0</span>
         </div>
         <div class="topbar-actions">
+          <a href="/zh/" class="action-pill" lang="zh-CN">简体中文</a>
+          <a href="https://github.com/joexk1/wallrus" target="_blank" rel="noopener" class="action-pill" title="View Wallrus source &amp; releases on GitHub">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
           <button id="open-submit-btn" class="action-pill" type="button">+ Submit a Scene</button>
           <button id="launch-featured-btn" class="action-pill" type="button">
             <span>Launch Random 3D Preview</span>
@@ -118,12 +190,13 @@
           <div class="hero-text">
             <h1>wallrus<span class="caret">_</span></h1>
             <p>Any three.js scene as your live desktop wallpaper.<br>Ask your agent to build one, share yours, or pick one below.</p>
-            <ol class="hero-steps">
-              <li class="copy-row" data-copy="curl -fsSL https://wallrus.pages.dev/install.sh | bash" title="Click to copy"><span class="n">00</span><span class="d">install</span><code>$ curl -fsSL wallrus.pages.dev/install.sh | bash</code></li>
-              <li class="copy-row" data-copy="curl -fsSL https://wallrus.pages.dev/SKILL.md" title="Click to copy"><span class="n">01</span><span class="d">agent skill</span><code>$ curl -fsSL wallrus.pages.dev/SKILL.md</code></li>
-              <li class="copy-row" data-copy="wallrus random --online" title="Click to copy"><span class="n">02</span><span class="d">random scene</span><code>$ wallrus random --online</code></li>
-              <li class="copy-row" data-copy="wallrus interact" title="Click to copy"><span class="n">03</span><span class="d">wasd + orbit</span><code>$ wallrus interact</code></li>
-            </ol>
+            <ul class="hero-steps" aria-label="Wallrus commands">
+              <li><button class="copy-row" type="button" data-copy="brew install joexk1/wallrus/wallrus" title="Copy command"><span class="d">Homebrew (Apple Silicon)</span><code>brew install joexk1/wallrus/wallrus</code></button></li>
+              <li><button class="copy-row" type="button" data-copy="curl -fsSL https://wallrus.pages.dev/install.sh | bash" title="Copy command"><span class="d">Bash (macOS / Linux)</span><code>curl -fsSL https://wallrus.pages.dev/install.sh | bash</code></button></li>
+              <li><button class="copy-row" type="button" data-copy="curl -fsSL https://wallrus.pages.dev/SKILL.md" title="Copy command"><span class="d">Agent skill</span><code>curl -fsSL https://wallrus.pages.dev/SKILL.md</code></button></li>
+              <li><button class="copy-row" type="button" data-copy="wallrus random --online" title="Copy command"><span class="d">Random scene</span><code>wallrus random --online</code></button></li>
+              <li><button class="copy-row" type="button" data-copy="wallrus interact" title="Copy command"><span class="d">WASD + orbit</span><code>wallrus interact</code></button></li>
+            </ul>
           </div>
         </div>
       </section>

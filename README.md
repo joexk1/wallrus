@@ -73,13 +73,13 @@ Download the archive for your platform from [**GitHub Releases**](../../releases
 
 ```bash
 # macOS (Apple Silicon — M1 / M2 / M3 / M4)
-curl -fsSL https://github.com/joexk1/wallrus/releases/latest/download/wallrus-v0.1.0-aarch64-apple-darwin.tar.gz | tar -xz
+curl -fsSL https://github.com/joexk1/wallrus/releases/latest/download/wallrus-v0.2.0-aarch64-apple-darwin.tar.gz | tar -xz
 mkdir -p ~/.local/bin && mv wallrus ~/.local/bin/
 export PATH="$HOME/.local/bin:$PATH"
 wallrus install-skill && wallrus bind && wallrus enable
 
 # Linux (x86_64 — Arch / Ubuntu / Fedora; requires webkit2gtk-4.1 & gtk-layer-shell)
-curl -fsSL https://github.com/joexk1/wallrus/releases/latest/download/wallrus-v0.1.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+curl -fsSL https://github.com/joexk1/wallrus/releases/latest/download/wallrus-v0.2.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
 mkdir -p ~/.local/bin && mv wallrus ~/.local/bin/
 wallrus install-skill && wallrus bind && wallrus enable
 ```

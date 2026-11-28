@@ -151,9 +151,12 @@ fn sync_macos_full_screen_frame(window: &tao::window::Window) {
 }
 
 fn sync_desktop_backdrop(window: &tao::window::Window, jpeg: &[u8]) -> Result<(), String> {
-    // Mission Control uses the system desktop image under the live wallpaper window.
+    if !load_persistent_state().sync_system_wallpaper {
+        return Ok(());
+    }
+    // Syncs the pinned 3D snapshot across macOS Desktop Spaces, Mission Control, AND the macOS Lock Screen.
     let native = unsafe { window.ns_window().cast::<NSWindow>().as_ref() };
-    let screen = native
+    let win_screen = native
         .and_then(NSWindow::screen)
         .ok_or("Wallpaper window has no screen")?;
     let workspace = NSWorkspace::sharedWorkspace();
@@ -162,24 +165,71 @@ fn sync_desktop_backdrop(window: &tao::window::Window, jpeg: &[u8]) -> Result<()
     let file_url = |name: &str| {
         NSURL::fileURLWithPath(&NSString::from_str(&dir.join(name).to_string_lossy()))
     };
-    // Alternate URLs so AppKit sees a change even if an earlier image is still cached.
+    // Alternate URLs so AppKit & WallpaperAgent always reload even if an earlier image is cached.
     let first = "macos-backdrop-a.jpg";
     let first_url = file_url(first);
-    let (name, url) = if workspace.desktopImageURLForScreen(&screen).as_deref() == Some(&*first_url) {
+    let (name, url) = if workspace.desktopImageURLForScreen(&win_screen).as_deref() == Some(&*first_url) {
         let second = "macos-backdrop-b.jpg";
         (second, file_url(second))
     } else {
         (first, first_url)
     };
+    let active_file = dir.join(name);
     let temp = dir.join("macos-backdrop.tmp");
     fs::write(&temp, jpeg)
-        .and_then(|()| fs::rename(&temp, dir.join(name)))
+        .and_then(|()| fs::rename(&temp, &active_file))
         .map_err(|error| error.to_string())?;
-    // An empty, correctly typed dictionary matches the system default scaling policy.
-    unsafe {
-        workspace.setDesktopImageURL_forScreen_options_error(&url, &screen, &NSDictionary::new())
+
+    // Also update ~/.local/share/wallrus/current_wallpaper.jpg
+    let stable = crate::backdrop::stable_wallpaper_path();
+    if let Some(parent) = stable.parent() {
+        let _ = fs::create_dir_all(parent);
     }
-    .map_err(|error| error.to_string())
+    let stable_tmp = stable.with_extension("jpg.tmp");
+    if fs::write(&stable_tmp, jpeg).is_ok() {
+        let _ = fs::rename(&stable_tmp, &stable);
+    }
+
+    // Apply across ALL connected NSScreens (multi-monitor + main screen)
+    unsafe {
+        if let Some(scr_cls) = AnyClass::get(c"NSScreen") {
+            let screens: *mut AnyObject = msg_send![scr_cls, screens];
+            if !screens.is_null() {
+                let count: usize = msg_send![screens, count];
+                for i in 0..count {
+                    let scr: *const objc2_app_kit::NSScreen = msg_send![screens, objectAtIndex: i];
+                    if let Some(scr_ref) = scr.as_ref() {
+                        let _ = workspace.setDesktopImageURL_forScreen_options_error(
+                            &url,
+                            scr_ref,
+                            &NSDictionary::new(),
+                        );
+                    }
+                }
+            }
+        }
+        let _ = workspace.setDesktopImageURL_forScreen_options_error(
+            &url,
+            &win_screen,
+            &NSDictionary::new(),
+        );
+    }
+
+    // Also propagate via System Events in background so macOS Sonoma/Sequoia/Tahoe Lock Screen & other Spaces sync
+    let posix_str = active_file.display().to_string().replace('\\', "\\\\").replace('"', "\\\"");
+    thread::spawn(move || {
+        let script = format!(
+            "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"{posix_str}\""
+        );
+        let _ = std::process::Command::new("osascript")
+            .args(["-e", &script])
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status();
+    });
+
+    Ok(())
 }
 
 define_class!(

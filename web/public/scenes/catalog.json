@@ -4,9 +4,9 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 23,
+    "hosted": 24,
     "official": 108,
-    "total": 131
+    "total": 132
   },
   "hosted": [
     {
@@ -35,6 +35,41 @@
       "path": "/scenes/umbra_tide.js",
       "cli": "wallrus set https://wallrus.pages.dev/scenes/umbra_tide.js",
       "thumbnail": "/thumbs/umbra_tide.webp"
+    },
+    {
+      "slug": "frostmere_citadel",
+      "title": "Frostmere Citadel",
+      "category": "Nature & Water",
+      "author": "Joe",
+      "type": "hosted",
+      "description": "A hand-painted winter citadel in a snowy mountain valley: frost-tram, cable car, market terrace, keep and a giant snow-owl. Four themes.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Moonlit"
+        },
+        {
+          "key": "2",
+          "label": "Golden Dusk"
+        },
+        {
+          "key": "3",
+          "label": "Aurora"
+        },
+        {
+          "key": "4",
+          "label": "Blizzard Dawn"
+        },
+        {
+          "key": "Space",
+          "label": "Next theme"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/frostmere_citadel.js",
+      "path": "/scenes/frostmere_citadel.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/frostmere_citadel.js",
+      "thumbnail": "/thumbs/frostmere_citadel.webp"
     },
     {
       "slug": "gargantua_black_hole",

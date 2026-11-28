@@ -3,6 +3,8 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
+#[cfg(target_os = "linux")]
+use std::path::Path;
 use std::path::PathBuf;
 #[cfg(target_os = "linux")]
 use std::process::Command;
@@ -53,6 +55,9 @@ pub struct WallrusPersistentState {
     /// Global Interactive Mode shortcut chord (e.g. "ctrl+opt+i" on macOS, "CTRL ALT, I" on Hyprland).
     #[serde(default = "default_shortcut")]
     pub shortcut: String,
+    /// Automatically sync a snapshot of the pinned camera position to the OS wallpaper & lockscreen.
+    #[serde(default = "default_true")]
+    pub sync_system_wallpaper: bool,
 }
 
 fn default_shortcut() -> String {
@@ -98,6 +103,7 @@ impl Default for WallrusPersistentState {
             parallax_strength: 1.0,
             wasd_speed: 1.0,
             shortcut: default_shortcut(),
+            sync_system_wallpaper: true,
         }
     }
 }
@@ -204,6 +210,7 @@ pub fn format_config_toml(st: &WallrusPersistentState) -> String {
          [general]\n\
          layer = {:?}              # \"background\" or \"bottom\"\n\
          fps_limit = {}                    # Background FPS cap (5..240)\n\
+         sync_system_wallpaper = {}      # Sync pinned 3D view to OS wallpaper & lockscreen\n\
          {mon_line}\n\n\
          [power]\n\
          pause_when_fullscreen = {}      # 0% GPU when a fullscreen game/video covers display\n\
@@ -220,6 +227,7 @@ pub fn format_config_toml(st: &WallrusPersistentState) -> String {
          shortcut = {:?}\n",
         st.layer,
         st.fps_limit,
+        st.sync_system_wallpaper,
         st.pause_when_fullscreen,
         st.pause_when_locked,
         st.parallax,
@@ -291,6 +299,11 @@ fn apply_config_toml_overrides(st: &mut WallrusPersistentState, raw: &str) {
             "shortcut" if !unquoted.is_empty() => {
                 st.shortcut = unquoted.to_string();
             }
+            "sync_system_wallpaper" => {
+                if let Ok(b) = val.parse::<bool>() {
+                    st.sync_system_wallpaper = b;
+                }
+            }
             _ => {}
         }
     }
@@ -356,12 +369,135 @@ pub fn systemd_unit_path() -> PathBuf {
     }
 }
 
+#[cfg(target_os = "linux")]
+pub fn xdg_autostart_desktop_path() -> PathBuf {
+    if let Ok(xdg) = std::env::var("XDG_CONFIG_HOME") {
+        PathBuf::from(xdg).join("autostart/wallrus.desktop")
+    } else if let Ok(home) = std::env::var("HOME") {
+        PathBuf::from(home).join(".config/autostart/wallrus.desktop")
+    } else {
+        PathBuf::from("/tmp/wallrus.desktop")
+    }
+}
+
+/// Prefer `~/.local/bin/wallrus` when it resolves to our binary so rebuilds/symlinks stay stable.
+pub fn preferred_wallrus_exe() -> Result<PathBuf, String> {
+    let cur = std::env::current_exe().map_err(|e| format!("cannot locate wallrus binary: {e}"))?;
+    if let Ok(home) = std::env::var("HOME") {
+        let local_bin = PathBuf::from(home).join(".local/bin/wallrus");
+        if local_bin.exists() {
+            let cur_canon = fs::canonicalize(&cur).unwrap_or_else(|_| cur.clone());
+            let lb_canon = fs::canonicalize(&local_bin).unwrap_or_else(|_| local_bin.clone());
+            if cur_canon == lb_canon {
+                return Ok(local_bin);
+            }
+        }
+    }
+    Ok(cur)
+}
+
+#[cfg(target_os = "linux")]
+pub fn update_hyprland_wallrus_conf(
+    bind_rule: Option<&str>,
+    autostart_exe: Option<Option<&Path>>,
+) -> std::io::Result<Option<PathBuf>> {
+    let base = std::env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
+        .ok_or_else(|| std::io::Error::other("no HOME"))?;
+    let hypr = base.join("hypr");
+    let main_conf = hypr.join("hyprland.conf");
+    if !main_conf.exists() {
+        return Ok(None);
+    }
+    let ours = hypr.join("wallrus.conf");
+    let existing = fs::read_to_string(&ours).unwrap_or_default();
+
+    let mut cur_bind: Option<String> = existing
+        .lines()
+        .find(|l| l.trim_start().starts_with("bind =") || l.trim_start().starts_with("bind="))
+        .map(|l| l.trim().to_string());
+    let mut cur_exec: Option<String> = existing
+        .lines()
+        .find(|l| {
+            l.trim_start().starts_with("exec-once =") || l.trim_start().starts_with("exec-once=")
+        })
+        .map(|l| l.trim().to_string());
+
+    if let Some(r) = bind_rule {
+        cur_bind = Some(format!("bind = {r}"));
+    }
+    if let Some(auto_opt) = autostart_exe {
+        cur_exec = auto_opt.map(|exe| format!("exec-once = {} daemon --restore", exe.display()));
+    }
+
+    let mut content =
+        String::from("# Managed by `wallrus` — Interactive Mode shortcut & boot autostart\n");
+    if let Some(b) = cur_bind {
+        content.push_str(&b);
+        content.push('\n');
+    }
+    if let Some(e) = cur_exec {
+        content.push_str(&e);
+        content.push('\n');
+    }
+    fs::write(&ours, content)?;
+
+    let src_line = format!("source = {}", ours.display());
+    let text = fs::read_to_string(&main_conf)?;
+    if !text.lines().any(|l| l.trim() == src_line) {
+        let mut f = fs::OpenOptions::new().append(true).open(&main_conf)?;
+        use std::io::Write;
+        let sep = if text.ends_with('\n') { "" } else { "\n" };
+        writeln!(f, "{sep}\n# wallrus wallpaper engine\n{src_line}")?;
+    }
+    Ok(Some(ours))
+}
+
+#[cfg(target_os = "linux")]
+fn update_sway_autostart(autostart_exe: Option<&Path>) {
+    let Some(base) = std::env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
+    else {
+        return;
+    };
+    let sway_dir = base.join("sway");
+    let main_conf = sway_dir.join("config");
+    if !main_conf.is_file() {
+        return;
+    }
+    let ours = sway_dir.join("wallrus.conf");
+    if let Some(exe) = autostart_exe {
+        let _ = fs::write(
+            &ours,
+            format!(
+                "# Managed by `wallrus enable`\nexec {} daemon --restore\n",
+                exe.display()
+            ),
+        );
+        if let Ok(text) = fs::read_to_string(&main_conf) {
+            let inc_line = format!("include {}", ours.display());
+            if !text.lines().any(|l| l.trim() == inc_line) {
+                if let Ok(mut f) = fs::OpenOptions::new().append(true).open(&main_conf) {
+                    use std::io::Write;
+                    let _ = writeln!(f, "\n# wallrus wallpaper engine\n{inc_line}");
+                }
+            }
+        }
+    } else if ours.exists() {
+        let _ = fs::write(&ours, "# wallrus autostart disabled\n");
+    }
+}
+
 pub fn install_autostart_service() -> Result<String, String> {
-    let exe =
-        std::env::current_exe().map_err(|e| format!("cannot locate wallrus binary: {e}"))?;
+    let exe = preferred_wallrus_exe()?;
 
     #[cfg(target_os = "linux")]
     {
+        let mut installed_locations = Vec::new();
+
+        // 1. systemd user service (for GNOME, KDE Plasma, UWSM, and systemd graphical sessions)
         let unit_path = systemd_unit_path();
         if let Some(parent) = unit_path.parent() {
             fs::create_dir_all(parent)
@@ -383,18 +519,52 @@ WantedBy=graphical-session.target\n",
         );
         fs::write(&unit_path, unit)
             .map_err(|e| format!("failed writing {}: {e}", unit_path.display()))?;
-
         let _ = Command::new("systemctl")
             .args(["--user", "daemon-reload"])
             .status();
-        let status = Command::new("systemctl")
+        if Command::new("systemctl")
             .args(["--user", "enable", "wallrus.service"])
             .status()
-            .map_err(|e| format!("failed running systemctl --user enable: {e}"))?;
-        if !status.success() {
-            return Err("systemctl --user enable wallrus.service returned non-zero".to_string());
+            .is_ok_and(|s| s.success())
+        {
+            installed_locations.push(unit_path.display().to_string());
         }
-        Ok(unit_path.display().to_string())
+
+        // 2. Universal XDG Autostart desktop entry (XFCE, Cinnamon, MATE, LXQt, GNOME, KDE, Budgie, COSMIC)
+        let desktop_path = xdg_autostart_desktop_path();
+        if let Some(parent) = desktop_path.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
+        let desktop_entry = format!(
+            "[Desktop Entry]\n\
+Type=Application\n\
+Version=1.0\n\
+Name=Wallrus\n\
+Comment=Live Interactive Three.js 3D Wallpaper Engine\n\
+Exec={} daemon --restore\n\
+TryExec={}\n\
+Terminal=false\n\
+Hidden=false\n\
+StartupNotify=false\n\
+X-GNOME-Autostart-enabled=true\n\
+X-KDE-autostart-after=panel\n",
+            exe.display(),
+            exe.display()
+        );
+        if fs::write(&desktop_path, desktop_entry).is_ok() {
+            installed_locations.push(desktop_path.display().to_string());
+        }
+
+        // 3. Hyprland & Sway native compositor startup hooks (for TTY / start-hyprland / sway sessions!)
+        if let Ok(Some(hypr_conf)) = update_hyprland_wallrus_conf(None, Some(Some(&exe))) {
+            installed_locations.push(hypr_conf.display().to_string());
+        }
+        update_sway_autostart(Some(&exe));
+
+        if installed_locations.is_empty() {
+            return Err("failed configuring any Linux autostart target".to_string());
+        }
+        Ok(installed_locations.join(", "))
     }
 
     #[cfg(target_os = "macos")]
@@ -429,6 +599,11 @@ WantedBy=graphical-session.target\n",
         );
         fs::write(&plist_path, plist)
             .map_err(|e| format!("failed writing {}: {e}", plist_path.display()))?;
+        let uid = unsafe { libc::getuid() };
+        let domain = format!("gui/{uid}");
+        let _ = std::process::Command::new("launchctl")
+            .args(["enable", &format!("{domain}/dev.wallrus.daemon")])
+            .output();
         return Ok(plist_path.display().to_string());
     }
 
@@ -445,9 +620,18 @@ pub fn autostart_unit_path() -> PathBuf {
         let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".to_string());
         PathBuf::from(home).join("Library/LaunchAgents/dev.wallrus.daemon.plist")
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
     {
-        systemd_unit_path()
+        let desktop = xdg_autostart_desktop_path();
+        if desktop.exists() {
+            desktop
+        } else {
+            systemd_unit_path()
+        }
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    {
+        PathBuf::from("/tmp/wallrus.service")
     }
 }
 
@@ -464,9 +648,21 @@ pub fn remove_autostart_service() -> Result<(), String> {
         let _ = Command::new("systemctl")
             .args(["--user", "daemon-reload"])
             .status();
+
+        let desktop_path = xdg_autostart_desktop_path();
+        if desktop_path.exists() {
+            let _ = fs::remove_file(&desktop_path);
+        }
+
+        let _ = update_hyprland_wallrus_conf(None, Some(None));
+        update_sway_autostart(None);
     }
     #[cfg(target_os = "macos")]
     {
+        let uid = unsafe { libc::getuid() };
+        let _ = std::process::Command::new("launchctl")
+            .args(["bootout", &format!("gui/{uid}/dev.wallrus.daemon")])
+            .output();
         let plist = autostart_unit_path();
         if plist.exists() {
             let _ = fs::remove_file(&plist);

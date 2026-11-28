@@ -1,3 +1,4 @@
+mod backdrop;
 mod config;
 mod contract;
 mod daemon;
@@ -107,6 +108,9 @@ enum Commands {
         /// WASD fly/walk speed multiplier in Interactive Mode (0.1 .. 5.0, default 1.0)
         #[arg(long)]
         wasd_speed: Option<f32>,
+        /// Automatically sync pinned 3D position snapshot to OS wallpaper & lockscreen
+        #[arg(long)]
+        sync_wallpaper: Option<bool>,
         /// Scaffold ~/.config/wallrus/config.toml and ~/.config/wallrus/hud.css for ricing
         #[arg(long)]
         init: bool,
@@ -352,6 +356,7 @@ fn main() {
             parallax,
             parallax_strength,
             wasd_speed,
+            sync_wallpaper,
             init,
             show,
         } => {
@@ -365,7 +370,8 @@ fn main() {
                 || pause_locked.is_some()
                 || parallax.is_some()
                 || parallax_strength.is_some()
-                || wasd_speed.is_some();
+                || wasd_speed.is_some()
+                || sync_wallpaper.is_some();
             let mut disk = load_persistent_state();
             if let Some(f) = fps {
                 disk.fps_limit = f.clamp(5, 240);
@@ -384,6 +390,9 @@ fn main() {
             }
             if let Some(ws) = wasd_speed {
                 disk.wasd_speed = ws.clamp(0.1, 5.0);
+            }
+            if let Some(sw) = sync_wallpaper {
+                disk.sync_system_wallpaper = sw;
             }
             if any_set {
                 save_persistent_state(&disk);
@@ -430,6 +439,11 @@ fn main() {
                 println!(
                     "  FPS & Power:      cap={} FPS, pause_fullscreen={}, pause_locked={}",
                     disk.fps_limit, disk.pause_when_fullscreen, disk.pause_when_locked
+                );
+                println!(
+                    "  Lock/Wallpaper:   sync={} ({})",
+                    disk.sync_system_wallpaper,
+                    backdrop::stable_wallpaper_path().display()
                 );
             }
             0
@@ -757,6 +771,10 @@ fn main() {
             layer,
             fps,
         } => {
+            if is_daemon_running() {
+                // Cooperative autostart guard: exit cleanly if systemd / XDG / compositor already started daemon!
+                return;
+            }
             let disk = load_persistent_state();
             let initial_scene = if let Some(s) = scene {
                 Some(fs::canonicalize(&s).unwrap_or(s))
@@ -1216,7 +1234,7 @@ fn bind_hyprland_shortcut(bind: &str) -> i32 {
             .args(["keyword", "unbind", bind])
             .output();
     }
-    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("wallrus"));
+    let exe = config::preferred_wallrus_exe().unwrap_or_else(|_| PathBuf::from("wallrus"));
     let rule = format!("{bind}, exec, {} interact", exe.display());
     match Command::new("hyprctl")
         .args(["keyword", "bind", &rule])
@@ -1227,8 +1245,10 @@ fn bind_hyprland_shortcut(bind: &str) -> i32 {
                 "✓ Bound Hyprland shortcut [{bind}] -> `{} interact`",
                 exe.display()
             );
-            match persist_hyprland_bind(&rule) {
-                Ok(p) => println!("✓ Persisted in {} (survives reloads & logins)", p.display()),
+            #[cfg(target_os = "linux")]
+            match config::update_hyprland_wallrus_conf(Some(&rule), None) {
+                Ok(Some(p)) => println!("✓ Persisted in {} (survives reloads & logins)", p.display()),
+                Ok(None) => {}
                 Err(e) => eprintln!("! Live bind only, could not persist to hyprland.conf: {e}"),
             }
             0

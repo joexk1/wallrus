@@ -226,6 +226,7 @@ def main():
     # Preferred flagship showcase order at top of grid
     preferred_order = [
         "umbra_tide",
+        "frostmere_citadel",
         "gargantua_black_hole",
         "alpine_peaks",
         "cyber_tokyo_rain",

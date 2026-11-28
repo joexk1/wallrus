@@ -1199,24 +1199,34 @@ a:hover { text-decoration: underline; }
 @keyframes caret { 50% { opacity: 0 } }
 .hero-text > p { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
 .hero-steps { list-style: none; border: 1px solid var(--border); background: var(--bg-page); max-width: 560px; }
-.hero-steps li { display: grid; grid-template-columns: 34px 190px 1fr; align-items: center; gap: 8px; padding: 9px 12px; font-size: 12.5px; }
 .hero-steps li + li { border-top: 1px solid var(--border); }
-.hero-steps li.copy-row { cursor: pointer; }
-.hero-steps li.copy-row:hover { background: var(--bg-subtle); }
-.hero-steps .n { color: var(--text-faint); }
+.hero-steps .copy-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  padding: 9px 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+}
+.hero-steps .copy-row:hover { background: var(--bg-subtle); }
+.hero-steps .copy-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .hero-steps .d { color: var(--text-muted); }
-.hero-steps code { color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hero-steps kbd { border: 1px solid var(--border-strong); padding: 0 4px; font-size: 11px; }
+.hero-steps code { color: var(--text-main); overflow-wrap: anywhere; }
 @media (max-width: 900px) {
   .hero-inner { flex-direction: column; align-items: flex-start; padding: 32px 20px; gap: 20px; }
   .hero-logo { width: 96px; height: 96px; }
-  .hero-steps li { grid-template-columns: 28px 1fr; }
-  .hero-steps .d { display: none; }
+  .hero-steps .copy-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-logo path { animation-duration: 0s; animation-delay: 0s !important; } .caret { animation: none; } }
 * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .card-badge { display: none !important; }
-#hero .hero-steps li { padding: 10px 14px !important; margin: 0 !important; grid-template-columns: 34px 130px 1fr; }
 .quickstart-box { display: none !important; }
 
 /* ── topbar actions, community author credit, parallax slider & submit modal ── */

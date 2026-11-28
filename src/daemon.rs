@@ -54,7 +54,6 @@ pub enum UiAction {
     CaptureScreenshot {
         request_id: u64,
     },
-    #[cfg(target_os = "macos")]
     SyncDesktopBackdrop {
         revision: u64,
         jpeg: Vec<u8>,

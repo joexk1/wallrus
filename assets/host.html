@@ -783,7 +783,7 @@
                 const rt = activeRuntime;
                 if (rt && rt.isVanilla && vCamera === rt.camera) {
                   if (isInteractive && rt.controls) rt.controls.update();
-                  apply3DParallaxBeforeRender(rt);
+                  if (!pendingBackdropSync) apply3DParallaxBeforeRender(rt);
                 }
                 target.render(vScene, vCamera);
                 flushPendingScreenshot();
@@ -854,8 +854,8 @@
     let pendingBackdropSync = null;
     let backdropTimer = null;
 
-    function scheduleBackdropSync() {
-      if (!window.__wallrusMacBackdrop || !activeRuntime) return;
+    function scheduleBackdropSync(delayMs = 280) {
+      if (window.__wallrusBackdropSync === false || !activeRuntime) return;
       clearTimeout(backdropTimer);
       pendingBackdropSync = null;
       const runtime = activeRuntime;
@@ -867,7 +867,7 @@
         } else {
           pendingBackdropSync = { runtime, revision };
         }
-      }, 450);
+      }, delayMs);
     }
 
     function flushPendingScreenshot() {
@@ -876,11 +876,17 @@
         pendingBackdropSync = null;
         if (runtime === activeRuntime) {
           try {
-            renderer.domElement.toBlob((blob) => {
-              if (blob && runtime === activeRuntime) {
-                fetch(`/__backdrop?revision=${revision}`, { method: 'POST', body: blob }).catch(() => {});
-              }
-            }, 'image/jpeg', 0.9);
+            // Synchronous backbuffer read right after render() avoids async toBlob cleared-buffer black frames on WebKit2GTK!
+            const dataUrl = renderer.domElement.toDataURL('image/jpeg', 0.93);
+            const b64 = dataUrl.split(',')[1] || '';
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            fetch(`/__backdrop?revision=${revision}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'image/jpeg' },
+              body: bytes,
+            }).catch(() => {});
           } catch (_) {}
         }
       }
@@ -1069,6 +1075,9 @@
       }
       for (const fn of activeRuntime.keyHandlers) {
         try { fn(key, rawEvent); } catch (err) { console.error(err); }
+      }
+      if (activeRuntime.keyHandlers.length > 0 && !isInteractive) {
+        scheduleBackdropSync(650);
       }
     }
 
@@ -1649,6 +1658,7 @@
         for (const fn of activeRuntime.eventHandlers) {
           try { fn(name, payload); } catch (err) { console.error(err); }
         }
+        if (!isInteractive) scheduleBackdropSync(650);
       },
       captureScreenshot(requestId) {
         if (activeRuntime && activeRuntime.isHtmlIframe) {
@@ -1661,7 +1671,10 @@
               if (activeRuntime && !activeRuntime.isHtmlIframe && !activeRuntime.isVanilla) {
                 try {
                   restoreBaseCamera(activeRuntime);
-                  apply3DParallaxBeforeRender(activeRuntime);
+                  // Skip cursor parallax on the single backdrop-capture frame so the OS wallpaper & lockscreen match the exact centered pinned pose!
+            if (!pendingBackdropSync) {
+              apply3DParallaxBeforeRender(activeRuntime);
+            }
                   if (activeRuntime.composer) {
                     activeRuntime.composer.render(0.016);
                   } else {
@@ -1762,7 +1775,10 @@
             if (!isInteractive && sceneReadPointerThisTick && activeRuntime.camera.position.distanceToSquared(_preTickPos) > 1e-6) {
               activeRuntime.sceneManagesOwnCamera = true;
             }
-            apply3DParallaxBeforeRender(activeRuntime);
+            // Skip cursor parallax on the single backdrop-capture frame so the OS wallpaper & lockscreen match the exact centered pinned pose!
+            if (!pendingBackdropSync) {
+              apply3DParallaxBeforeRender(activeRuntime);
+            }
 
             if (activeRuntime.composer) {
               activeRuntime.composer.render(dt);
