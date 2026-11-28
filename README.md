@@ -153,6 +153,8 @@ skills/wallrus/
 
 [![Wallrus MCP server score on Glama](https://glama.ai/mcp/servers/joexk1/wallrus/badges/score.svg)](https://glama.ai/mcp/servers/joexk1/wallrus)
 
+For MCPB-compatible clients, download the `.mcpb` desktop extension from the [latest release](https://github.com/joexk1/wallrus/releases/latest). The bundle supports Apple Silicon macOS and x86_64 Linux. On Linux, install WebKitGTK 4.1 and GTK layer-shell first. [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.joexk1%2Fwallrus/versions/latest)
+
 Add `wallrus` to Claude Code, Claude Desktop, Cursor, Antigravity, or Windsurf:
 
 ```json
