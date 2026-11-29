@@ -75,6 +75,10 @@ wallrus list
 
 The [Wallrus tap](https://github.com/joexk1/homebrew-wallrus) installs the prebuilt release and bundled scenes. Run `wallrus install-skill` for the agent skills, `wallrus bind` for the Inspect shortcut, or `wallrus enable` to start Wallrus at login.
 
+### Arch Linux (x86_64)
+
+Download the `wallrus-bin` package from [GitHub Releases](../../releases/tag/v0.2.0) and install the downloaded file with `sudo pacman -U wallrus-bin-0.2.0-1-x86_64.pkg.tar.zst`. The [PKGBUILD](./packaging/arch/PKGBUILD) uses the published Linux archive and verifies its checksum.
+
 ### Download a Release Archive
 
 Get the archive and checksums from [GitHub Releases](../../releases/latest). Extract the whole archive, change into the extracted directory, and run `./wallrus list` to see the bundled scenes. Linux requires WebKitGTK 4.1 and GTK Layer Shell.

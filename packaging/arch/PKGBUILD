@@ -1,0 +1,26 @@
+pkgname=wallrus-bin
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Interactive Three.js desktop wallpapers'
+arch=('x86_64')
+url='https://github.com/joexk1/wallrus'
+license=('MIT')
+depends=('cairo' 'glib2' 'glibc' 'gtk3' 'gtk-layer-shell' 'libgcc' 'libsoup3' 'webkit2gtk-4.1')
+optdepends=('hyprland: cursor parallax and automatic Inspect shortcut on Wayland')
+provides=('wallrus')
+conflicts=('wallrus')
+options=('!strip')
+source=("https://github.com/joexk1/wallrus/releases/download/v${pkgver}/wallrus-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('5a2f898ca64bd098d1019d0b4d70d59aaec1d6da2971053f249e8454bec86d7c')
+
+package() {
+  install -Dm755 wallrus "$pkgdir/usr/lib/wallrus/runtime/bin/wallrus"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+  install -d "$pkgdir/usr/share/wallrus/library" "$pkgdir/usr/bin"
+  cp -a library/. "$pkgdir/usr/share/wallrus/library/"
+
+  # v0.2.0 looks up bundled scenes three levels above the executable.
+  ln -s ../../share/wallrus/library "$pkgdir/usr/lib/wallrus/library"
+  ln -s ../lib/wallrus/runtime/bin/wallrus "$pkgdir/usr/bin/wallrus"
+}
