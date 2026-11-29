@@ -58,6 +58,14 @@ Your agent reads [`AGENTS.md`](./AGENTS.md) and the bundled [`skills/wallrus/`](
 
 ## Installation
 
+### Linux (x86_64) and macOS (Apple Silicon)
+
+```bash
+curl -fsSL https://wallrus.pages.dev/install.sh | bash
+```
+
+The installer verifies the release checksum and installs the binary and bundled scenes. The setup wizard offers to bind the Inspect shortcut, start Wallrus at login, and install the agent skills. Open a new terminal if the wizard adds Wallrus to your PATH.
+
 ### Homebrew (Apple Silicon macOS)
 
 ```sh
@@ -67,24 +75,11 @@ wallrus list
 
 The [Wallrus tap](https://github.com/joexk1/homebrew-wallrus) installs the prebuilt release and bundled scenes. Run `wallrus install-skill` for the agent skills, `wallrus bind` for the Inspect shortcut, or `wallrus enable` to start Wallrus at login.
 
-### Option 1: Download Prebuilt Release (`macOS arm64` / `Linux x86_64`)
+### Download a Release Archive
 
-Download the archive for your platform from [**GitHub Releases**](../../releases/latest):
+Get the archive and checksums from [GitHub Releases](../../releases/latest). Extract the whole archive, change into the extracted directory, and run `./wallrus list` to see the bundled scenes. Linux requires WebKitGTK 4.1 and GTK Layer Shell.
 
-```bash
-# macOS (Apple Silicon — M1 / M2 / M3 / M4)
-curl -fsSL https://github.com/joexk1/wallrus/releases/latest/download/wallrus-v0.2.0-aarch64-apple-darwin.tar.gz | tar -xz
-mkdir -p ~/.local/bin && mv wallrus ~/.local/bin/
-export PATH="$HOME/.local/bin:$PATH"
-wallrus install-skill && wallrus bind && wallrus enable
-
-# Linux (x86_64 — Arch / Ubuntu / Fedora; requires webkit2gtk-4.1 & gtk-layer-shell)
-curl -fsSL https://github.com/joexk1/wallrus/releases/latest/download/wallrus-v0.2.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
-mkdir -p ~/.local/bin && mv wallrus ~/.local/bin/
-wallrus install-skill && wallrus bind && wallrus enable
-```
-
-### Option 2: Build from Source
+### Build from Source
 
 **Prerequisites:**
 - **macOS**: Rust toolchain (`rustup`) + Xcode Command Line Tools (`xcode-select --install`). No Homebrew runtime libraries required.
@@ -103,13 +98,13 @@ cd wallrus
 ## Quick Start
 
 ```bash
-# Launch a bundled procedural 3D wallpaper
-wallrus set ./library/alpine_peaks.js
+# Load the scene shown in the demo
+wallrus set frosted_glass_garden
 
 # Or stream directly from the online gallery
 wallrus set https://wallrus.pages.dev/scenes/gargantua_black_hole.js
 
-# Pick a random scene from ./library/ or the online catalog
+# Pick a random bundled scene or use the online catalog
 wallrus random
 wallrus random --online
 
