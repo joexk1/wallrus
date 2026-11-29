@@ -1,9 +1,9 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # wallrus installer — https://wallrus.pages.dev
 #   curl -fsSL https://wallrus.pages.dev/install.sh | bash
 #   curl -fsSL https://wallrus.pages.dev/install.sh | bash -s -- --yes   # accept all defaults, no prompts
 # Env: WALLRUS_VERSION=<release tag>  WALLRUS_BIN_DIR=~/.local/bin
-set -euo pipefail
+set -eu
 
 REPO="joexk1/wallrus"
 BIN_DIR="${WALLRUS_BIN_DIR:-$HOME/.local/bin}"
@@ -16,8 +16,12 @@ for arg in "$@"; do
   esac
 done
 
-if [ -t 1 ]; then B=$'\e[1m'; D=$'\e[2m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; C=$'\e[36m'; N=$'\e[0m'
-else B= D= G= Y= R= C= N=; fi
+if [ -t 1 ]; then
+  ESC=$(printf '\033')
+  B="${ESC}[1m" D="${ESC}[2m" G="${ESC}[32m" Y="${ESC}[33m" R="${ESC}[31m" C="${ESC}[36m" N="${ESC}[0m"
+else
+  B= D= G= Y= R= C= N=
+fi
 step() { printf '\n%s==>%s %s%s%s\n' "$C" "$N" "$B" "$*" "$N"; }
 ok()   { printf '  %s✓%s %s\n' "$G" "$N" "$*"; }
 warn() { printf '  %s!%s %s\n' "$Y" "$N" "$*"; }
@@ -25,9 +29,9 @@ die()  { printf '\n%s✗ %s%s\n' "$R" "$*" "$N" >&2; exit 1; }
 
 # Prompts read from the terminal even when piped through `curl | bash`.
 TTY=
-if [ "$ASSUME_YES" = 0 ] && { : </dev/tty; } 2>/dev/null; then TTY=/dev/tty; fi
-ask() { # ask "question" default(y/n)
-  local q=$1 def=$2 ans hint
+if [ "$ASSUME_YES" = 0 ] && ( : </dev/tty ) 2>/dev/null; then TTY=/dev/tty; fi
+ask() ( # ask "question" default(y/n)
+  q=$1 def=$2
   [ "$def" = y ] && hint="Y/n" || hint="y/N"
   # No terminal: --yes accepts everything; otherwise only "safe" (4th-arg) steps run.
   if [ -z "$TTY" ]; then [ "$ASSUME_YES" = 1 ] || [ "${3:-}" = safe ]; return; fi
@@ -35,7 +39,7 @@ ask() { # ask "question" default(y/n)
   read -r ans </dev/tty || ans=
   ans=${ans:-$def}
   case "$ans" in [yY]*) return 0 ;; *) return 1 ;; esac
-}
+)
 need() { command -v "$1" >/dev/null 2>&1; }
 
 cat <<'EOF'
@@ -59,8 +63,10 @@ case "$OS" in
     DESKTOP="${XDG_CURRENT_DESKTOP:-${DESKTOP_SESSION:-unknown}}"
     [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && DESKTOP=Hyprland
     ok "Linux ($ARCH) · $SESSION · $DESKTOP"
-    if [ "$SESSION" = wayland ] && [[ "$DESKTOP" =~ GNOME ]]; then
-      warn "GNOME/Mutter has no wlr-layer-shell, so wallrus will fall back to a desktop-type window there."
+    if [ "$SESSION" = wayland ]; then
+      case "$DESKTOP" in
+        *GNOME*) warn "GNOME/Mutter has no wlr-layer-shell, so wallrus will fall back to a desktop-type window there." ;;
+      esac
     fi
     ;;
   Darwin)
@@ -75,14 +81,17 @@ need tar || die "tar is required."
 # ─── 2. Linux runtime libraries ───────────────────────────────────────
 if [ "$OS" = Linux ]; then
   step "Checking runtime libraries (WebKitGTK, GTK layer-shell)"
-  missing=()
+  missing=
   have_lib() {
     { ldconfig -p 2>/dev/null || /sbin/ldconfig -p 2>/dev/null || true; } | grep -F "$1" >/dev/null && return 0
-    compgen -G "/usr/lib*/$1*" >/dev/null || compgen -G "/usr/lib/*/$1*" >/dev/null
+    for candidate in /usr/lib*/"$1"* /usr/lib/*/"$1"*; do
+      [ -f "$candidate" ] && return 0
+    done
+    return 1
   }
-  have_lib libwebkit2gtk-4.1.so.0 || missing+=(webkit)
-  have_lib libgtk-layer-shell.so.0 || missing+=(layershell)
-  if [ ${#missing[@]} = 0 ]; then
+  have_lib libwebkit2gtk-4.1.so.0 || missing=webkit
+  have_lib libgtk-layer-shell.so.0 || missing="${missing:+$missing }layershell"
+  if [ -z "$missing" ]; then
     ok "All runtime libraries found"
   else
     pkgcmd=
@@ -92,7 +101,7 @@ if [ "$OS" = Linux ]; then
       *fedora*|*rhel*)   pkgcmd="sudo dnf install -y webkit2gtk4.1 gtk-layer-shell" ;;
       *suse*)            pkgcmd="sudo zypper install -y libwebkit2gtk-4_1-0 gtk-layer-shell" ;;
     esac
-    warn "Missing: ${missing[*]}"
+    warn "Missing: $missing"
     if [ -n "$pkgcmd" ] && ask "Install them now with: $pkgcmd ?" y; then
       $pkgcmd || die "Package install failed. Run it yourself, then re-run this installer."
       ok "Runtime libraries installed"
@@ -103,7 +112,8 @@ if [ "$OS" = Linux ]; then
 fi
 
 # ─── 3. Download (or build) ───────────────────────────────────────────
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' 0
 VERSION="${WALLRUS_VERSION:-}"
 if [ -z "$VERSION" ]; then
   release_url="https://github.com/$REPO/releases"
@@ -111,8 +121,10 @@ if [ -z "$VERSION" ]; then
   case "$latest_url" in
     "$release_url/tag/"*) VERSION=${latest_url#"$release_url/tag/"} ;;
   esac
-  [[ "$VERSION" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] \
-    || die "Could not determine the latest release. Visit $release_url and set WALLRUS_VERSION to a release tag."
+  case "$VERSION" in
+    ''|[!a-zA-Z0-9]*|*[!a-zA-Z0-9._-]*)
+      die "Could not determine the latest release. Visit $release_url and set WALLRUS_VERSION to a release tag." ;;
+  esac
 fi
 
 PAYLOAD=
@@ -136,7 +148,8 @@ else
   need git || die "git is required to build from source."
   if ! need cargo; then
     if ask "Rust is not installed. Install it via rustup (https://rustup.rs)?" y; then
-      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o "$TMP/rustup.sh"
+      sh "$TMP/rustup.sh" -y --profile minimal
       # shellcheck disable=SC1091
       . "$HOME/.cargo/env"
     else
