@@ -1048,6 +1048,22 @@
     let lastKeyHandledTime = 0;
     let lastKeyHandledVal = '';
 
+    // While flying in interactive mode, stream the camera to the other displays so they follow live
+    // (not just when the camera is pinned). Throttled, and only when the pose actually moved.
+    let lastLivePoseAt = 0;
+    const lastLivePose = new Float64Array(6).fill(NaN);
+    function broadcastLivePose(rt, now) {
+      if (!rt || rt.isHtmlIframe || !rt.camera || !rt.controls || now - lastLivePoseAt < 33) return;
+      const p = rt.camera.position, t = rt.controls.target;
+      const cur = [p.x, p.y, p.z, t.x, t.y, t.z];
+      let moved = false;
+      for (let i = 0; i < 6; i++) if (!(Math.abs(cur[i] - lastLivePose[i]) < 1e-4)) { moved = true; break; }
+      if (!moved) return;
+      lastLivePose.set(cur);
+      lastLivePoseAt = now;
+      postIPC({ type: 'camera_live', position: cur.slice(0, 3), target: cur.slice(3) });
+    }
+
     // Unique per display page, so a relayed scene key isn't replayed on the page that sent it.
     const PAGE_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
@@ -1798,6 +1814,7 @@
             trackingScenePointerRead = true;
             for (const fn of activeRuntime.tickFns) fn(ctx);
             trackingScenePointerRead = false;
+            if (isInteractive) broadcastLivePose(activeRuntime, now);
             // Only skip host 3D parallax if the scene BOTH read ctx.pointer AND drove camera.position itself!
             if (!isInteractive && sceneReadPointerThisTick && activeRuntime.camera.position.distanceToSquared(_preTickPos) > 1e-6) {
               activeRuntime.sceneManagesOwnCamera = true;

@@ -277,6 +277,10 @@ pub enum WebviewIpcMsg {
         error: String,
     },
     ExitInteractive,
+    CameraLive {
+        position: [f64; 3],
+        target: [f64; 3],
+    },
     SceneKey {
         key: String,
         origin: String,
@@ -507,6 +511,17 @@ pub fn handle_webview_ipc(
         }
         WebviewIpcMsg::ExitInteractive => {
             let _ = ui_tx.send(UiAction::SetInteractive(InteractiveModeReq::Off));
+        }
+        WebviewIpcMsg::CameraLive { position, target } => {
+            // Live follow for the other displays; nothing is persisted until the camera is pinned.
+            let _ = ui_tx.send(UiAction::SyncCameraPose(Some(SavedCameraPose {
+                position,
+                target,
+                yaw: None,
+                pitch: None,
+                dolly: None,
+                wasd: None,
+            })));
         }
         WebviewIpcMsg::SceneKey { key, origin } => {
             let _ = ui_tx.send(UiAction::RelayKey { key, origin });
