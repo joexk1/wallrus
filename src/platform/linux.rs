@@ -350,6 +350,7 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                 UiAction::SyncDesktopBackdrop { revision, jpeg } => {
                     backdrop_worker.submit(revision, jpeg);
                 }
+                UiAction::SyncCameraPose(_) => {}
                 UiAction::Shutdown => {
                     let _ = fs::remove_file(socket_path());
                     gtk::main_quit();

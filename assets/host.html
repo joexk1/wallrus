@@ -854,8 +854,9 @@
     let pendingBackdropSync = null;
     let backdropTimer = null;
 
-    function scheduleBackdropSync(delayMs = 280) {
+    function scheduleBackdropSync(delayMs = 280, force = false) {
       if (window.__wallrusBackdropSync === false || !activeRuntime) return;
+      if (!force && window.__wallrusPrimaryScreen === false) return;
       clearTimeout(backdropTimer);
       pendingBackdropSync = null;
       const runtime = activeRuntime;
@@ -1069,7 +1070,7 @@
           activeRuntime.resetCamera();
         }
         postIPC({ type: 'camera_reset' });
-        scheduleBackdropSync();
+        scheduleBackdropSync(280, true);
         showToast('camera view reset to default');
         return;
       }
@@ -1147,7 +1148,7 @@
           activeRuntime.resetCamera();
         }
         postIPC({ type: 'camera_reset' });
-        scheduleBackdropSync();
+        scheduleBackdropSync(280, true);
         showToast('camera view reset to default');
       }
     });
@@ -1612,8 +1613,24 @@
               target: [t.x, t.y, t.z],
             });
           }
-          scheduleBackdropSync();
+          scheduleBackdropSync(280, true);
           showToast('pinned camera to desktop', 1000);
+        }
+      },
+      applyCameraPose(pose) {
+        if (!activeRuntime) return;
+        if (pose) {
+          if (activeRuntime.isHtmlIframe) {
+            try { htmlStage.contentWindow?.postMessage({ wallrus: 'pose', pose }, '*'); } catch (_) {}
+          } else {
+            activeRuntime.applySavedPose(pose);
+          }
+        } else {
+          if (activeRuntime.isHtmlIframe) {
+            try { htmlStage.contentWindow?.postMessage({ wallrus: 'reset' }, '*'); } catch (_) {}
+          } else {
+            activeRuntime.resetCamera();
+          }
         }
       },
       refreshHud(position, theme) {

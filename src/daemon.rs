@@ -58,6 +58,15 @@ pub enum UiAction {
         revision: u64,
         jpeg: Vec<u8>,
     },
+    SyncCameraPose(Option<SavedCameraPose>),
+    #[cfg(target_os = "macos")]
+    SyncDisplayScene {
+        display_id: u32,
+    },
+    #[cfg(target_os = "macos")]
+    ToggleEnabled,
+    #[cfg(target_os = "macos")]
+    PickWallpaperFile,
     Shutdown,
 }
 
@@ -65,7 +74,7 @@ pub fn create_action_channel() -> (Sender<UiAction>, Receiver<UiAction>) {
     mpsc::channel()
 }
 
-fn scene_filename(path: &Path) -> String {
+pub fn scene_filename(path: &Path) -> String {
     path.file_name()
         .map(|name| name.to_string_lossy().into_owned())
         .unwrap_or_else(|| "scene.js".to_string())
@@ -214,7 +223,7 @@ pub fn is_html_scene(path: &Path) -> bool {
     )
 }
 
-fn lookup_saved_pose(path: &Path) -> Option<SavedCameraPose> {
+pub fn lookup_saved_pose(path: &Path) -> Option<SavedCameraPose> {
     let key = path.display().to_string();
     load_persistent_state().saved_cameras.get(&key).cloned()
 }
@@ -324,6 +333,9 @@ pub fn handle_webview_ipc(
             rolled_back,
             gpu_renderer,
         } => {
+            if request_id == 0 {
+                return;
+            }
             let mut st = state.lock().unwrap();
             if let Some(gpu) = gpu_renderer {
                 st.gpu_renderer = gpu;
@@ -429,18 +441,17 @@ pub fn handle_webview_ipc(
                 .map(|p| p.display().to_string());
             if let Some(key) = active_key {
                 let mut disk = load_persistent_state();
-                disk.saved_cameras.insert(
-                    key,
-                    SavedCameraPose {
-                        position,
-                        target,
-                        yaw,
-                        pitch,
-                        dolly,
-                        wasd,
-                    },
-                );
+                let pose = SavedCameraPose {
+                    position,
+                    target,
+                    yaw,
+                    pitch,
+                    dolly,
+                    wasd,
+                };
+                disk.saved_cameras.insert(key, pose.clone());
                 save_persistent_state(&disk);
+                let _ = ui_tx.send(UiAction::SyncCameraPose(Some(pose)));
             }
         }
         WebviewIpcMsg::CameraReset => {
@@ -456,6 +467,7 @@ pub fn handle_webview_ipc(
                     save_persistent_state(&disk);
                 }
             }
+            let _ = ui_tx.send(UiAction::SyncCameraPose(None));
         }
         WebviewIpcMsg::Log { level, message } => {
             let mut st = state.lock().unwrap();
