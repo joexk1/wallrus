@@ -4,11 +4,78 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 24,
+    "hosted": 25,
     "official": 108,
-    "total": 132
+    "total": 133
   },
   "hosted": [
+    {
+      "slug": "mistveil_forest",
+      "title": "Mistveil \u2014 Living Misty Forest",
+      "category": "Nature & Water",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "Photoreal volumetric mist rolling through an endless fir forest, with a slow day cycle of seven light moods, sun shafts, birds and six explorable vistas.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Rose Dawn"
+        },
+        {
+          "key": "2",
+          "label": "Golden Hour"
+        },
+        {
+          "key": "3",
+          "label": "Silver Morning"
+        },
+        {
+          "key": "4",
+          "label": "Amber Sunset"
+        },
+        {
+          "key": "5",
+          "label": "Violet Dusk"
+        },
+        {
+          "key": "6",
+          "label": "Moonlight"
+        },
+        {
+          "key": "7",
+          "label": "Blue Hour"
+        },
+        {
+          "key": "C",
+          "label": "Cycle Light"
+        },
+        {
+          "key": "V",
+          "label": "Next Vista"
+        },
+        {
+          "key": "T",
+          "label": "Auto Tour"
+        },
+        {
+          "key": "M",
+          "label": "Mist Level"
+        },
+        {
+          "key": "B",
+          "label": "Birds"
+        },
+        {
+          "key": "Space",
+          "label": "Wind Gust"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/mistveil_forest.js",
+      "path": "/scenes/mistveil_forest.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/mistveil_forest.js",
+      "thumbnail": "/thumbs/mistveil_forest.webp"
+    },
     {
       "slug": "umbra_tide",
       "title": "Umbra Tide",
