@@ -43,6 +43,11 @@ pub enum UiAction {
         theme: String,
     },
     ForwardKey(String),
+    /// A scene hotkey fired by user input on one display; replay it on the others.
+    RelayKey {
+        key: String,
+        origin: String,
+    },
     KeyState {
         key: String,
         down: bool,
@@ -272,6 +277,10 @@ pub enum WebviewIpcMsg {
         error: String,
     },
     ExitInteractive,
+    SceneKey {
+        key: String,
+        origin: String,
+    },
 }
 
 pub fn handle_webview_ipc(
@@ -498,6 +507,9 @@ pub fn handle_webview_ipc(
         }
         WebviewIpcMsg::ExitInteractive => {
             let _ = ui_tx.send(UiAction::SetInteractive(InteractiveModeReq::Off));
+        }
+        WebviewIpcMsg::SceneKey { key, origin } => {
+            let _ = ui_tx.send(UiAction::RelayKey { key, origin });
         }
     }
 }

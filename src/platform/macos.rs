@@ -1443,6 +1443,16 @@ pub fn run_macos_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                         }
                     }
                 }
+                UiAction::RelayKey { key, origin } => {
+                    if let (Ok(kj), Ok(oj)) = (serde_json::to_string(&key), serde_json::to_string(&origin)) {
+                        let js = format!(
+                            "window.__wallrusBridge && window.__wallrusBridge.relayKey && window.__wallrusBridge.relayKey({kj}, {oj});"
+                        );
+                        for slot in &slots {
+                            let _ = slot.webview.evaluate_script(&js);
+                        }
+                    }
+                }
                 UiAction::KeyState { key, down } => {
                     if let Ok(kj) = serde_json::to_string(&key) {
                         let down_lit = if down { "true" } else { "false" };

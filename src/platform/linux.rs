@@ -322,6 +322,7 @@ pub fn run_linux_daemon(cfg: DaemonRunConfig) -> Result<(), String> {
                         let _ = webview.evaluate_script(&js);
                     }
                 }
+                UiAction::RelayKey { .. } => {}
                 UiAction::KeyState { key, down } => {
                     if let Ok(k_json) = serde_json::to_string(&key) {
                         let down_lit = if down { "true" } else { "false" };
