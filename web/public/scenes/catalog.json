@@ -4,14 +4,81 @@
   "site": "https://wallrus.pages.dev",
   "cliQuickstart": "wallrus set https://wallrus.pages.dev/scenes/<slug>.js",
   "counts": {
-    "hosted": 25,
+    "hosted": 26,
     "official": 108,
-    "total": 133
+    "total": 134
   },
   "hosted": [
     {
+      "slug": "singularity",
+      "title": "Singularity",
+      "category": "Space & Shaders",
+      "author": "Wallrus Core",
+      "type": "hosted",
+      "description": "A serene black hole wrapped in sacred geometry and AI math: lensed stars, a 4D tesseract, an attention crown, a neural mandala and data rain, dissolving into ASCII. Seven palettes, five busyness levels, music-reactive.",
+      "controls": [
+        {
+          "key": "1",
+          "label": "Rose Dawn"
+        },
+        {
+          "key": "2",
+          "label": "Golden Hour"
+        },
+        {
+          "key": "3",
+          "label": "Silver Morning"
+        },
+        {
+          "key": "4",
+          "label": "Amber Sunset"
+        },
+        {
+          "key": "5",
+          "label": "Violet Dusk"
+        },
+        {
+          "key": "6",
+          "label": "Moonlight"
+        },
+        {
+          "key": "7",
+          "label": "Blue Hour"
+        },
+        {
+          "key": "C",
+          "label": "Cycle Palette"
+        },
+        {
+          "key": "G",
+          "label": "ASCII Mode"
+        },
+        {
+          "key": "V",
+          "label": "Next View"
+        },
+        {
+          "key": "B",
+          "label": "Busyness"
+        },
+        {
+          "key": "M",
+          "label": "Music Bars"
+        },
+        {
+          "key": "Space",
+          "label": "Pulse"
+        }
+      ],
+      "kind": "js",
+      "url": "https://wallrus.pages.dev/scenes/singularity.js",
+      "path": "/scenes/singularity.js",
+      "cli": "wallrus set https://wallrus.pages.dev/scenes/singularity.js",
+      "thumbnail": "/thumbs/singularity.webp"
+    },
+    {
       "slug": "mistveil_forest",
-      "title": "Mistveil \u2014 Living Misty Forest",
+      "title": "Mistveil — Living Misty Forest",
       "category": "Nature & Water",
       "author": "Wallrus Core",
       "type": "hosted",
@@ -1181,7 +1248,7 @@
     },
     {
       "slug": "webgl_panorama_equirectangular",
-      "title": "360\u00b0 Equirectangular Panorama",
+      "title": "360° Equirectangular Panorama",
       "category": "Space & Shaders",
       "type": "official",
       "description": "Seamless full-sphere panoramic horizon.",
