@@ -10,6 +10,22 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/joexk1/wallrus/stargazers"><img src="https://img.shields.io/github/stars/joexk1/wallrus?style=flat-square&logo=github&color=yellow" alt="GitHub stars" /></a>
+  <a href="https://github.com/joexk1/wallrus/releases"><img src="https://img.shields.io/github/downloads/joexk1/wallrus/total?style=flat-square&logo=github&color=blue" alt="Downloads" /></a>
+  <a href="https://github.com/joexk1/wallrus/releases/latest"><img src="https://img.shields.io/github/v/release/joexk1/wallrus?style=flat-square&color=brightgreen" alt="Latest release" /></a>
+  <a href="https://github.com/joexk1/wallrus/network/members"><img src="https://img.shields.io/github/forks/joexk1/wallrus?style=flat-square&logo=github" alt="Forks" /></a>
+  <a href="https://github.com/joexk1/wallrus/commits/main"><img src="https://img.shields.io/github/last-commit/joexk1/wallrus?style=flat-square" alt="Last commit" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/joexk1/wallrus?style=flat-square" alt="MIT License" /></a>
+  <br/>
+  <img src="https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/MCP-server-6E56CF?style=flat-square" alt="MCP server" />
+  <a href="https://wallrus.pages.dev"><img src="https://img.shields.io/badge/gallery-wallrus.pages.dev-ff6f61?style=flat-square" alt="Gallery" /></a>
+</p>
+
+<p align="center">
   <a href="https://wallrus.pages.dev/demos/frosted-glass-macos.mp4"><img src="https://wallrus.pages.dev/thumbs/frosted_glass_garden.webp" width="640" alt="Frosted Glass Garden, a Wallrus wallpaper scene" /></a>
 </p>
 
