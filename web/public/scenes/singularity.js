@@ -1110,9 +1110,9 @@ export function setup(ctx) {
     const pk = 1 - Math.exp(-dt * 2.0);
     ptr.x += (THREE.MathUtils.clamp(nx, -1, 1) - ptr.x) * pk;
     ptr.y += (THREE.MathUtils.clamp(ny, -1, 1) - ptr.y) * pk;
-    off.applyAxisAngle(UPV, -ptr.x * 0.05);
+    off.applyAxisAngle(UPV, -ptr.x * 0.14);
     axis.crossVectors(off, UPV).normalize();
-    off.applyAxisAngle(axis, -ptr.y * 0.025);
+    off.applyAxisAngle(axis, -ptr.y * 0.06);
     cam.position.copy(controls.target).add(off);
     cam.up.set(0, 1, 0);
     cam.lookAt(controls.target);
