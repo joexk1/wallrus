@@ -38,6 +38,7 @@
 
 <p align="center">
   <a href="https://wallrus.pages.dev">Live Gallery (wallrus.pages.dev)</a> 路
+  <a href="https://github.com/joexk1/wallrus-gallery">Gallery Repo</a> 路
   <a href="#installation">Installation</a> 路
   <a href="#agent-skills--tools-pack">Agent Skills &amp; MCP Pack</a> 路
   <a href="#cli-reference">CLI Reference</a> 路
@@ -243,6 +244,10 @@ shortcut = "ctrl+opt+i"    # "CTRL ALT, I" on Hyprland/Linux 路 "ctrl+opt+i" (鈱
 ```
 
 ---
+
+## Gallery
+
+The site and hosted scenes at [wallrus.pages.dev](https://wallrus.pages.dev) live in their own repo, [joexk1/wallrus-gallery](https://github.com/joexk1/wallrus-gallery). Submit or add scenes there.
 
 ## License
 
